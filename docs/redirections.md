@@ -34,9 +34,10 @@ Soit **9 billets**, à reprendre tous.
 | `<adresse d'un billet>/feed/` | Le billet |
 | `/sitemap_index.xml`, `/wp-sitemap.xml` | `/sitemap.xml` |
 | `/?p=312`, `/?p=292`, `/?p=272` et autres liens courts | Le billet correspondant (numéros des 6 autres à relever dans WordPress) |
+| `/element_category/…`, `/fusion_tb_category/…` (pages techniques du thème WordPress) | `/` |
 | `http://` et `www.` | `https://juliendelrio.fr`, en une seule redirection |
 
-Google peut traiter comme des erreurs les redirections vers une page trop différente. C'est acceptable pour les étiquettes : 32 pour 9 billets, donc sans contenu propre. Celles qui reçoivent des visites dans la Search Console méritent d'être revues.
+Google peut traiter comme des erreurs les redirections vers une page trop différente. C'est acceptable pour les étiquettes : 32 pour 9 billets, donc sans contenu propre. La Search Console le confirme : aucun clic sur une étiquette en 16 mois.
 
 ## Images
 
@@ -48,9 +49,19 @@ Google peut traiter comme des erreurs les redirections vers une page trop diffé
 - Aucun commentaire public dans l'API : rien à reprendre.
 - Le 27 décembre 2026, plusieurs pages ont répondu en erreur 500, parfois de façon intermittente (`/articles/` en erreur, puis correcte).
 
+## Constats de la Search Console
+
+Consultée le 27 décembre 2026 (performances sur 16 mois, indexation, liens, exploration).
+
+- **Inventaire confirmé** : aucun billet ni aucune page de contenu ne manquait. Seules les pages techniques du thème ont été ajoutées aux redirections.
+- **Pages à protéger en priorité**, par nombre de clics : l'accueil, puis les billets n8n, Vibe Coding et plugin WordPress.
+- **Indexation** : 4 billets sur 9 sont indexés (n8n, plugin WordPress, Vibe Coding, ChatGPT #4). Les 5 autres gardent quand même leur adresse.
+- **Liens externes** : tous pointent vers l'accueil.
+- **Plan du site** : déclaré à l'adresse `/sitemap.xml`. Garder cette adresse et le soumettre à nouveau après la bascule.
+- **Ancien site** : Google connaît déjà `site2023.juliendelrio.fr`. Quand ce sous-domaine servira l'ancien WordPress, le bloquer par un en-tête `X-Robots-Tag: noindex` ou un mot de passe, pour éviter le contenu en double.
+
 ## À compléter
 
-- Rapport « Pages » de la Search Console : adresses connues de Google qui n'apparaissent plus dans le plan du site.
 - Numéros `?p=` des 6 billets restants.
 
 ## Contrôle
