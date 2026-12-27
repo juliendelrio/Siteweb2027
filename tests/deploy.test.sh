@@ -1,0 +1,66 @@
+#!/usr/bin/env bash
+# Runs tools/deploy.sh against a local SFTP server (rclone).
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+work="$(mktemp -d)"
+port=20222
+mkdir -p "$work/server" "$work/site/css"
+ssh-keygen -q -t ed25519 -N '' -f "$work/hostkey"
+ssh-keygen -q -t ed25519 -N '' -f "$work/otherkey"
+rclone serve sftp "$work/server" --addr "127.0.0.1:$port" --dir-cache-time 0 --user test --pass test --key "$work/hostkey" >"$work/server.log" 2>&1 &
+server=$!
+trap 'kill $server 2>/dev/null || true; rm -rf "$work"' EXIT
+sleep 1
+
+export SFTP_HOST=127.0.0.1 SFTP_PORT=$port SFTP_USER=test SFTP_PASSWORD=test
+SFTP_KNOWN_HOSTS="[127.0.0.1]:$port $(cut -d' ' -f1,2 "$work/hostkey.pub")"
+export SFTP_KNOWN_HOSTS SITE_DIR="$work/site" TARGET=preproduction REMOTE_DIR=preprod
+export BASIC_USER=visitor BASIC_PASSWORD=example
+
+echo 'Options -Indexes' > "$work/site/.htaccess"
+echo one > "$work/site/index.html"
+echo a > "$work/site/css/a.css"
+echo old > "$work/site/old.html"
+
+ok() { echo "ok: $1"; }
+ko() { echo "FAILED: $1" >&2; exit 1; }
+check() { local name="$1"; shift; if "$@"; then ok "$name"; else ko "$name"; fi; }
+refused() { local name="$1"; shift; if env "$@" bash tools/deploy.sh >"$work/out" 2>&1; then ko "$name"; else ok "$name"; fi; }
+
+mkdir "$work/server/www"
+echo wordpress > "$work/server/www/index.php"
+refused "unknown non-empty folder" REMOTE_DIR=www
+check "  reason given" grep -q 'refusing to touch it' "$work/out"
+check "  content untouched" test "$(ls -A "$work/server/www")" = index.php
+refused "path outside the folder" REMOTE_DIR=../www
+refused "wrong host key" SFTP_KNOWN_HOSTS="[127.0.0.1]:$port $(cut -d' ' -f1,2 "$work/otherkey.pub")"
+check "  because of the key" grep -qi 'knownhosts: key mismatch' "$work/out"
+refused "preproduction without password" BASIC_PASSWORD=
+check "  nothing sent" test ! -e "$work/server/preprod"
+
+mkdir "$work/server/preprod"
+echo hosting > "$work/server/preprod/.ovhconfig"
+bash tools/deploy.sh
+check "page sent" grep -qx one "$work/server/preprod/index.html"
+check "password required" grep -q 'Require valid-user' "$work/server/preprod/.htaccess"
+check "site configuration kept" grep -q 'Options -Indexes' "$work/server/preprod/.htaccess"
+check "password hashed" grep -q '^visitor:\$apr1\$' "$work/server/preprod/.htpasswd"
+
+# Same size as before: must still be updated.
+echo two > "$work/site/index.html"
+rm "$work/site/old.html"
+bash tools/deploy.sh
+check "page updated" grep -qx two "$work/server/preprod/index.html"
+check "obsolete page deleted" test ! -e "$work/server/preprod/old.html"
+check "asset kept" test -f "$work/server/preprod/css/a.css"
+check "hosting file kept" grep -qx hosting "$work/server/preprod/.ovhconfig"
+refused "folder of another target" TARGET=production
+
+# Optional: leave a deployed copy of the real site for tests/server/run.sh.
+if [[ -n "${PREPROD_DIR:-}" ]]; then
+  rm -rf "$work/server/preprod"
+  SITE_DIR=public bash tools/deploy.sh
+  cp -R "$work/server/preprod" "$PREPROD_DIR"
+  chmod -R a+rX "$PREPROD_DIR"
+fi

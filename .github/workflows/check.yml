@@ -1,9 +1,10 @@
-name: Check
+name: Check and deploy
 
 on:
   pull_request:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -37,3 +38,56 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Check the site
         run: npm run check
+      - uses: ./.github/actions/setup-rclone
+      - name: Test the deployment script
+        run: bash tests/deploy.test.sh
+        env:
+          PREPROD_DIR: ${{ runner.temp }}/preprod
+      - name: Test the server configuration
+        run: bash tests/server/run.sh
+        env:
+          PREPROD_DIR: ${{ runner.temp }}/preprod
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: github.ref == 'refs/heads/main'
+        with:
+          name: site
+          path: public
+          include-hidden-files: true
+          if-no-files-found: error
+          retention-days: 30
+
+  # Skipped until the PREPROD_ENABLED repository variable is set to true.
+  preproduction:
+    needs: check
+    if: github.ref == 'refs/heads/main' && vars.PREPROD_ENABLED == 'true'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment: preproduction
+    concurrency:
+      group: preproduction
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: site
+          path: public
+      - uses: ./.github/actions/setup-rclone
+      - name: Send the site
+        run: bash tools/deploy.sh
+        env:
+          TARGET: preproduction
+          REMOTE_DIR: preprod
+          SFTP_HOST: ${{ secrets.SFTP_HOST }}
+          SFTP_USER: ${{ secrets.SFTP_USER }}
+          SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}
+          SFTP_KNOWN_HOSTS: ${{ secrets.SFTP_KNOWN_HOSTS }}
+          BASIC_USER: ${{ secrets.BASIC_USER }}
+          BASIC_PASSWORD: ${{ secrets.BASIC_PASSWORD }}
+      - name: Check the server
+        run: node tests/server/check-server.mjs preprod.juliendelrio.fr
+        env:
+          BASIC_USER: ${{ secrets.BASIC_USER }}
+          BASIC_PASSWORD: ${{ secrets.BASIC_PASSWORD }}

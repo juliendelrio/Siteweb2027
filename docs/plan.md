@@ -40,11 +40,11 @@ Fait tôt, car c'est l'inconnue principale.
 
 ### 4. Reprise des contenus
 
-- Les 9 billets convertis en Markdown, avec leurs images d'origine, à la même adresse.
+- Les 10 billets convertis en Markdown, avec leurs images d'origine, à la même adresse.
 - Texte repris sans réécriture. Fautes ou liens morts signalés, pas corrigés d'office.
 - Redirections de `redirections.md` et test automatique de chaque ancienne adresse.
 
-**Terminé quand** les 9 billets sont relus et que toutes les anciennes adresses aboutissent.
+**Terminé quand** les 10 billets sont relus et que toutes les anciennes adresses aboutissent.
 
 ### 5. Autres pages
 
@@ -72,7 +72,7 @@ Fait tôt, car c'est l'inconnue principale.
 4. Mettre le nouveau site en ligne :
    - **de préférence**, en changeant le dossier racine de `juliendelrio.fr`, ce qui permet de revenir en arrière sans déplacer de fichiers ;
    - **sinon**, en remplaçant le contenu de `www`.
-5. Tester toutes les adresses de `redirections.md`.
+5. Vérifier qu'aucun billet n'a été publié sur WordPress depuis la reprise, puis tester toutes les adresses de `redirections.md`.
 6. Soumettre à nouveau `/sitemap.xml` dans la Search Console.
 
 **Retour arrière** : procédure écrite et essayée au lot 2, en moins de 15 minutes.
@@ -88,7 +88,7 @@ Fait tôt, car c'est l'inconnue principale.
 | Sujet | Proposition | Raison |
 |---|---|---|
 | Billets | Un dossier par billet : `index.md` et ses images | Tout est au même endroit |
-| Billets par page | 12 | Lignes complètes en 3 colonnes ; les 9 billets tiennent sur une page |
+| Billets par page | 12 | Lignes complètes en 3 colonnes ; les 10 billets tiennent sur une page |
 | Colonnes | Un raccourci Hugo autour des sections concernées, une colonne par défaut | Reste lisible en Markdown |
 | Coloration du code | Aucune au départ | Absente des maquettes, et évite des styles en ligne interdits par la politique de sécurité |
 | Outils de contrôle | npm autorisé dans les contrôles seulement | Le site se génère avec Hugo seul |
@@ -107,7 +107,7 @@ Fait tôt, car c'est l'inconnue principale.
 | Pour le lot | Élément |
 |---|---|
 | 2 | Sous-domaine de préproduction et son dossier, accès SFTP saisis directement dans les secrets GitHub |
-| 4 | 5 numéros `?p=`, originaux des images s'ils ne sont pas en ligne, adresses des posts LinkedIn |
+| 4 | Originaux des images s'ils ne sont pas en ligne, adresses des posts LinkedIn |
 | 5 | Conditions de réutilisation des contenus, informations sur l'hébergeur pour les mentions légales |
 | 6 | Adresse du serveur Umami |
 | 7 | `www` dans le certificat, sauvegarde de WordPress |
