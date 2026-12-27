@@ -1,0 +1,36 @@
+baseURL = 'https://juliendelrio.fr/'
+title = 'Julien Del Rio'
+defaultContentLanguage = 'fr'
+locale = 'fr-FR'
+disableKinds = ['taxonomy', 'term']
+
+[module.hugoVersion]
+min = '0.173.2'
+
+[params]
+description = "Site personnel de Julien Del Rio : billets d’humeur pro et CV."
+
+[[menus.main]]
+name = 'Mes billets'
+pageRef = '/articles'
+weight = 10
+
+[[menus.main]]
+name = 'Mon CV'
+pageRef = '/cv'
+weight = 20
+
+[[menus.main]]
+name = 'Contact'
+pageRef = '/contact'
+weight = 30
+
+[[menus.footer]]
+name = 'Contact'
+pageRef = '/contact'
+weight = 10
+
+[[menus.footer]]
+name = 'Mentions légales et vie privée'
+pageRef = '/mentions-legales'
+weight = 20

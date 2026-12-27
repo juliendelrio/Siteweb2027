@@ -1,0 +1,8 @@
+<footer class="site-footer wrap">
+  <span>© {{ site.Title }}</span>
+  <nav aria-label="Pied de page">
+    {{- range site.Menus.footer }}
+    <a href="{{ .URL }}">{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</footer>

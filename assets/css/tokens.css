@@ -1,0 +1,59 @@
+/* Design tokens, copied from design/design-system/tokens.css.
+   The unused typography classes were left out. */
+:root {
+  --bg: #edeff4;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --ink-2: #585e6b;
+  --accent: #4a5f7e;
+  --accent-2: #2c3b52;
+  --accent-tint: #dce1ea;
+  --on-accent: #ffffff;
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-72: 72px;
+  --r-panel: 28px;
+  --r-photo: 24px;
+  --r-image: 16px;
+  --r-thumb: 14px;
+  --r-button: 8px;
+  --r-full: 50%;
+  --content: 1280px;
+  --gutter: clamp(24px, 6vw, 80px);
+  --panel-pad: clamp(24px, 3.4vw, 44px);
+  --photo-size: 240px;
+  --measure: 640px;
+  --measure-large: 720px;
+  --article-wide: 920px;
+  --text-h1: clamp(40px, 4.8vw, 62px);
+  --dot: 24px;
+  --line: 4px;
+  --dot-vertical: 18px;
+  --line-vertical: 3px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --gutter-mobile: 20px;
+  --panel-gutter-mobile: 12px;
+  --panel-pad-mobile: 26px 20px;
+  --r-panel-mobile: 24px;
+  --photo-size-mobile: 132px;
+  --thumb-mobile: 116px;
+  --text-h1-mobile: 38px;
+  --touch-min: 44px;
+  --button-min: 48px;
+  --font-sans: 'Archivo', Arial, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
+}
