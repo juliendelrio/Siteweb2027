@@ -7,6 +7,7 @@ Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule pol
 ## Source
 
 - Maquette de référence, validée le 26 décembre 2026 : [33. Bleu gris](https://claude.ai/artifact/UgqXmsSGf8zcVbk3BK45fR#artboard-declinaisons/BleuGris.dc.html). En cas de doute, elle a raison.
+- Les autres pages (billet, liste, CV, contact, 404, mentions légales) sont sur la page [33. Site complet](https://claude.ai/artifact/UgqXmsSGf8zcVbk3BK45fR#page-site33).
 - La page complète est reproduite dans `components/PageAccueil/preview.html`.
 - L’ancien site est documenté comme archive dans `site-actuel.md` : ne pas en reprendre les couleurs, le logo ni les mises en page.
 
@@ -45,10 +46,13 @@ Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule pol
 
 ## Typographie
 
-- **Archivo seule**, en 400, 500, 600 et 700, depuis Google Fonts. Pas de police mono ni d’italique.
+- **Archivo** en 400, 500, 600 et 700, depuis Google Fonts. Pas d’italique.
+- Seule exception : le code, dans la police à chasse fixe du système (`font-mono`). Aucun fichier de police à charger.
 - Texte en `text-body` (18px, interligne 1.6), introduction en `lead` (21px), dates en `post-date` (16px).
 - Titres en 700 : `h1` de 40 à 62px avec `text-h1`, `heading-2` (38px), `heading-band` (30px) dans le bandeau.
 - `post-title` (21px), `job-title` (22px) et `year` (34px), en 700 aussi.
+- Article à partir de 1100px : `heading-post` (48px), `heading-prose-2` (32px), `heading-prose-3` (24px) et `text-article` (20px).
+- Article sous 1100px : 44, 30, 22 et 18px.
 - 500 pour les boutons, 600 pour le nom dans la barre du haut.
 
 ## Formes et mise en page
@@ -58,7 +62,25 @@ Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule pol
 - Largeur maximale `content` (1280px), marges `gutter` de 24 à 80px.
 - 24px entre deux panneaux, padding `panel-pad` de 24 à 44px.
 - Texte aligné à gauche.
-- Tout passe à la ligne sans point de rupture. Seule la frise change de forme : verticale sous 720px de largeur utile.
+- Texte long : colonne `measure` de 640px, puis `measure-large` de 720px à partir de 1100px. Environ 80 caractères par ligne.
+- Point de rupture de page : **768px**. En dessous, les tailles mobiles s’appliquent. Les articles en ont un second, à **1100px**.
+- La frise et les billets suivent la largeur de leur panneau : trois colonnes à partir de 720px utiles, soit une page d’environ 890px.
+
+### Sous 768px
+
+| Élément | Ordinateur | Mobile |
+|---|---|---|
+| Texte courant | 18px, interligne 1.6 | 17px, interligne 1.5 |
+| Titre de page | 40 à 62px | 38px |
+| Titre de panneau | 38px | 28px |
+| Titre d’article | 44px, 48px dès 1100px | 32px |
+| Texte d’article | 18px, 20px dès 1100px | 17px |
+| Marge de page | 24 à 80px | 20px, 12px autour des panneaux |
+| Padding de panneau | 24 à 44px | 26px et 20px |
+| Entre deux panneaux | 24px | 14px |
+| Rayon de panneau | 28px | 24px |
+| Photo | 240px | 132px |
+| Bouton | padding de 12 et 24px | 48px de haut au moins |
 
 ## Images
 
@@ -70,7 +92,10 @@ Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule pol
 
 - Liens : `accent`, puis `accent-2` au survol.
 - Focus visible obligatoire : anneau de 3px en `accent`, écart de 3px, blanc sur le bandeau réseaux.
-- Pas d’animation.
+- Pas d’animation. Aucun composant n’a besoin de JavaScript.
+- Premier élément de la page : `SkipLink`, « Aller au contenu ».
+- Page courante du menu : graisse, soulignement épais et `ink`, jamais la couleur seule.
+- Zones tactiles de 44px de haut au moins sur mobile (`touch-min`), sauf les liens au milieu d’une phrase.
 
 ## Logo et icônes
 
@@ -84,7 +109,8 @@ Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule pol
 | `tokens.json`, `tokens.css` | Couleurs, typographie, espacements, rayons, mise en page, frise |
 | `components/bundle.css` | Styles de tous les composants |
 | `components/PageAccueil`, `components/PageAccueilMobile` | Page d’accueil complète |
-| `components/SiteHeader`, `Hero`, `Panel`, `PostCard`, `Timeline`, `SocialBand`, `SiteFooter`, `Button`, `Link` | Un aperçu et un guide par composant |
+| `components/PageBillet`, `components/PageBilletMobile` | Page complète d’un billet |
+| `components/SiteHeader`, `Hero`, `Panel`, `PostCard`, `Timeline`, `SocialBand`, `SiteFooter`, `Button`, `Link`, `SkipLink`, `Article`, `Pagination`, `PostNav` | Un aperçu et un guide par composant |
 | `assets/Photos`, `assets/Billets` | Portrait détouré et images de billet |
 | `site-actuel.md`, `assets/Site-actuel/` | Archive du site actuel, à ne pas réutiliser |
 
