@@ -30,7 +30,7 @@ function get(path, { secure = true, hostname = host, credentials = auth, headers
         host: CONNECT_TO ?? hostname,
         port: secure ? HTTPS_PORT : HTTP_PORT,
         path,
-        auth: credentials,
+        auth: credentials ?? undefined,
         servername: hostname,
         // Only the local test server uses a self-signed certificate.
         rejectUnauthorized: !CONNECT_TO,
@@ -58,9 +58,11 @@ async function redirects(from, to, options) {
 }
 
 if (auth) {
-  const anonymous = await get('/', { credentials: undefined });
+  const anonymous = await get('/', { credentials: null });
   expect('no password: status', anonymous.status, 401);
   expect('no password: X-Robots-Tag', anonymous.headers['x-robots-tag'], /noindex/);
+  const renewal = await get('/.well-known/acme-challenge/test', { credentials: null, secure: false });
+  expect('certificate renewal without password', renewal.status, 404);
   expect('password file hidden', String((await get('/.htpasswd')).status), /^40[34]$/);
 }
 
