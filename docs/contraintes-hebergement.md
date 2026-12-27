@@ -34,14 +34,14 @@ Niveaux de preuve : **[client]** relevé dans l'espace client ou le DNS public l
 
 ## Remplacement du WordPress
 
-- Conserver les adresses existantes, sinon prévoir des redirections 301 : `/AAAA/MM/JJ/titre/` pour les billets, `/articles/`, `/contact/`. Vérifier aussi le flux RSS et les adresses des images. [choix]
+- Conserver les adresses existantes, sinon prévoir des redirections 301 : `/AAAA/MM/JJ/titre/` pour les billets, `/articles/`, `/contact/`. Liste complète dans `redirections.md`. [choix]
 - Exporter les billets, les pages et les médias, et sauvegarder fichiers et base **avant** toute suppression. [choix]
 - Remplacer le `.htaccess` de WordPress, dont les règles renverraient les adresses vers `index.php`. [choix]
 - Dans la zone DNS, ne pas toucher aux enregistrements de messagerie (MX, SPF, etc.). [choix]
 
 ### Ancien site conservé sur `site2023.juliendelrio.fr`
 
-L'ancien WordPress reste consultable quelque temps à cette adresse. [choix]
+L'ancien WordPress reste en place quelques semaines à cette adresse, sans modification de contenu. Une fois le nouveau site jugé satisfaisant, il est sauvegardé ailleurs puis supprimé, base comprise. [choix]
 
 - WordPress et sa base restent donc en place : le nouveau site dispose d'environ 500 Mo. [client]
 - Il faut deux dossiers distincts, alors que tous les domaines partagent `www` aujourd'hui. [client] Le formulaire d'ajout d'un site permet de choisir un sous-domaine et son dossier racine. [client] Comme `site2023` est déjà rattaché à `www`, il faudrait d'abord l'en détacher, ce qui peut être bloqué sur cette offre. [doc] Dans ce cas, utiliser un nouveau sous-domaine.
@@ -49,7 +49,7 @@ L'ancien WordPress reste consultable quelque temps à cette adresse. [choix]
 - Changer l'adresse du site dans WordPress, sinon ses liens renverront vers `juliendelrio.fr`. [choix]
 - Ajouter `site2023` au certificat, qui ne le couvre pas. [client]
 - Empêcher son indexation, pour ne pas concurrencer le nouveau site. [choix]
-- Maintenir WordPress et ses extensions à jour tant qu'il est en ligne, et fixer une date de fin. [choix]
+- Le maintenir à jour et protéger l'accès par mot de passe tant qu'il est en ligne. [choix]
 
 ## HTTPS
 
