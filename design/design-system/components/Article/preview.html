@@ -1,0 +1,39 @@
+<!-- @dsCard group="Contenu" height=3868 width=1174 -->
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Article</title>
+<style>html, body { margin: 0; padding: 0; } .ground { background: var(--bg); padding: 24px; }</style></head>
+<body><div class="ground">
+<article class="panel prose">
+<p class="prose__date"><time datetime="2025-10-26">26 octobre 2025</time></p>
+<h1>Développer avec l’IA : mon premier plugin WordPress</h1>
+<img class="prose__cover wide" src="/_blob/737d130450572ecae3711e3a4be6a65e" alt="Une personne développe un plugin WordPress sur un grand écran">
+<p>J’ai mis en ligne mon premier plugin WordPress, WP CPT REST API. Je l’ai développé avec l’aide de l’IA, dans la suite de <a href="#">mes essais de vibe coding avec Roo Code</a>.</p>
+<h2>Le besoin de départ</h2>
+<p>Ouvrir les contenus d’un site WordPress à d’autres outils demande beaucoup de tâches répétitives :</p>
+<ul><li>créer les points d’accès de l’API ;</li><li>gérer l’authentification et la sécurité ;</li><li>écrire puis tenir à jour la documentation.</li></ul>
+<p>Le plugin s’en charge depuis l’administration du site, sans une ligne de code. La documentation est servie à l’adresse <code>/openapi</code>.</p>
+<h3>Ce que contient le plugin</h3>
+<div class="scroll wide" role="region" aria-labelledby="t1" tabindex="0"><table><caption id="t1">Fonctions du plugin</caption><thead><tr><th scope="col">Fonction</th><th scope="col">À quoi elle sert</th><th scope="col">Statut</th></tr></thead><tbody><tr><th scope="row">API REST</th><td>Lire, créer, modifier et supprimer des contenus</td><td>Incluse</td></tr><tr><th scope="row">Clés d’API</th><td>Autoriser chaque application séparément</td><td>Incluses</td></tr><tr><th scope="row">Documentation</th><td>Décrire l’API au format OpenAPI 3.0.3</td><td>Automatique</td></tr><tr><th scope="row">Toolset</th><td>Prendre en charge les champs créés avec Toolset</td><td>En option</td></tr></tbody></table></div>
+<h3>Un appel, en pratique</h3>
+<p>Une application envoie sa clé dans l’en-tête <code>Authorization</code> et reçoit du JSON :</p>
+<pre class="scroll wide" role="region" aria-label="Exemple d’appel à l’API" tabindex="0"><code># Exemple provisoire : adresse, contenu et clé à remplacer
+curl "https://exemple.fr/wp-json/mon-espace/v1/conferenciers?per_page=20&amp;page=1" \
+  --header "Authorization: Bearer VOTRE_CLE_API" \
+  --header "Accept: application/json"
+
+{
+  "id": 42,
+  "type": "conferencier",
+  "title": "Prénom Nom",
+  "fields": { "societe": "Exemple", "session": "Titre de la conférence" }
+}</code></pre>
+<h2>Un cas concret : le DevFest Toulouse</h2>
+<p>Le plugin gère les conférenciers, les conférences et les sponsors du site. L’import se fait en trois temps :</p>
+<ol><li>les conférences sont préparées dans Sessionize ;</li><li>un workflow n8n récupère les données ;</li><li>le plugin les enregistre dans WordPress.</li></ol>
+<blockquote><p>« Citation provisoire : un court passage à mettre en avant, sur deux ou trois lignes au maximum. »</p><footer>Source de la citation</footer></blockquote>
+<h2>Développer avec l’IA</h2>
+<p>J’ai commencé avec Roo Code, puis je suis passé à Claude Code. Le code est ouvert, sur <a href="#">le dépôt GitHub du plugin</a>.</p>
+<figure class="wide"><img src="/_blob/9338203058cb220e2346b0fc89864b4b" alt="Illustration : Vibe Coding, retour d’expérience avec Roo Code et WordPress"><figcaption>L’illustration de mon billet précédent, consacré au vibe coding.</figcaption></figure>
+<div class="react"><h2>Une question, un avis ?</h2><p>La discussion continue sur LinkedIn.</p><a class="btn" href="#">Réagir sur LinkedIn</a></div>
+</article>
+</div></body></html>
