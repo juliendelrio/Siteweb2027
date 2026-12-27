@@ -1,0 +1,10 @@
+{{- $page := . -}}
+<header class="site-header wrap">
+  <a class="site-header__name" href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>{{ site.Title }}</a>
+  <nav aria-label="Principale">
+    {{- range site.Menus.main }}
+    {{- /* "page" on the page itself, "true" on pages below it (posts) */}}
+    <a href="{{ .URL }}"{{ if eq .Page $page }} aria-current="page"{{ else if $page.IsDescendant .Page }} aria-current="true"{{ end }}>{{ .Name }}</a>
+    {{- end }}
+  </nav>
+</header>

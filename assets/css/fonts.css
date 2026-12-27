@@ -1,0 +1,8 @@
+/* Archivo variable font, latin subset, self-hosted. License: /fonts/OFL.txt */
+@font-face {
+  font-family: 'Archivo';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url('/fonts/archivo-latin-6.0.1.woff2') format('woff2');
+}

@@ -1,0 +1,11 @@
+{{- /* Temporary fallback for every page, until each one gets its own template. */ -}}
+{{ define "main" }}
+<div class="page-head wrap">
+  <h1>{{ .Title }}</h1>
+</div>
+{{ with .Content }}
+<div class="stack wrap">
+  <section class="panel">{{ . }}</section>
+</div>
+{{ end }}
+{{ end }}
