@@ -1,0 +1,86 @@
+/* Julien Del Rio : composants. Les valeurs viennent de tokens.css. */
+@import url('https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&display=swap');
+
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-sans); font-size: 18px; line-height: 1.6; }
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: var(--text-h1); font-weight: 700; line-height: 1.08; letter-spacing: -0.03em; text-wrap: balance; }
+h2 { font-size: 38px; font-weight: 700; line-height: 1.2; letter-spacing: -0.02em; text-wrap: balance; }
+h3 { font-weight: 700; }
+a { color: var(--accent); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { color: var(--accent-2); }
+a:focus-visible, button:focus-visible { outline: var(--focus-width) solid var(--accent); outline-offset: var(--focus-offset); }
+
+/* ---------- Page ---------- */
+.wrap { box-sizing: border-box; width: 100%; max-width: var(--content); margin: 0 auto; padding-left: var(--gutter); padding-right: var(--gutter); }
+.stack { display: flex; flex-direction: column; gap: var(--space-24); padding-bottom: var(--space-72); }
+
+/* ---------- Boutons ---------- */
+.btn { display: inline-block; box-sizing: border-box; border: 0; cursor: pointer; font: 500 18px/1.6 var(--font-sans); text-decoration: none; text-align: center; border-radius: var(--r-button); padding: var(--space-12) var(--space-24); background: var(--accent); color: var(--on-accent); }
+.btn:hover { color: var(--on-accent); }
+.btn.secondary, .btn.secondary:hover { background: var(--accent-tint); color: var(--accent); }
+.btn.on-band, .btn.on-band:hover { background: var(--on-accent); color: var(--accent); }
+.btn-row { display: flex; flex-wrap: wrap; gap: var(--space-12); }
+
+/* ---------- Barre du haut ---------- */
+.site-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px var(--space-40); padding-top: var(--space-28); padding-bottom: var(--space-28); }
+.site-header__name { font-size: 20px; font-weight: 600; }
+.site-header nav { display: flex; flex-wrap: wrap; gap: var(--space-8) var(--space-32); }
+.site-header nav a { text-decoration: none; }
+
+/* ---------- En-tête ---------- */
+.hero { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-32) var(--space-56); padding-top: var(--space-32); padding-bottom: var(--space-56); }
+.hero__photo { display: block; flex: none; box-sizing: border-box; width: var(--photo-size); height: var(--photo-size); padding: 10px 0 0; object-fit: cover; object-position: 50% 0; background: var(--panel); border-radius: var(--r-photo); }
+.hero__text { flex: 1 1 min(100%, 440px); min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-20); }
+.hero__text > p { font-size: 21px; }
+
+/* ---------- Panneau ---------- */
+.panel { box-sizing: border-box; min-width: 0; background: var(--panel); border-radius: var(--r-panel); padding: var(--panel-pad); container-type: inline-size; }
+.panel__head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--space-8) var(--space-32); margin-bottom: var(--space-26); }
+.panel__head.with-button { align-items: center; row-gap: var(--space-14); margin-bottom: var(--space-40); }
+.panel__head.with-button h2 { line-height: 1.15; }
+
+/* ---------- Billets ---------- */
+.posts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: var(--space-36) var(--space-24); }
+.post img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--r-image); }
+.post__date { margin-top: var(--space-14); font-size: 16px; color: var(--ink-2); }
+.post h3 { margin: 2px 0 6px; font-size: 21px; line-height: 1.35; }
+
+/* ---------- Frise ---------- */
+.timeline { margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.timeline li { min-width: 0; }
+.timeline__year { font-size: 34px; font-weight: 700; line-height: 1; }
+.timeline__mark { height: var(--dot); margin: 10px 0 var(--space-14); display: flex; align-items: center; }
+.timeline__mark::before { content: ''; flex: none; width: var(--dot); height: var(--dot); border-radius: var(--r-full); background: var(--accent); }
+.timeline__mark::after { content: ''; flex: 1; height: var(--line); background: var(--accent); }
+.timeline__body { padding-right: var(--space-28); }
+.timeline h3 { font-size: 22px; line-height: 1.3; text-wrap: balance; }
+.timeline p { margin-top: var(--space-4); }
+.timeline__period { color: var(--ink-2); }
+
+/* Verticale dès que le panneau offre moins de 720px, soit trois colonnes de 240px. */
+@container (max-width: 719px) {
+  .timeline { display: block; font-size: 17px; line-height: 1.5; }
+  .timeline li { display: grid; grid-template-columns: 20px minmax(0, 1fr); column-gap: 16px; }
+  .timeline__year { grid-area: 1 / 2; font-size: 25px; line-height: 28px; }
+  .timeline__mark { grid-area: 1 / 1 / 3 / 2; position: relative; display: block; height: auto; margin: 0; }
+  .timeline__mark::before { position: absolute; left: 1px; top: 5px; width: var(--dot-vertical); height: var(--dot-vertical); }
+  .timeline__mark::after { position: absolute; left: 8.5px; top: 0; bottom: 0; width: var(--line-vertical); height: auto; }
+  .timeline li:first-child .timeline__mark::after { top: 14px; }
+  .timeline li:last-child .timeline__mark::after { bottom: auto; height: 14px; }
+  .timeline li:only-child .timeline__mark::after { display: none; }
+  .timeline__body { grid-area: 2 / 2; padding: 6px 0 var(--space-28); }
+  .timeline li:last-child .timeline__body { padding-bottom: 0; }
+  .timeline h3 { font-size: 19px; }
+  .timeline p { margin-top: 2px; }
+}
+
+/* ---------- Bandeau réseaux ---------- */
+.social-band { background: var(--accent); color: var(--on-accent); }
+.social-band .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-24) 64px; padding-top: var(--space-52); padding-bottom: var(--space-52); }
+.social-band__text { flex: 1 1 min(100%, 420px); }
+.social-band h2 { font-size: 30px; }
+.social-band p { margin-top: var(--space-8); }
+.social-band a:focus-visible { outline-color: var(--on-accent); }
+
+/* ---------- Pied de page ---------- */
+.site-footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8) var(--space-32); padding-top: var(--space-28); padding-bottom: var(--space-28); }

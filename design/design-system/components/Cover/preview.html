@@ -1,0 +1,27 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8"><title>Cover</title>
+<style>
+html, body { margin: 0; }
+.cover { position: relative; width: 960px; height: 320px; background: var(--bg); overflow: hidden; }
+.cover svg { position: absolute; inset: 0; }
+.accent { fill: var(--accent); } .deep { fill: var(--accent-2); } .tint { fill: var(--accent-tint); } .white { fill: var(--panel); }
+.txt { position: absolute; left: 32px; bottom: 24px; width: 440px; }
+.name { font-family: var(--font-sans); font-size: 104px; line-height: .95; font-weight: 700; letter-spacing: -0.03em; color: var(--ink); margin: 0; }
+.tagline { font-family: var(--font-sans); font-size: 14px; line-height: 1.5; color: var(--ink-2); margin: 16px 0 0; }
+</style></head>
+<body><div class="cover">
+<!-- Blocs : accent 268x172, panel 440x92, accent-tint 148x172, accent-2 en bord droit
+     Disposition : panneaux arrondis séparés de space-24, comme les sections de la page
+     Motif : la frise, « point 24px, trait 4px », trois points comme les trois derniers postes
+     Échelles : rayon r-panel, écarts space-24, dot et line -->
+<svg width="960" height="320" viewBox="0 0 960 320" aria-hidden="true">
+<rect class="accent" x="480" y="24" width="268" height="156" rx="28"></rect>
+<rect class="tint" x="772" y="24" width="148" height="66" rx="28"></rect>
+<rect class="deep" x="772" y="114" width="148" height="66" rx="28"></rect>
+<rect class="white" x="480" y="204" width="440" height="92" rx="28"></rect>
+<rect class="accent" x="520" y="248" width="360" height="4"></rect>
+<circle class="accent" cx="532" cy="250" r="12"></circle><circle class="accent" cx="652" cy="250" r="12"></circle><circle class="accent" cx="772" cy="250" r="12"></circle>
+</svg>
+<div class="txt"><h1 class="name">Julien<br>Del Rio</h1><p class="tagline">Panneaux blancs, une seule police, un seul bleu gris.</p></div>
+</div></body></html>

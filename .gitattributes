@@ -1,0 +1,2 @@
+# Keep design reference files byte-for-byte identical to their source
+/design/** -text

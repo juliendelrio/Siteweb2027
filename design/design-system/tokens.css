@@ -1,0 +1,58 @@
+/* Julien Del Rio Design System — generated from tokens.json */
+:root, [data-theme="light"] {
+  --bg: #edeff4;
+  --panel: #ffffff;
+  --ink: #171b26;
+  --ink-2: #585e6b;
+  --accent: #4a5f7e;
+  --accent-2: #2c3b52;
+  --accent-tint: #dce1ea;
+  --on-accent: #ffffff;
+}
+:root {
+  --space-4: 4px;
+  --space-8: 8px;
+  --space-12: 12px;
+  --space-14: 14px;
+  --space-20: 20px;
+  --space-24: 24px;
+  --space-26: 26px;
+  --space-28: 28px;
+  --space-32: 32px;
+  --space-36: 36px;
+  --space-40: 40px;
+  --space-52: 52px;
+  --space-56: 56px;
+  --space-72: 72px;
+  --r-panel: 28px;
+  --r-photo: 24px;
+  --r-image: 16px;
+  --r-button: 8px;
+  --r-full: 50%;
+  --content: 1280px;
+  --gutter: clamp(24px, 6vw, 80px);
+  --panel-pad: clamp(24px, 3.4vw, 44px);
+  --photo-size: 240px;
+  --text-h1: clamp(40px, 4.8vw, 62px);
+  --dot: 24px;
+  --line: 4px;
+  --dot-vertical: 18px;
+  --line-vertical: 3px;
+  --focus-width: 3px;
+  --focus-offset: 3px;
+  --font-sans: 'Archivo', Arial, sans-serif;
+}
+.heading-1 { font-family: var(--font-sans); font-size: 62px; line-height: 1.08; font-weight: 700; letter-spacing: -0.03em; }
+.heading-2 { font-family: var(--font-sans); font-size: 38px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.heading-band { font-family: var(--font-sans); font-size: 30px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; }
+.year { font-family: var(--font-sans); font-size: 34px; line-height: 1; font-weight: 700; letter-spacing: 0; }
+.job-title { font-family: var(--font-sans); font-size: 22px; line-height: 1.3; font-weight: 700; letter-spacing: 0; }
+.post-title { font-family: var(--font-sans); font-size: 21px; line-height: 1.35; font-weight: 700; letter-spacing: 0; }
+.lead { font-family: var(--font-sans); font-size: 21px; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+.text-body { font-family: var(--font-sans); font-size: 18px; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+.text-button { font-family: var(--font-sans); font-size: 18px; line-height: 1.6; font-weight: 500; letter-spacing: 0; }
+.site-name { font-family: var(--font-sans); font-size: 20px; line-height: 1.6; font-weight: 600; letter-spacing: 0; }
+.post-date { font-family: var(--font-sans); font-size: 16px; line-height: 1.6; font-weight: 400; letter-spacing: 0; }
+.year-vertical { font-family: var(--font-sans); font-size: 25px; line-height: 28px; font-weight: 700; letter-spacing: 0; }
+.job-title-vertical { font-family: var(--font-sans); font-size: 19px; line-height: 1.3; font-weight: 700; letter-spacing: 0; }
+.text-vertical { font-family: var(--font-sans); font-size: 17px; line-height: 1.5; font-weight: 400; letter-spacing: 0; }

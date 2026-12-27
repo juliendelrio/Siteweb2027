@@ -1,0 +1,99 @@
+# Julien Del Rio, Design System
+
+Design system personnel de **Julien Del Rio**, consultant IA chez Numih France (Toulouse). Il sert au site personnel et aux supports qui en découlent.
+
+Direction : des panneaux blancs arrondis sur un fond gris bleuté, une seule police, un seul accent bleu gris. Clair, calme, facile à lire.
+
+## Source
+
+- Maquette de référence, validée le 26 décembre 2026 : [33. Bleu gris](https://claude.ai/artifact/UgqXmsSGf8zcVbk3BK45fR#artboard-declinaisons/BleuGris.dc.html). En cas de doute, elle a raison.
+- La page complète est reproduite dans `components/PageAccueil/preview.html`.
+- L’ancien site est documenté comme archive dans `site-actuel.md` : ne pas en reprendre les couleurs, le logo ni les mises en page.
+
+## Contenu et voix
+
+- **Première personne**, calme, technique, sans jargon marketing.
+- **Français par défaut**, anglais possible pour le CV et les réseaux.
+- **Vouvoiement** dans les contextes pros, **tutoiement** acceptable dans les billets tech décontractés.
+- **Pas de superlatifs** : « révolutionnaire », « incroyable » et « game-changer » sont bannis.
+- **Direct et précis** : « Consultant IA, Numih France » plutôt que « Passionné de tech et d’innovation ».
+- **Casse de phrase partout**, boutons compris. Pas de capitales espacées ni de numéros de section.
+- **Dates en toutes lettres** : « 20 novembre 2025 », « Août 2026 à aujourd’hui ».
+- **Ponctuation française** : espace insécable avant `:` `;` `?` `!`, apostrophe typographique `’`.
+- **Pas de tiret cadratin**, pas d’emoji dans l’interface.
+
+| Préférer | Éviter |
+|---|---|
+| « Au menu » | « Découvrez » |
+| « Billets » | « Articles » (sauf dans la navigation) |
+| « Retour d’expérience » | « Use case » |
+
+### Accroche
+
+- Pour les réseaux sociaux : **« Intelligence artificielle et souveraineté »**. L’écrire telle quelle, sans abréger en « IA ».
+- Sur une bannière, elle est le texte principal, sur deux lignes : « Intelligence artificielle » puis « et souveraineté ».
+- Sous le nom (titre LinkedIn, CV), la faire précéder du métier : « Consultant IA · Intelligence artificielle et souveraineté ».
+
+## Couleurs
+
+- Poser la page sur `bg` et chaque section sur un `panel` blanc.
+- Écrire en `ink`. Garder `ink-2` pour les dates et les périodes.
+- `accent` est la seule couleur : liens, bouton principal, frise, bandeau réseaux. Ne pas en ajouter une autre.
+- `accent-2` sert au survol des liens, `accent-tint` au bouton secondaire.
+- Tous ces couples texte et fond dépassent 4,5:1.
+- Le système ne définit pas de couleurs d’état (succès, erreur) ni de thème sombre.
+
+## Typographie
+
+- **Archivo seule**, en 400, 500, 600 et 700, depuis Google Fonts. Pas de police mono ni d’italique.
+- Texte en `text-body` (18px, interligne 1.6), introduction en `lead` (21px), dates en `post-date` (16px).
+- Titres en 700 : `h1` de 40 à 62px avec `text-h1`, `heading-2` (38px), `heading-band` (30px) dans le bandeau.
+- `post-title` (21px), `job-title` (22px) et `year` (34px), en 700 aussi.
+- 500 pour les boutons, 600 pour le nom dans la barre du haut.
+
+## Formes et mise en page
+
+- Rayons : `r-panel` 28px, `r-photo` 24px, `r-image` 16px, `r-button` 8px.
+- **Aucune ombre**, aucun filet, aucune bordure. Les surfaces se séparent par la couleur de fond.
+- Largeur maximale `content` (1280px), marges `gutter` de 24 à 80px.
+- 24px entre deux panneaux, padding `panel-pad` de 24 à 44px.
+- Texte aligné à gauche.
+- Tout passe à la ligne sans point de rupture. Seule la frise change de forme : verticale sous 720px de largeur utile.
+
+## Images
+
+- Portrait détouré, `assets/Photos/portrait-detoure.png`, toujours sur un carré blanc.
+- Images de billet au format 3:2, coins de 16px, dans `assets/Billets/`.
+- Pas de dégradé ni de motif en fond.
+
+## Interaction
+
+- Liens : `accent`, puis `accent-2` au survol.
+- Focus visible obligatoire : anneau de 3px en `accent`, écart de 3px, blanc sur le bandeau réseaux.
+- Pas d’animation.
+
+## Logo et icônes
+
+- Pas de logo : écrire « Julien Del Rio » en Archivo 600.
+- La maquette n’utilise pas d’icônes. Ne pas en ajouter pour décorer.
+
+## Index
+
+| Fichier | Rôle |
+|---|---|
+| `tokens.json`, `tokens.css` | Couleurs, typographie, espacements, rayons, mise en page, frise |
+| `components/bundle.css` | Styles de tous les composants |
+| `components/PageAccueil`, `components/PageAccueilMobile` | Page d’accueil complète |
+| `components/SiteHeader`, `Hero`, `Panel`, `PostCard`, `Timeline`, `SocialBand`, `SiteFooter`, `Button`, `Link` | Un aperçu et un guide par composant |
+| `assets/Photos`, `assets/Billets` | Portrait détouré et images de billet |
+| `site-actuel.md`, `assets/Site-actuel/` | Archive du site actuel, à ne pas réutiliser |
+
+---
+
+## Consuming this system (generated — do not edit)
+
+- **Slides deck:** take colours, type sizes, spacing and radii from `project/tokens.json`. The one family, Archivo, loads from Google Fonts: the system holds no font file.
+- **Design canvas:** load `project/tokens.css`, then `project/components/bundle.css`. Values are in `project/tokens.json`.
+- **Components:** plain HTML with the classes of `project/components/bundle.css`; there is no script to load. Copy the markup from `project/components/<Name>/preview.html` and read `project/components/<Name>/README.md`.
+- **Pictures:** the portrait and the post images are uploads named in `project/design-system.json`, under `assetGroups`.
+- **Archive:** `project/site-actuel.md`, `project/components/SiteActuelIdentite` and `project/components/SiteActuelPages` describe the previous site. Do not build from them.

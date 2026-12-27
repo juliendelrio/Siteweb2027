@@ -1,0 +1,93 @@
+{
+  "v": 3,
+  "assetGroups": {
+    "notes": {
+      "files": {},
+      "name": "notes",
+      "order": []
+    },
+    "Site-actuel": {
+      "name": "Site-actuel",
+      "order": [
+        "logo-jdr.jpg",
+        "portrait.jpg",
+        "accueil.jpg",
+        "accueil-cv.jpg",
+        "accueil-reseaux.jpg",
+        "accueil-billets.jpg",
+        "articles.jpg",
+        "billet.jpg",
+        "contact.jpg",
+        "mobile.jpg"
+      ],
+      "files": {}
+    },
+    "Photos": {
+      "name": "Photos",
+      "order": [
+        "portrait-detoure.png"
+      ],
+      "files": {
+        "portrait-detoure.png": {
+          "name": "portrait-detoure.png",
+          "blob": "f31bd1a2b3002864a3e7d25fefb5bcc6",
+          "size": 331460,
+          "type": "image/png"
+        }
+      }
+    },
+    "Billets": {
+      "name": "Billets",
+      "order": [
+        "transcrire-audio-n8n.jpg",
+        "plugin-wordpress.jpg",
+        "vibe-coding.jpg"
+      ],
+      "files": {
+        "transcrire-audio-n8n.jpg": {
+          "name": "transcrire-audio-n8n.jpg",
+          "blob": "02778d445ca9cf623a931888a9189699",
+          "size": 87373,
+          "type": "image/jpeg"
+        },
+        "plugin-wordpress.jpg": {
+          "name": "plugin-wordpress.jpg",
+          "blob": "737d130450572ecae3711e3a4be6a65e",
+          "size": 110550,
+          "type": "image/jpeg"
+        },
+        "vibe-coding.jpg": {
+          "name": "vibe-coding.jpg",
+          "blob": "9338203058cb220e2346b0fc89864b4b",
+          "size": 96776,
+          "type": "image/jpeg"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "createdOnFiles": {
+    "at": "2026-11-30T08:26:11.794Z",
+    "v": 1
+  },
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "groups": [
+    "Photos",
+    "Billets",
+    "Site-actuel",
+    "notes"
+  ],
+  "layout": "files",
+  "libraries": [],
+  "sections": {},
+  "title": "Julien Del Rio Design System",
+  "lastChange": {
+    "by": "Julien",
+    "at": "2026-12-26T15:44:54Z",
+    "via": "Claude",
+    "note": "Ajout de l’accroche pour les réseaux sociaux"
+  }
+}
