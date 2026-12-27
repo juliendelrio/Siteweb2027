@@ -110,7 +110,7 @@ Le HTML des aperçus `PageBillet` et `PageBilletMobile` est identique à celui d
 
 ### Entre les décisions et le CSS (maquettes et design system)
 
-- **Billets en 3 colonnes dès 720px utiles** : le CSS ne le fait pas. `.posts` demande 260px au moins par colonne, donc 828px utiles pour trois colonnes. Entre 720 et 827px utiles (page d'environ 890 à 1020px), les billets passent sur **2 colonnes**, alors que la frise en a bien 3. Aucune maquette ne montre cette largeur.
+- **Billets en 3 colonnes dès 720px utiles** : décision confirmée le 27 décembre 2026, mais le CSS ne le fait pas. `.posts` demande 260px au moins par colonne, donc 828px utiles pour trois colonnes. Entre 720 et 827px utiles (page d'environ 890 à 1020px), les billets passent sur 2 colonnes. **À corriger dans les styles du site** : `grid-template-columns: repeat(3, minmax(0, 1fr))` sur `.posts`, comme pour la frise. La règle existante sous 720px reste valable.
 - **Archivo hébergée avec le site** : `bundle.css` commence par un `@import` de Google Fonts, à retirer en reprenant le fichier.
 - **Pagination** : `Billets33` et `Billets33Mobile` montrent une page 2 pour l'exemple, alors que les 9 billets tiennent sur une page.
 - **Frises à 4 colonnes** (bénévolat, CV) : elles passent à 2 colonnes entre 720 et 959px utiles, pas à 3.
