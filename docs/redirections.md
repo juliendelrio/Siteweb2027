@@ -33,7 +33,7 @@ Soit **9 billets**, à reprendre tous.
 | `/feed/` | Flux RSS du nouveau site |
 | `<adresse d'un billet>/feed/` | Le billet |
 | `/sitemap_index.xml`, `/wp-sitemap.xml` | `/sitemap.xml` |
-| `/?p=312`, `/?p=292`, `/?p=272` et autres liens courts | Le billet correspondant (numéros des 6 autres à relever dans WordPress) |
+| `/?p=312`, `/?p=292`, `/?p=272`, `/?p=223` (ChatGPT #2) et autres liens courts | Le billet correspondant (numéros des 5 autres à relever dans WordPress) |
 | `/element_category/…`, `/fusion_tb_category/…` (pages techniques du thème WordPress) | `/` |
 | `http://` et `www.` | `https://juliendelrio.fr`, en une seule redirection |
 
@@ -62,7 +62,7 @@ Consultée le 27 décembre 2026 (performances sur 16 mois, indexation, liens, ex
 
 ## À compléter
 
-- Numéros `?p=` des 6 billets restants.
+- Numéros `?p=` des 5 billets restants.
 
 ## Contrôle
 

@@ -20,7 +20,9 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 ## 2. Mobile
 
 - Conception à partir de 320px de large, sans défilement horizontal. [auto]
-- Les maquettes mobiles font foi à 390px, les maquettes ordinateur à 1280px. [manuel]
+- Les maquettes font foi à 390px (mobile), 768px (tablette, pour l'accueil et le billet) et 1280px (ordinateur). Accueil de référence : `Accueil33`. [manuel]
+- Passage de mobile à ordinateur à 768px, article élargi dès 1100px. [manuel]
+- Billets et frise en 3 colonnes dès que le panneau offre 720px utiles. Le CSS du design system ne le fait qu'à 828px pour les billets : **à corriger dans les styles du site**. Rendu à contrôler entre 890 et 1020px de large. [auto]
 - Une seule page HTML par adresse, adaptée par le CSS : pas de version mobile séparée. [manuel]
 - Zones tactiles de 44px de haut au moins pour le menu, les boutons et les liens isolés. [manuel]
 - Zoom jamais bloqué, texte lisible à 200 %. [manuel]
@@ -68,7 +70,8 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 - Objectif : WCAG 2.2 niveau AA. [auto] et [manuel], car les outils automatiques ne détectent qu'une partie des problèmes.
 - Navigation complète au clavier, focus toujours visible, lien d'évitement vers le contenu. [manuel]
 - Contraste de 4,5:1 au moins pour le texte. Couples de la maquette mesurés entre 4,96 et 14,95 : conformes. [auto]
-- Focus blanc dans le bandeau réseaux : celui de la maquette y a un contraste de 1:1, donc invisible. **Écart assumé avec la maquette.** [manuel]
+- Focus blanc dans le bandeau réseaux, comme dans le design system. [manuel]
+- Code et tableaux larges : ils défilent dans leur cadre, accessible au clavier, jamais la page entière. [auto]
 - Texte alternatif obligatoire pour les images de billet, vide si l'image est décorative. [auto]
 - Langue de la page déclarée, titres hiérarchisés, zones de page identifiées. [auto]
 - Page courante du menu signalée visuellement, et pas seulement par `aria-current`. [manuel]
@@ -78,7 +81,7 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 ## 7. Vie privée, dès la conception et par défaut
 
 - Aucun cookie, aucun stockage local, aucun traceur : **pas de bandeau de consentement**. [auto]
-- Aucune requête vers un tiers à l'affichage, hors notre propre serveur Umami. Les maquettes chargent Archivo depuis Google Fonts : **la police sera servie par le site**. [auto]
+- Aucune requête vers un tiers à l'affichage, hors notre propre serveur Umami. Le design system charge Archivo depuis Google Fonts : **la police sera servie par le site** (issue n° 1). [auto]
 - Pas de contenu intégré (vidéo, message de réseau social) : un lien ou une image à la place. [auto]
 - Réseaux sociaux en simples liens, sans bouton de partage actif. [auto]
 - Mesure d'audience avec Umami : hébergé par nos soins, sur un sous-domaine, sans cookie, limité aux pages vues et à la provenance. Réglage « Ne pas me pister » du navigateur respecté, durée de conservation limitée, conditions d'exemption de consentement de la CNIL à vérifier avant l'activation. [manuel]
@@ -90,6 +93,9 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 ## 8. Contenu et publication
 
 - Un billet sans titre, date, description, image ou texte alternatif est refusé. [auto]
+- Adresse du post LinkedIn : champ facultatif de chaque billet. Sans elle, « Réagir sur LinkedIn » mène au profil. [auto]
+- Liste des billets paginée dès le départ, pagination masquée tant qu'il n'y a qu'une page. [auto]
+- Dans un même billet, chaque section peut s'afficher en 1, 2 ou 3 colonnes. Sur mobile, toujours une seule colonne, dans l'ordre de lecture. Pas encore maquetté. [manuel]
 - Aucune publication sans relecture humaine de la pull request. [manuel]
 - Le dépôt étant public, un brouillon poussé est visible de tous. [à garder en tête]
 - Règles d'écriture du design system appliquées : typographie française, dates en toutes lettres, pas de superlatifs. [manuel]
@@ -108,8 +114,10 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 4. **Ancien site** : WordPress gardé tel quel quelques semaines, puis sauvegardé ailleurs et supprimé.
 5. **Langue** : français seul pour commencer.
 
-Reste à décider : les écarts internes à la maquette, voir `design/README.md`.
+6. **Maquettes** : complètes et validées, décisions et écarts dans `design/README.md`.
 
-## Pages sans maquette
+## Reste à fournir
 
-Billet, liste des billets, contact, page 404, mentions légales.
+- Mentions légales : hébergeur, conditions de réutilisation, mesure d'audience, durée de conservation des journaux.
+- Adresses des posts LinkedIn des billets.
+- Rendu des sections en 2 et 3 colonnes, à valider sur une proposition.
