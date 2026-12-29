@@ -83,6 +83,11 @@ expect('home X-Robots-Tag', home.headers['x-robots-tag'], auth ? /noindex/ : und
 for (const path of ['/articles/', '/cv/', '/contact/', '/mentions-legales/', '/sitemap.xml', '/index.xml']) {
   expect(path, (await get(path)).status, 200);
 }
+// The pages online are the ones just generated, not those of a previous version.
+for (const path of ['/', '/articles/', '/cv/', '/contact/', '/mentions-legales/']) {
+  const built = readFileSync(new URL(`../../public${path}index.html`, import.meta.url), 'latin1');
+  expect(`${path} is the generated version`, (await get(path)).body === built, true);
+}
 const modified = home.headers['last-modified'];
 // The hosting removes this date from HTML pages only: they are then sent in full.
 if (CONNECT_TO) expect('home last modification date', modified, /GMT$/);
