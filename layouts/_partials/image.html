@@ -2,6 +2,7 @@
   Responsive WebP image, without the metadata of the original file.
   image: page resource; alt; sizes; widths: candidate widths in pixels
   class, eager, priority: optional
+  cover: true to show images in the 1200 x 630 social format uncropped
 */ -}}
 {{- $image := .image -}}
 {{- if not (reflect.IsImageResourceProcessable $image) -}}
@@ -17,8 +18,13 @@
     {{- if lt . $largest -}}{{- $versions = $versions | append ($image.Resize (printf "%dx webp q80" .)) -}}{{- end -}}
   {{- end -}}
   {{- $versions = $versions | append ($image.Resize (printf "%dx webp q80" $largest)) -}}
+  {{- $class := .class -}}
+  {{- $ratio := div (float $image.Width) $image.Height -}}
+  {{- if and .cover (gt $ratio 1.85) (lt $ratio 1.95) -}}
+    {{- $class = trim (printf "%s is-whole" ($class | default "")) " " -}}
+  {{- end -}}
   {{- $srcset := slice -}}
   {{- range $versions -}}{{- $srcset = $srcset | append (printf "%s %dw" .RelPermalink .Width) -}}{{- end -}}
   {{- $main := index (last 1 $versions) 0 -}}
-<img{{ with .class }} class="{{ . }}"{{ end }} src="{{ $main.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}" width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ .alt }}"{{ if .priority }} fetchpriority="high"{{ end }}{{ if not .eager }} loading="lazy"{{ end }}>
+<img{{ with $class }} class="{{ . }}"{{ end }} src="{{ $main.RelPermalink }}" srcset="{{ delimit $srcset ", " }}" sizes="{{ .sizes }}" width="{{ $main.Width }}" height="{{ $main.Height }}" alt="{{ .alt }}"{{ if .priority }} fetchpriority="high"{{ end }}{{ if not .eager }} loading="lazy"{{ end }}>
 {{- end -}}

@@ -54,6 +54,12 @@ RewriteRule ^ - [E=ORIGIN:https://juliendelrio.fr]
 RewriteRule (^|/)\.(?!well-known(/|$)) - [R=404,L]
 
 # WordPress short links
+RewriteCond %{QUERY_STRING} (?:^|&)p=336(?:&|$)
+RewriteRule ^$ %{ENV:ORIGIN}/2026/12/28/lia-cest-addictif-et-la-charge-mentale/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)p=332(?:&|$)
+RewriteRule ^$ %{ENV:ORIGIN}/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/ [R=301,L,QSD]
+RewriteCond %{QUERY_STRING} (?:^|&)p=328(?:&|$)
+RewriteRule ^$ %{ENV:ORIGIN}/2026/12/28/lia-dans-ma-vie-perso-ce-que-jy-gagne-ce-que-je-risque/ [R=301,L,QSD]
 RewriteCond %{QUERY_STRING} (?:^|&)p=321(?:&|$)
 RewriteRule ^$ %{ENV:ORIGIN}/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/ [R=301,L,QSD]
 RewriteCond %{QUERY_STRING} (?:^|&)p=312(?:&|$)

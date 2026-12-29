@@ -3,6 +3,7 @@
   "rules": {
     "doctype-style": "off",
     "long-title": "off",
+    "valid-id": ["error", { "relaxed": true }],
     "no-trailing-whitespace": "off",
     "prefer-native-element": ["error", { "exclude": ["region"] }]
   }

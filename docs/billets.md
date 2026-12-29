@@ -31,6 +31,8 @@ Un billet daté dans le futur n'apparaît qu'au premier déploiement après cett
 | Citation | `> Texte`, puis `{source="Auteur"}` sur la ligne suivante |
 
 - Images en JPEG, PNG, WebP, AVIF ou GIF, idéalement larges de 1840px. Le site crée les tailles utiles et retire les métadonnées. **Le fichier d'origine reste public dans le dépôt, avec les siennes** : retirer la position GPS d'une photo avant de l'ajouter.
+- L'image principale est recadrée au format 3:2. Une image au format de partage (1200×630) est montrée entière, car elle contient souvent du texte.
+- Deux billets le même jour : ajouter l'heure à la date (`2027-01-05T14:30:00`) pour fixer leur ordre.
 - Les espaces insécables devant `? ! : ;` et dans les guillemets « » sont ajoutés automatiquement.
 
 ## Sections en 2 ou 3 colonnes

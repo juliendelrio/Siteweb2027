@@ -7,6 +7,7 @@
       {{ with partial "post-data.html" . -}}
       {{ partial "image.html" (dict
         "image" .
+        "cover" true
         "alt" $.Params.coverAlt
         "class" "prose__cover wide"
         "widths" (slice 480 720 960 1280 1840)

@@ -4,6 +4,7 @@
   {{ with partial "post-data.html" $page -}}
   {{ partial "image.html" (dict
     "image" .
+    "cover" true
     "alt" $page.Params.coverAlt
     "widths" (slice 240 360 480 720 960)
     "sizes" (cond (eq $.index 0)
