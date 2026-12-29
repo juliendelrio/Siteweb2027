@@ -1,0 +1,2 @@
+{{- /* {source="…"} on the line below the quote */ -}}
+<blockquote>{{ .Text }}{{ with .Attributes.source }}<footer>{{ . }}</footer>{{ end }}</blockquote>

@@ -38,6 +38,8 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Check the site
         run: npm run check
+      - name: Test the posts
+        run: bash tests/posts.test.sh
       - uses: ./.github/actions/setup-rclone
       - name: Test the deployment script
         run: bash tests/deploy.test.sh

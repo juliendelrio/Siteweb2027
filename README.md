@@ -15,9 +15,10 @@ Node.js 24 ne sert qu'aux contrôles, pas à la génération.
 npm ci --ignore-scripts
 hugo --panicOnWarning --cleanDestinationDir
 npm run check
+bash tests/posts.test.sh
 ```
 
-Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens internes, aucune ressource tierce, aucun style ni script en ligne.
+Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens internes, aucune ressource tierce, aucun style ni script en ligne, images sans métadonnées, champs obligatoires des billets.
 
 ## Dossiers
 
@@ -35,6 +36,10 @@ Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens 
 ## Mettre en ligne
 
 Voir `docs/deploiement.md`.
+
+## Écrire un billet
+
+Voir `docs/billets.md`.
 
 ## Changer de version de Hugo
 

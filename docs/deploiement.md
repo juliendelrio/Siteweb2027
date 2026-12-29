@@ -43,6 +43,6 @@ Le dépôt est public : ne jamais écrire ces valeurs dans un fichier, une issue
 
 ## Revenir à une version précédente
 
-Annuler la fusion fautive avec le bouton *Revert* de sa pull request, puis fusionner : le site précédent est régénéré et renvoyé. À essayer et à chronométrer sur la préproduction.
+Annuler la fusion fautive avec le bouton *Revert* de sa pull request, puis fusionner : le site précédent est régénéré et renvoyé. Essayé sur la préproduction le 29 décembre 2026 : 3 min 14, contrôles compris.
 
 Pour la bascule, remplacer dans `www/.htaccess` le bloc `routing-before` par `routing-after`. Pour revenir à WordPress, faire l'inverse : aucun fichier n'est déplacé.

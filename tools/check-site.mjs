@@ -1,4 +1,4 @@
-// Checks the generated site: internal links, third-party requests, inline code.
+// Checks the generated site: internal links, third-party requests, inline code, images.
 // Usage: node tools/check-site.mjs [folder]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
@@ -55,6 +55,11 @@ for (const [path, content] of html) {
   const base = urlOf(path);
   for (const [, tag, attributes] of content.matchAll(/<([a-z][a-z0-9-]*)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*\/?>/g)) {
     const attribute = (name) => attributes.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
+    if (tag === 'img') {
+      for (const name of ['width', 'height', 'alt']) {
+        if (attribute(name) === undefined) errors.push(`${source}: image without ${name}: ${attribute('src')}`);
+      }
+    }
     if (attribute('style') !== undefined) errors.push(`${source}: inline style on <${tag}>`);
     if (/\son[a-z]+=/.test(attributes)) errors.push(`${source}: inline event handler on <${tag}>`);
     if (tag === 'style') errors.push(`${source}: inline <style>`);
@@ -77,6 +82,24 @@ for (const path of files.filter((name) => name.endsWith('.css'))) {
   const css = readFileSync(path, 'utf8');
   for (const [, url] of css.matchAll(/url\(\s*["']?([^"')]+)/g)) checkTarget(source, url, urlOf(path), true);
   if (/@import/.test(css)) errors.push(`${source}: @import left in CSS`);
+}
+
+// Images: WebP or AVIF only, without the metadata of the original file.
+for (const path of files.filter((name) => /\.(jpe?g|png|gif|tiff?|bmp|webp|avif)$/i.test(name))) {
+  const source = relative(root, path);
+  const data = readFileSync(path);
+  if (/\.webp$/i.test(path)) {
+    for (let offset = 12; offset + 8 <= data.length; ) {
+      const chunk = data.toString('latin1', offset, offset + 4);
+      if (chunk === 'EXIF' || chunk === 'XMP ') errors.push(`${source}: metadata left in the image`);
+      const size = data.readUInt32LE(offset + 4);
+      offset += 8 + size + (size % 2);
+    }
+  } else if (/\.avif$/i.test(path)) {
+    if (/Exif|application\/rdf\+xml/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
+  } else {
+    errors.push(`${source}: original image published`);
+  }
 }
 
 if (errors.length > 0) {

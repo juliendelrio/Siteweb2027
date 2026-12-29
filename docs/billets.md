@@ -1,0 +1,54 @@
+# Écrire un billet
+
+Un billet est un dossier dans `content/articles/`, avec un fichier `index.md` et ses images. Le nom du dossier termine l'adresse : `content/articles/mon-billet/` daté du 5 janvier 2027 donne `/2027/01/05/mon-billet/`. Une fois le billet en ligne, ne changer ni le dossier ni la date.
+
+## En-tête
+
+```yaml
+---
+title: "Titre du billet"
+date: 2027-01-05
+description: "Une ou deux phrases, pour Google et le flux RSS."
+cover: cover.jpg
+coverAlt: "Ce que montre l’image principale"
+linkedin: https://www.linkedin.com/posts/…
+---
+```
+
+Tout est obligatoire, sauf `linkedin` : sans lui, « Réagir sur LinkedIn » mène au profil. S'il manque un champ, une image ou un texte alternatif, le site n'est pas généré et le message indique le fichier.
+
+Un billet daté dans le futur n'apparaît qu'au premier déploiement après cette date.
+
+## Contenu
+
+| Élément | Écriture |
+|---|---|
+| Titres | `##` puis `###`. Le `#` est réservé au titre du billet |
+| Image et légende | `![Texte alternatif](image.jpg "Légende facultative")` |
+| Image décorative | `![](image.jpg)`, puis `{decorative=true}` sur la ligne suivante |
+| Tableau | Tableau Markdown, puis `{caption="Titre du tableau"}` sur la ligne suivante. La première colonne nomme chaque ligne |
+| Code | Bloc ouvert par ` ```bash {label="Ce que montre le code"} ` |
+| Citation | `> Texte`, puis `{source="Auteur"}` sur la ligne suivante |
+
+- Images en JPEG, PNG, WebP, AVIF ou GIF, idéalement larges de 1840px. Le site crée les tailles utiles et retire les métadonnées. **Le fichier d'origine reste public dans le dépôt, avec les siennes** : retirer la position GPS d'une photo avant de l'ajouter.
+- Les espaces insécables devant `? ! : ;` et dans les guillemets « » sont ajoutés automatiquement.
+
+## Sections en 2 ou 3 colonnes
+
+Séparer les colonnes par une ligne `---`. Le nombre de parties donne le nombre de colonnes.
+
+```markdown
+{{< columns >}}
+### Première colonne
+
+Texte.
+
+---
+
+### Deuxième colonne
+
+Texte.
+{{< /columns >}}
+```
+
+Les colonnes passent l'une sous l'autre quand la place manque : toujours sur mobile, et aussi sur tablette pour 3 colonnes. Ne pas y mettre de code contenant une ligne `---`.

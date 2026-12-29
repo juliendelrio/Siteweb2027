@@ -6,7 +6,10 @@
   <title>{{ block "title" . }}{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}{{ end }}</title>
   <meta name="description" content="{{ .Description | default site.Params.description }}">
   {{- if ne .Kind "404" }}
-  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="canonical" href="{{ block "canonical" . }}{{ .Permalink }}{{ end }}">
+  {{- end }}
+  {{- with site.Home.OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
   {{- end }}
   {{ partial "styles.html" . }}
 </head>

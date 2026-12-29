@@ -1,0 +1,17 @@
+{{ define "title" }}{{ .Title }}{{ with .Paginator }}{{ if gt .PageNumber 1 }}, page {{ .PageNumber }}{{ end }}{{ end }} · {{ site.Title }}{{ end }}
+{{ define "canonical" }}{{ .Paginator.URL | absURL }}{{ end }}
+{{ define "main" }}
+<div class="page-head wrap">
+  <h1>{{ .Title }}</h1>
+</div>
+<div class="stack wrap">
+  <section class="panel" aria-label="Liste des billets">
+    <div class="posts">
+      {{- range $index, $page := .Paginator.Pages }}
+      {{ partial "post-card.html" (dict "page" $page "heading" "h2" "index" $index) }}
+      {{- end }}
+    </div>
+    {{- partial "pagination.html" .Paginator }}
+  </section>
+</div>
+{{ end }}

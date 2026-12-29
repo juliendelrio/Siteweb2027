@@ -40,6 +40,7 @@ Fait tôt, car c'est l'inconnue principale.
 ### 4. Reprise des contenus
 
 - Les 10 billets convertis en Markdown, avec leurs images d'origine, à la même adresse.
+- Remplacer les 3 billets d'essai du lot 3 : leur texte est provisoire.
 - Texte repris sans réécriture. Fautes ou liens morts signalés, pas corrigés d'office.
 - Redirections de `redirections.md` et test automatique de chaque ancienne adresse.
 
@@ -86,7 +87,8 @@ Fait tôt, car c'est l'inconnue principale.
 |---|---|---|
 | Billets | Un dossier par billet : `index.md` et ses images | Tout est au même endroit |
 | Billets par page | 12 | Lignes complètes en 3 colonnes ; les 10 billets tiennent sur une page |
-| Colonnes | Un raccourci Hugo autour des sections concernées, une colonne par défaut | Reste lisible en Markdown |
+| Colonnes | Un raccourci Hugo autour des sections concernées, une colonne par défaut (voir `billets.md`) | Reste lisible en Markdown |
+| Images | WebP seul, en 3 à 5 tailles | Lu par tous les navigateurs récents, une seule balise comme dans la maquette |
 | Coloration du code | Aucune au départ | Absente des maquettes, et évite des styles en ligne interdits par la politique de sécurité |
 | Outils de contrôle | npm autorisé dans les contrôles seulement | Le site se génère avec Hugo seul |
 
