@@ -1,0 +1,18 @@
+{{- /* page; heading: h2 or h3; index: position in the list */ -}}
+{{- $page := .page -}}
+<article class="post">
+  {{ with partial "post-data.html" $page -}}
+  {{ partial "image.html" (dict
+    "image" .
+    "alt" $page.Params.coverAlt
+    "widths" (slice 240 360 480 720 960)
+    "sizes" (cond (eq $.index 0)
+      "(min-width: 890px) 27vw, (min-width: 768px) 240px, 90vw"
+      "(min-width: 890px) 27vw, (min-width: 680px) 240px, 116px")
+    "eager" (lt $.index 3)
+    "priority" (eq $.index 0)) }}
+  {{- end }}
+  <p class="post__date">{{ partial "post-date.html" $page }}</p>
+  {{ if eq .heading "h2" }}<h2 class="post__title">{{ $page.Title }}</h2>{{ else }}<h3>{{ $page.Title }}</h3>{{ end }}
+  <a href="{{ $page.RelPermalink }}" aria-label="Lire le billet : {{ $page.Title }}">Lire le billet</a>
+</article>

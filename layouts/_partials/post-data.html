@@ -1,0 +1,22 @@
+{{- /* Checks the required fields of a post and returns its cover image. */ -}}
+{{- $cover := false -}}
+{{- $file := .File.Path -}}
+{{- range $name, $value := dict "title" .Title "description" .Description "cover" .Params.cover "coverAlt" .Params.coverAlt -}}
+  {{- if not (strings.TrimSpace (string ($value | default ""))) -}}
+    {{- errorf "%s: missing field %q" $file $name -}}
+  {{- end -}}
+{{- end -}}
+{{- if .Date.IsZero -}}{{- errorf "%s: missing field \"date\"" $file -}}{{- end -}}
+{{- with .Params.linkedin -}}
+  {{- if not (hasPrefix . "https://www.linkedin.com/") -}}
+    {{- errorf "%s: \"linkedin\" must start with https://www.linkedin.com/" $file -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.cover -}}
+  {{- with $.Resources.Get . -}}
+    {{- $cover = . -}}
+  {{- else -}}
+    {{- errorf "%s: cover image %q not found next to the post" $file . -}}
+  {{- end -}}
+{{- end -}}
+{{- return $cover -}}

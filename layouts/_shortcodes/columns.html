@@ -1,0 +1,16 @@
+{{- /*
+  Section in 2 or 3 columns, separated by a line holding only ---
+  {{< columns >}} first --- second {{< /columns >}}
+*/ -}}
+{{- $parts := split (replaceRE `(?m)^---[ \t]*\r?$` "\x00" .Inner) "\x00" -}}
+{{- $count := len $parts -}}
+{{- if or (lt $count 2) (gt $count 3) -}}
+  {{- errorf "%s: a columns section needs 2 or 3 parts separated by ---, found %d" .Page.File.Path $count -}}
+{{- end -}}
+{{- .Page.Store.Set "columns" $count -}}
+<div class="columns cols-{{ $count }} wide">
+  {{- range $parts }}
+  <div>{{ $.Page.RenderString (dict "display" "block") (strings.TrimSpace .) }}</div>
+  {{- end }}
+</div>
+{{- .Page.Store.Delete "columns" -}}

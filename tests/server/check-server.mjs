@@ -121,6 +121,19 @@ for (const [name, pattern, type] of [
   expect(`${name} cache`, asset.headers['cache-control'], /max-age=31536000, immutable/);
 }
 
+// Posts, from the list to the page and its image
+const list = (await get('/articles/')).body;
+const post = list.match(/href="(\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/)"/)?.[1] ?? '/missing/';
+const builtPost = readFileSync(new URL(`../../public${post}index.html`, import.meta.url), 'latin1');
+expect(`${post} is the generated version`, (await get(post)).body === builtPost, true);
+await redirects(post.slice(0, -1), post);
+const image = await get(list.match(/<img src="([^"]+)"/)?.[1] ?? '/missing');
+expect('image status', image.status, 200);
+expect('image type', image.headers['content-type'], 'image/webp');
+expect('image cache', image.headers['cache-control'], /max-age=31536000, immutable/);
+const feed = await get('/index.xml');
+expect('feed holds the posts', feed.body.includes(`<link>https://juliendelrio.fr${post}</link>`), true);
+
 // Hidden files, folder listing, former WordPress entry points
 for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php']) {
   const { status } = await get(path);

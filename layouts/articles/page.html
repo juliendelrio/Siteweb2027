@@ -1,0 +1,39 @@
+{{ define "main" }}
+<div class="stack wrap">
+  <div class="reading">
+    <article class="panel prose">
+      <p class="prose__date">{{ partial "post-date.html" . }}</p>
+      <h1>{{ .Title }}</h1>
+      {{ with partial "post-data.html" . -}}
+      {{ partial "image.html" (dict
+        "image" .
+        "alt" $.Params.coverAlt
+        "class" "prose__cover wide"
+        "widths" (slice 480 720 960 1280 1840)
+        "sizes" "(min-width: 1150px) 920px, (min-width: 768px) 82vw, 86vw"
+        "eager" true
+        "priority" true) }}
+      {{- end }}
+      {{ partial "french-spaces.html" .Content }}
+      <div class="react">
+        <h2>Une question, un avis ?</h2>
+        <p>La discussion continue sur LinkedIn.</p>
+        <a class="btn" href="{{ .Params.linkedin | default site.Params.linkedin }}">Réagir sur LinkedIn</a>
+      </div>
+    </article>
+    {{- /* Hugo sorts posts from the newest: "next" is the newer one. */}}
+    {{- $older := .PrevInSection }}
+    {{- $newer := .NextInSection }}
+    {{- if or $older $newer }}
+    <nav class="post-nav" aria-label="Autres billets">
+      {{- with $older }}
+      <div class="panel"><p>Billet précédent</p><a rel="prev" href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+      {{- end }}
+      {{- with $newer }}
+      <div class="panel"><p>Billet suivant</p><a rel="next" href="{{ .RelPermalink }}">{{ .Title }}</a></div>
+      {{- end }}
+    </nav>
+    {{- end }}
+  </div>
+</div>
+{{ end }}

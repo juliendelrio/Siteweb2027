@@ -2,13 +2,41 @@ baseURL = 'https://juliendelrio.fr/'
 title = 'Julien Del Rio'
 defaultContentLanguage = 'fr'
 locale = 'fr-FR'
+timeZone = 'Europe/Paris'
 disableKinds = ['taxonomy', 'term']
+
+[outputs]
+home = ['html', 'rss']
+section = ['html']
+
+# Same addresses as the former WordPress site: the folder name ends the address.
+[permalinks.page]
+articles = '/:year/:month/:day/:contentbasename/'
+
+[pagination]
+pagerSize = 12
+disableAliases = true
+
+# Original images may hold metadata (position, device): only publish the
+# versions made by the templates.
+[[cascade]]
+[cascade.build]
+publishResources = false
+
+[markup.goldmark.parser]
+wrapStandAloneImageWithinParagraph = false
+[markup.goldmark.parser.attribute]
+block = true
+[markup.goldmark.extensions.typographer]
+leftDoubleQuote = '«&nbsp;'
+rightDoubleQuote = '&nbsp;»'
 
 [module.hugoVersion]
 min = '0.173.2'
 
 [params]
 description = "Site personnel de Julien Del Rio : billets d’humeur pro et CV."
+linkedin = 'https://www.linkedin.com/in/juliendelrio/'
 
 [[menus.main]]
 name = 'Mes billets'

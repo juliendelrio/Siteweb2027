@@ -1,0 +1,27 @@
+{{- /* {caption="…"} on the line below the table. The first column names each row. */ -}}
+{{- $caption := .Attributes.caption -}}
+{{- $classes := dict "center" "is-center" "right" "is-right" -}}
+<div class="scroll wide" role="region" aria-label="{{ $caption | default (printf "Tableau %d" (add .Ordinal 1)) }}" tabindex="0">
+<table>
+  {{- with $caption }}<caption>{{ . }}</caption>{{ end }}
+  <thead>
+    {{- range .THead }}
+    <tr>{{ range . }}<th scope="col"{{ with index $classes .Alignment }} class="{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>
+    {{- end }}
+  </thead>
+  <tbody>
+    {{- range .TBody }}
+    <tr>
+      {{- range $index, $cell := . -}}
+        {{- $class := index $classes .Alignment -}}
+        {{- if eq $index 0 -}}
+          <th scope="row"{{ with $class }} class="{{ . }}"{{ end }}>{{ .Text }}</th>
+        {{- else -}}
+          <td{{ with $class }} class="{{ . }}"{{ end }}>{{ .Text }}</td>
+        {{- end -}}
+      {{- end -}}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>

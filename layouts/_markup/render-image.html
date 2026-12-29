@@ -1,0 +1,23 @@
+{{- /* ![Alternative text](file.jpg "Caption"), {decorative=true} for an empty text */ -}}
+{{- $file := .Page.File.Path -}}
+{{- if and (not (strings.TrimSpace .PlainText)) (not .Attributes.decorative) -}}
+  {{- errorf "%s: image %q has no alternative text" $file .Destination -}}
+{{- end -}}
+{{- with .PageInner.Resources.Get .Destination -}}
+  {{- $columns := $.Page.Store.Get "columns" -}}
+  {{- $wide := and $.IsBlock (not $columns) (ge .Width 920) -}}
+  {{- $sizes := "(min-width: 1150px) 920px, (min-width: 768px) 82vw, 86vw" -}}
+  {{- if $columns -}}
+    {{- $sizes = printf "(min-width: 890px) %dpx, 86vw" (div 920 $columns) -}}
+  {{- else if not $wide -}}
+    {{- $sizes = "(min-width: 768px) 720px, 86vw" -}}
+  {{- end -}}
+  {{- $img := partial "image.html" (dict "image" . "alt" $.PlainText "widths" (slice 480 720 960 1280 1840) "sizes" $sizes) -}}
+  {{- if $.IsBlock -}}
+<figure{{ if $wide }} class="wide"{{ end }}>{{ $img }}{{ with $.Title }}<figcaption>{{ . }}</figcaption>{{ end }}</figure>
+  {{- else -}}
+    {{- $img -}}
+  {{- end -}}
+{{- else -}}
+  {{- errorf "%s: image %q not found next to the post" $file .Destination -}}
+{{- end -}}
