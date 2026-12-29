@@ -105,9 +105,14 @@ for (const [name, pattern, type] of [
 }
 
 // Hidden files, folder listing, former WordPress entry points
-for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php', '/_site/', '/_preprod/', '/_preprod/cv/', '/%5Fpreprod/']) {
+for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php']) {
   const { status } = await get(path);
   expect(`${path} unreachable`, status === 403 || status === 404, true);
+}
+// Subfolders holding the sites. Asking for the preproduction password is fine too.
+expect('/_site/ unreachable', (await get('/_site/')).status, 404);
+for (const path of ['/_preprod/', '/_preprod/cv/', '/%5Fpreprod/']) {
+  expect(`${path} unreachable`, String((await get(path)).status), auth ? /^404$/ : /^40[14]$/);
 }
 expect('/css/ listing', (await get('/css/')).status, 403);
 
