@@ -24,21 +24,21 @@ J’avais cherché à faire un plugin par moi même… même aidé par ChatGPT d
 
 Quoi de mieux que de laisser l’IA faire entièrement le taf en lui donnant accès au code sur mon poste ? C’est ça le Vibe Coding.
 
-Spoiler alert : j’ai été plutot agréablement bluffé.
+Spoiler alert : j’ai été plutôt agréablement bluffé.
 
 ## Les outils
 
 Pour faire ça, sur les conseils de [Fabrice](https://www.linkedin.com/in/fabrice-amatulli-87861a146/), j’ai utilisé [Roo Code](https://github.com/RooCodeInc/Roo-Code). C’est un agent de programmation autonome basé sur l’IA, s’intégrant directement à votre éditeur (pour moi à VS Code), capable de lire/écrire des fichiers, exécuter des commandes, piloter un navigateur et interagir en langage naturel. En résumé, je lui parle pour lui dire ce que je veux coder… et il le code.
 
-Pour le LLM (le moteur d’IA), j’ai décidé d’utiliser Claude. J’ai commencé en 3.7 et basculé sur la 4.0 en cours de projet. C’est pas avec la version gratuite. J’ai du créer un compte de développeur, mettre quelques $ et créer une clé d’API pour que Roo Code puisse utiliser le modèle.
+Pour le LLM (le moteur d’IA), j’ai décidé d’utiliser Claude. J’ai commencé en 3.7 et basculé sur la 4.0 en cours de projet. C’est pas avec la version gratuite. J’ai dû créer un compte de développeur, mettre quelques $ et créer une clé d’API pour que Roo Code puisse utiliser le modèle.
 
-Comme je commence à mesurer que la communication en langage naturel est une promesse un peu surestimée, je me suis fait aider de ChatGPT pour créer des prompts de taches efficaces, et en anglais. Le code en anglais, c’est le plus universel.
+Comme je commence à mesurer que la communication en langage naturel est une promesse un peu surestimée, je me suis fait aider de ChatGPT pour créer des prompts de tâches efficaces, et en anglais. Le code en anglais, c’est le plus universel.
 
 J’ai mis ça sur un projet GitHub… et c’est parti.
 
 ## Qu’est ce que ça a donné ?
 
-Et ben globalement, j’ai été hyper surpris. Le résultat est conforme à ce que je cherchais. J’ai eu deux itérations sur lesquelles j’ai du revenir en arrière. Donc assez peu de déchet au final.
+Et ben globalement, j’ai été hyper surpris. Le résultat est conforme à ce que je cherchais. J’ai eu deux itérations sur lesquelles j’ai dû revenir en arrière. Donc assez peu de déchet au final.
 
 Si vous voulez dire tout le mal que vous pensez de ce que j’ai produit, c’est à retrouver sur Github : [https://github.com/JulienDelRio/wp-cpt-rest-api/tree/dev_2025-07](https://github.com/JulienDelRio/wp-cpt-rest-api/tree/dev_2025-07) (branche dev_2025-07 le temps que je le finalise en V1 pour le publier).
 
@@ -51,17 +51,17 @@ Le plugin fait ce que je veux :
 - Accès sécurisé par jeton d’api
 - Un endpoint de description Swagger/OpenAPI
 
-Je me suis notamment servi pour importer les conférences et conférenciers du DevFest Toulouse 2025 et créer les liens entre les deux.
+Je m’en suis notamment servi pour importer les conférences et conférenciers du DevFest Toulouse 2025 et créer les liens entre les deux.
 
-## Combien ça m’a couté ?
+## Combien ça m’a coûté ?
 
 Comme je l’ai dit, j’ai utilisé l’API d’Anthropic. C’est donc un paiement à la consommation.
 
-J’ai créé un dépot avec l’ensemble des exports de mes prompts : [https://github.com/JulienDelRio/wp-cpt-rest-api-prompts](https://github.com/JulienDelRio/wp-cpt-rest-api-prompts)
+J’ai créé un dépôt avec l’ensemble des exports de mes prompts : [https://github.com/JulienDelRio/wp-cpt-rest-api-prompts](https://github.com/JulienDelRio/wp-cpt-rest-api-prompts)
 
 Voici un petit tableau de résumé :
 
-| Date et heure | Nom de la tache | Résumé de la tache | Nombre de sous taches | Coût ($) |
+| Date et heure | Nom de la tâche | Résumé de la tâche | Nombre de sous tâches | Coût ($) |
 |---|---|---|--:|--:|
 | 18/07/25 19:26 | Validation REST API Base Segment | Met à jour les règles de validation du segment d’URL de base (1–120 car., minuscules, chiffres, tirets). | 8 | $ 0,47 |
 | 18/07/25 19:32 | Gestion des clés API | Interface d’admin pour créer, lister, supprimer des clés API (20 car. mixtes) + auth Bearer sur les endpoints. | 9 | $ 0,47 |
@@ -85,7 +85,7 @@ Voici un petit tableau de résumé :
 | 30/07/25 15:24 | Update api /wp-json/{base_segment}/v1/ to make the root endpoint available public. | Update api /wp-json/{base_segment}/v1/ to make the root endpoint available public. | 166 | $ 0,26 |
 | 30/07/25 16:39 | In plugin admin, we can select all cpt to display in api. cpt can be public or not. add an option to display non public cpt. this option should be desabled by default. | In plugin admin, we can select all cpt to display in api. cpt can be public or not. add an option to display non public cpt. this option should be desabled by default. | 1566 | $ 1,80 |
 
-J’en ai eu pour plus de 40$. C’est à la fois beaucoup et pas beaucoup. Beaucoup parce que ça part vraiment vite. Notamment plus le contexte augmente plus les tokens en lecture coutent cher. Mais pas beaucoup, parce que comparé à un développeur qui ferait ça, c’est vraiment rien.
+J’en ai eu pour plus de 40$. C’est à la fois beaucoup et pas beaucoup. Beaucoup parce que ça part vraiment vite. Notamment plus le contexte augmente plus les tokens en lecture coûtent cher. Mais pas beaucoup, parce que comparé à un développeur qui ferait ça, c’est vraiment rien.
 
 ## Ce que j’ai appris
 
@@ -93,7 +93,7 @@ Vraiment plein de choses… Voyons ça en détails.
 
 ### Roo Code est très puissant
 
-L’outil est vraiment impression. Il intègre le principe des [« Boomerang Task » ou l’orchestration de taches](https://docs.roocode.com/features/boomerang-tasks). A partir de votre prompt initial, il va découper en taches plus petites. D’un prompt initial, il va créer lui-même plusieurs prompts spécifiques avec des agents spécifiques. Vous pouvez d’ailleurs voir chaque requête qu’il fait pour comprendre comment elles sont construites. Vous verrez, c’est beaucoup plus verbeux que ce que vous feriez. Au final, si vous vous adressez à Roo Code en langage naturel, lui ne s’adressera pas au LLM en langage « naturel », mais dans un formalisme bien plus technique et peu humain.
+L’outil est vraiment impressionnant. Il intègre le principe des [« Boomerang Task » ou l’orchestration de tâches](https://docs.roocode.com/features/boomerang-tasks). A partir de votre prompt initial, il va découper en tâches plus petites. D’un prompt initial, il va créer lui-même plusieurs prompts spécifiques avec des agents spécifiques. Vous pouvez d’ailleurs voir chaque requête qu’il fait pour comprendre comment elles sont construites. Vous verrez, c’est beaucoup plus verbeux que ce que vous feriez. Au final, si vous vous adressez à Roo Code en langage naturel, lui ne s’adressera pas au LLM en langage « naturel », mais dans un formalisme bien plus technique et peu humain.
 
 Il est compatible avec une très grande quantité de modèles du marché, qu’ils soient cloud ou auto-hébergeable. J’ai l’impression qu’on peut en faire une alternative souveraine intéressante à Cursor.
 
@@ -101,22 +101,22 @@ Et je crois qu’il y a des fonctionnalités avancées que je n’ai pas explor�
 
 ### Attention, ça peut monter vite en dépenses
 
-D’ailleurs, le fonctionnement de ces taches peut paraitre tout à fait intuitif, il comporte certaines subtilités. Notamment, il gère pour vous un cache de contexte avec le LLM. C’est hyper puissant pour garder la cohérence tout au long de la tache. Mais ce contexte semble passé au LLM à chaque appel et vous sera donc compté dans le quota de lecture.
+D’ailleurs, le fonctionnement de ces tâches peut paraitre tout à fait intuitif, il comporte certaines subtilités. Notamment, il gère pour vous un cache de contexte avec le LLM. C’est hyper puissant pour garder la cohérence tout au long de la tâche. Mais ce contexte semble passé au LLM à chaque appel et vous sera donc compté dans le quota de lecture.
 
-Résultat, sur plusieurs taches avec lesquelles j’ai fait plusieurs itérations, je ne me suis pas rendu compte que la facture augmentait. Alors que les autres taches étaient en dessous du $ (voire nettement en dessous), je me suis retrouvé à avoir une facture pour une tâche de plus de 5$… Ca peut vite monter pour un petit projet perso.
+Résultat, sur plusieurs tâches avec lesquelles j’ai fait plusieurs itérations, je ne me suis pas rendu compte que la facture augmentait. Alors que les autres tâches étaient en dessous du $ (voire nettement en dessous), je me suis retrouvé à avoir une facture pour une tâche de plus de 5$… Ça peut vite monter pour un petit projet perso.
 
-Roo Code est d’ailleurs hyper transparent en vous présentant une estimation de cout par requète et par tache très proche de la réalité. Ca permet de se rendre compte de ce qu’il se passe.
+Roo Code est d’ailleurs hyper transparent en vous présentant une estimation de coût par requête et par tâche très proche de la réalité. Ça permet de se rendre compte de ce qu’il se passe.
 
 ### Ne pas hésiter à le faire itérer
 
-Comme je l’ai évoqué précédemment, j’ai itéré sur certaines taches. Il y a deux types d’itérations :
+Comme je l’ai évoqué précédemment, j’ai itéré sur certaines tâches. Il y a deux types d’itérations :
 
 - les itérations « courtes »
 - les itérations « longues »
 
-Pour les itérations courtes, je parle de déplacer un élément HTML ou changer le contenu d’un JSON. C’est donc pour impacter un changement mineur au résultat. Dans ce cas, vous pouvez tout à faire le faire dans le prompt de la tache en cours. Cela affinera la tache, sans en augmenter le cout sensiblement.
+Pour les itérations courtes, je parle de déplacer un élément HTML ou changer le contenu d’un JSON. C’est donc pour impacter un changement mineur au résultat. Dans ce cas, vous pouvez tout à fait le faire dans le prompt de la tâche en cours. Cela affinera la tâche, sans en augmenter le coût sensiblement.
 
-Par contre, si l’implémentation proposée par la tâche ne vous convient pas partiellement ou totalement, je vous conseille de commiter vos changements dans Git et de relancer une nouvelle tache. Il m’est même arrivé de revenir en arrière grâce à ça pour refaire un prompt qui n’était pas bon. Ce qui est trop fort avec Roo Code, c’est qu’il sait commiter tout seul. Par contre, je recommande de le faire après avoir regardé ce qu’il a changé… c’est plus pratique.
+Par contre, si l’implémentation proposée par la tâche ne vous convient pas partiellement ou totalement, je vous conseille de commiter vos changements dans Git et de relancer une nouvelle tâche. Il m’est même arrivé de revenir en arrière grâce à ça pour refaire un prompt qui n’était pas bon. Ce qui est trop fort avec Roo Code, c’est qu’il sait commiter tout seul. Par contre, je recommande de le faire après avoir regardé ce qu’il a changé… c’est plus pratique.
 
 ## Mon bilan
 

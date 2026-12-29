@@ -47,7 +47,7 @@ Deux problèmes majeurs :
 
 1. **L’upload doit se faire en chunks**, pas en un seul fichier. Il a fallu mettre en place une boucle robuste pour envoyer les segments correctement.
 2. **Les workflows sont asynchrones**. Une fois le découpage terminé, FileFlows devait prévenir n8n.\
-   → J’ai donc créé un **système de callback** : n8n fourni une URL à FileFlows, qui la ping en fin de traitement.
+   → J’ai donc créé un **système de callback** : n8n fournit une URL à FileFlows, qui la ping en fin de traitement.
 
 Une fois les segments reçus, il ne restait plus qu’à :
 

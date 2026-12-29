@@ -1,7 +1,7 @@
 ---
 title: "J’ai joué avec ChatGPT #4 : construire une liste projets Open Source avec n8n, ChatGPT et Google Sheets"
 date: 2025-02-20T12:01:27
-description: "Comment j’ai construit une liste de 4000 dépots open sources pour ma veille de solutions et développement."
+description: "Comment j’ai construit une liste de 4000 dépôts open sources pour ma veille de solutions et développement."
 cover: cover.webp
 coverAlt: "Illustration : un bras robotisé entouré d’icônes de GitHub, n8n et ChatGPT"
 ---
@@ -59,7 +59,7 @@ L’avantage de **Google Sheets** est de pouvoir **corriger facilement** les err
 
 ## Résultat final
 
-Grâce à ce processus automatisé, j’ai pu compiler **une liste impressionnante** de projets open source. A date de publication de l’article :
+Grâce à ce processus automatisé, j’ai pu compiler **une liste impressionnante** de projets open source. À date de publication de l’article :
 
 - **2 454 solutions**
 - **660 curations**
@@ -67,11 +67,11 @@ Grâce à ce processus automatisé, j’ai pu compiler **une liste impressionnan
 
 Chaque projet est renseigné avec les informations suivantes :
 
-- **Nom** et **propriétaire** du dépot
-- **Description** : le champs de description du dépot
+- **Nom** et **propriétaire** du dépôt
+- **Description** : le champ de description du dépôt
 - **Catégories**: les catégories qualifiées par GPT
 - **Nombre d’étoiles**
-- **L’url** du dépot
+- **L’url** du dépôt
 - **Type de projet** : le type qualifié par GPT
 - **Licence** (dont je pense qu’il y a des infos intéressantes à retirer par une petite analyse statistique)
 - **Date de création et dernière mise à jour** : très utile pour se rendre compte qu’il y a trop de projets délaissés, même dans les plus populaires
@@ -86,15 +86,15 @@ Ce projet m’a apporté plusieurs enseignements :
 
 Avec des outils simples et accessibles, on peut agréger **des milliers de données** qu’un humain seul mettrait des semaines à collecter.
 
-### 2. L’optimisation des Prompts et les couts d’OpenAI
+### 2. L’optimisation des Prompts et les coûts d’OpenAI
 
-Obtenir **des résultats précis** de GPT-3.5 a nécessité plusieurs itérations. GPT-4o donne des réponses bien plus fiables, mais son coût est plus élevé. Pour ce projet, j’en ai eu globalement pour une diazine de dollars. Ce n’est vraiment rien. Mais c’est en utilisant GPT-3.5. J’ai testé quelques requêtes sur GPT-4o et les résultats sont clairement plus qualitatifs, autant dans la précision de la qualification que dans le respect de la consigne. Notamment, GPT-3.5 me renvoyait des catégories que je ne lui avais pas données en entrée. Pour ce sujet, l’ordre de grandeur de prix ne me semblait pas en valoir le coup, mais pour d’autres projets, je passerai surement par GPT-4o.
+Obtenir **des résultats précis** de GPT-3.5 a nécessité plusieurs itérations. GPT-4o donne des réponses bien plus fiables, mais son coût est plus élevé. Pour ce projet, j’en ai eu globalement pour une dizaine de dollars. Ce n’est vraiment rien. Mais c’est en utilisant GPT-3.5. J’ai testé quelques requêtes sur GPT-4o et les résultats sont clairement plus qualitatifs, autant dans la précision de la qualification que dans le respect de la consigne. Notamment, GPT-3.5 me renvoyait des catégories que je ne lui avais pas données en entrée. Pour ce sujet, l’ordre de grandeur de prix ne me semblait pas en valoir le coup, mais pour d’autres projets, je passerai sûrement par GPT-4o.
 
 J’ai aussi eu plusieurs itérations sur le prompt. Trouver les bonnes consignes à donner n’est pas aussi simple. Et honnêtement, je ne pense pas avoir trouvé le meilleur prompt. Je pense que j’ai encore beaucoup à progresser sur ce sujet.
 
 ### 3. Complexité des Workflows n8n
 
-Créer ces workflows n’a pas été aussi simple que prévu. J’ai dû peaufiner l’ »algorithmie » des tâches pour obtenir un bon équilibre entre performance et qualité des résultats.
+Créer ces workflows n’a pas été aussi simple que prévu. J’ai dû peaufiner l’« algorithmie » des tâches pour obtenir un bon équilibre entre performance et qualité des résultats.
 
 ## Prochaines améliorations
 
