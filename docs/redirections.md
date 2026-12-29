@@ -1,6 +1,6 @@
 # Adresses de l'ancien site et redirections
 
-Inventaire relevé le 27 décembre 2026 dans le plan du site, l'API et les pages publiques de juliendelrio.fr.
+Inventaire relevé le 27 décembre 2026, complété le 29 avec 3 billets publiés entre-temps, dans le plan du site, l'API et les pages publiques de juliendelrio.fr.
 
 **Principe :** les billets et les pages principales gardent leur adresse exacte. Une redirection 301 ne sert que pour ce qui change.
 
@@ -11,7 +11,10 @@ Inventaire relevé le 27 décembre 2026 dans le plan du site, l'API et les pages
 | `/` | Accueil |
 | `/articles/` | Liste des billets |
 | `/contact/` | Contact (renvoie vers LinkedIn) |
-| `/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/` | Dev agentique : 2 ans dans le rétro, du chat à Claude Code (titre à reprendre dans WordPress) |
+| `/2026/12/28/lia-cest-addictif-et-la-charge-mentale/` | L’IA, c’est addictif : et la charge mentale ? |
+| `/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/` | Mes automatisations : de n8n à mon agent Hermes |
+| `/2026/12/28/lia-dans-ma-vie-perso-ce-que-jy-gagne-ce-que-je-risque/` | L’IA dans ma vie perso : ce que j’y gagne, ce que je risque |
+| `/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/` | Dev agentique : 2 ans dans le rétro, du chat à Claude Code |
 | `/2025/11/20/transcrire-de-longs-fichiers-audio-avec-n8n/` | Transcrire de longs fichiers audio avec n8n |
 | `/2025/10/26/developper-avec-lia-mon-premier-plugin-wordpress/` | Développer avec l'IA : mon premier plugin WordPress |
 | `/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/` | Vibe Coding : retour d'expérience avec Roo Code et WordPress |
@@ -22,7 +25,7 @@ Inventaire relevé le 27 décembre 2026 dans le plan du site, l'API et les pages
 | `/2023/12/04/jai-joue-avec-chatgpt-1/` | J'ai joué avec ChatGPT #1 |
 | `/2023/03/10/quel-contenu-trouver/` | Quel contenu trouver ? |
 
-Soit **10 billets**, à reprendre tous, dont un publié le 27 décembre 2026. Refaire l'inventaire juste avant la bascule.
+Soit **13 billets**, repris le 29 décembre 2026. Refaire l'inventaire juste avant la bascule.
 
 ## Redirections 301
 
@@ -34,7 +37,7 @@ Soit **10 billets**, à reprendre tous, dont un publié le 27 décembre 2026. Re
 | `/feed/` | Flux RSS du nouveau site |
 | `<adresse d'un billet>/feed/` | Le billet |
 | `/sitemap_index.xml`, `/wp-sitemap.xml` | `/sitemap.xml` |
-| `/?p=…` : liens courts des 10 billets, de `/contact/` (97) et de `/articles/` (11) | La page correspondante |
+| `/?p=…` : liens courts des 13 billets, de `/contact/` (97) et de `/articles/` (11) | La page correspondante |
 | `/AAAA/`, `/AAAA/MM/`, `/AAAA/MM/JJ/` (archives par date) | `/articles/` |
 | `/element_category/…`, `/fusion_tb_category/…` (pages techniques du thème WordPress) | `/` |
 | `http://` et `www.` | `https://juliendelrio.fr`, en une seule redirection |
@@ -43,11 +46,11 @@ Google peut traiter comme des erreurs les redirections vers une page trop diffé
 
 ## Images
 
-38 fichiers dans `/wp-content/uploads/`, plus leurs variantes redimensionnées. Reprendre celles des billets, puis rediriger l'ancienne adresse de l'image principale de chaque billet vers la nouvelle. Laisser les autres (logos d'entreprises, essais) répondre 404.
+38 fichiers dans `/wp-content/uploads/`, plus leurs variantes redimensionnées. Celles des billets sont reprises. La redirection de l'ancienne adresse des images principales est à faire au lot 5, avec les images de partage, dont l'adresse sera fixe. Laisser les autres (logos d'entreprises, essais) répondre 404.
 
-## Points à traiter pendant la reprise
+## Points traités pendant la reprise
 
-- Le billet « ChatGPT #2 » affiche quatre images hébergées sur `bonjour.mipih.net`. Les mêmes noms de fichier existent dans `/wp-content/uploads/2024/01/` (`Chat-1.jpg` à `Chat-4.jpg`) : utiliser les copies locales.
+- Le billet « ChatGPT #2 » affiche quatre images hébergées sur `bonjour.mipih.net`. Les mêmes noms de fichier existent dans `/wp-content/uploads/2024/01/` (`Chat-1.jpg` à `Chat-4.jpg`) . Le billet a été corrigé dans WordPress, et la reprise utilise les copies locales.
 - Aucun commentaire public dans l'API : rien à reprendre.
 - Le 27 décembre 2026, plusieurs pages ont répondu en erreur 500, parfois de façon intermittente (`/articles/` en erreur, puis correcte).
 
@@ -64,7 +67,7 @@ Consultée le 27 décembre 2026 (performances sur 16 mois, indexation, liens, ex
 
 ## Contrôle
 
-`tests/server/` vérifie chaque adresse sur un vrai Apache à chaque pull request, puis sur le serveur après chaque envoi. Les règles sont dans `static/.htaccess`. Les pages des billets seront contrôlées à partir du lot 4 (`postsImported` dans `old-urls.json`).
+`tests/server/` vérifie chaque adresse sur un vrai Apache à chaque pull request, puis sur le serveur après chaque envoi. Les règles sont dans `static/.htaccess`.
 
 ## Étiquettes
 

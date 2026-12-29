@@ -39,17 +39,17 @@ Fait tôt, car c'est l'inconnue principale.
 
 ### 4. Reprise des contenus
 
-- Les 10 billets convertis en Markdown, avec leurs images d'origine, à la même adresse.
-- Remplacer les 3 billets d'essai du lot 3 : leur texte est provisoire.
+- Les 13 billets convertis en Markdown, avec leurs images d'origine, à la même adresse.
 - Texte repris sans réécriture. Fautes ou liens morts signalés, pas corrigés d'office.
 - Redirections de `redirections.md` et test automatique de chaque ancienne adresse.
 
-**Terminé quand** les 10 billets sont relus et que toutes les anciennes adresses aboutissent.
+**Terminé quand** les 13 billets sont relus et que toutes les anciennes adresses aboutissent.
 
 ### 5. Autres pages
 
 - Accueil, CV, contact, 404, mentions légales.
 - Expériences et bénévolat dans un seul fichier de données, commun à l'accueil et au CV.
+- Redirection des anciennes images principales vers les images de partage.
 - Balises de partage, données structurées, plan du site, `robots.txt`, `security.txt`.
 
 **Terminé quand** chaque page est conforme à sa maquette.
@@ -86,7 +86,7 @@ Fait tôt, car c'est l'inconnue principale.
 | Sujet | Proposition | Raison |
 |---|---|---|
 | Billets | Un dossier par billet : `index.md` et ses images | Tout est au même endroit |
-| Billets par page | 12 | Lignes complètes en 3 colonnes ; les 10 billets tiennent sur une page |
+| Billets par page | 12 | Lignes complètes en 3 colonnes ; la seconde page commence au 13e billet |
 | Colonnes | Un raccourci Hugo autour des sections concernées, une colonne par défaut (voir `billets.md`) | Reste lisible en Markdown |
 | Images | WebP seul, en 3 à 5 tailles | Lu par tous les navigateurs récents, une seule balise comme dans la maquette |
 | Coloration du code | Aucune au départ | Absente des maquettes, et évite des styles en ligne interdits par la politique de sécurité |

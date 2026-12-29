@@ -13,7 +13,7 @@ const { CONNECT_TO, HTTP_PORT = 80, HTTPS_PORT = 443, BASIC_USER, BASIC_PASSWORD
 const origin = `https://${host}`;
 const isMainHost = host === 'juliendelrio.fr';
 const auth = BASIC_USER ? `${BASIC_USER}:${BASIC_PASSWORD}` : undefined;
-const { postsImported, posts, tags } = JSON.parse(readFileSync(new URL('./old-urls.json', import.meta.url), 'utf8'));
+const { posts, tags } = JSON.parse(readFileSync(new URL('./old-urls.json', import.meta.url), 'utf8'));
 
 let count = 0;
 const errors = [];
@@ -170,7 +170,7 @@ await redirects('/?p=11', '/articles/');
 for (const [id, path] of Object.entries(posts)) {
   await redirects(`/?p=${id}`, path);
   await redirects(`${path}feed/`, path);
-  if (postsImported) expect(path, (await get(path)).status, 200);
+  expect(path, (await get(path)).status, 200);
 }
 expect('unknown short link', (await get('/?p=99999')).status, 200);
 
@@ -181,4 +181,3 @@ if (errors.length > 0) {
 }
 console.log(`${count} checks passed on ${host}`);
 if (!modified) console.log('Note: the server gives no modification date for pages, so browsers download them on each visit.');
-if (!postsImported) console.log(`Note: the ${Object.keys(posts).length} posts are not imported yet, so their pages are not checked.`);
