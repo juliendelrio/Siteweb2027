@@ -12,7 +12,8 @@ Niveaux de preuve : **[client]** relevé dans l'espace client ou le DNS public l
 - Pas d'accès SSH : aucune commande à lancer sur le serveur (ni `npm`, ni `composer`, ni migration). [doc]
 - Tâches planifiées : une fois par heure au plus. À éviter. [doc]
 - Pas de CDN : le poids des pages et le cache du navigateur comptent d'autant plus. [client] [choix]
-- Pare-feu applicatif actif : il peut refuser certaines requêtes automatisées (un test avec `curl` reçoit une erreur 403, un autre outil lit la page). En tenir compte pour les tests après déploiement et un éventuel formulaire. [client]
+- Les pages HTML sont servies sans date de modification, contrairement aux autres fichiers : le navigateur les recharge en entier à chaque visite. Garder des pages légères. [client]
+- Pare-feu applicatif actif : il peut refuser certaines requêtes automatisées (un test avec `curl` reçoit une erreur 403, un autre outil lit la page). Il laisse passer les contrôles lancés depuis GitHub Actions, essayés le 29 décembre 2026. [client]
 
 **Conséquence : le site est généré avant l'envoi, et le serveur ne distribue que des fichiers statiques.** PHP reste réservé à un besoin précis, comme un formulaire de contact.
 

@@ -84,7 +84,8 @@ for (const path of ['/articles/', '/cv/', '/contact/', '/mentions-legales/', '/s
   expect(path, (await get(path)).status, 200);
 }
 const modified = home.headers['last-modified'];
-expect('home last modification date', modified, /GMT$/);
+// The hosting removes this date from HTML pages only: they are then sent in full.
+if (CONNECT_TO) expect('home last modification date', modified, /GMT$/);
 if (modified) {
   const fresh = await get('/', { headers: { 'If-Modified-Since': modified } });
   expect('home revalidation', fresh.status, 304);
@@ -161,4 +162,5 @@ if (errors.length > 0) {
   process.exit(1);
 }
 console.log(`${count} checks passed on ${host}`);
+if (!modified) console.log('Note: the server gives no modification date for pages, so browsers download them on each visit.');
 if (!postsImported) console.log(`Note: the ${Object.keys(posts).length} posts are not imported yet, so their pages are not checked.`);
