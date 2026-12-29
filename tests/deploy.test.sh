@@ -8,7 +8,8 @@ port=20222
 mkdir -p "$work/server" "$work/site/css"
 ssh-keygen -q -t ed25519 -N '' -f "$work/hostkey"
 ssh-keygen -q -t ed25519 -N '' -f "$work/otherkey"
-rclone serve sftp "$work/server" --addr "127.0.0.1:$port" --dir-cache-time 0 --user test --pass test --key "$work/hostkey" >"$work/server.log" 2>&1 &
+# Without any cache (0), this server freezes when it receives many folders.
+rclone serve sftp "$work/server" --addr "127.0.0.1:$port" --dir-cache-time 1s --user test --pass test --key "$work/hostkey" >"$work/server.log" 2>&1 &
 server=$!
 trap 'kill $server 2>/dev/null || true; rm -rf "$work"' EXIT
 sleep 1
@@ -23,6 +24,8 @@ echo one > "$work/site/index.html"
 echo a > "$work/site/css/a.css"
 echo old > "$work/site/old.html"
 
+# After changing the server folder directly: let the server notice.
+settle() { sleep 2; }
 ok() { echo "ok: $1"; }
 ko() { echo "FAILED: $1" >&2; exit 1; }
 check() { local name="$1"; shift; if "$@"; then ok "$name"; else ko "$name"; fi; }
@@ -43,6 +46,7 @@ check "  nothing sent" test ! -e "$work/server/www/_preprod"
 
 mkdir "$work/server/www/_preprod"
 echo hosting > "$work/server/www/_preprod/.ovhconfig"
+settle
 bash tools/deploy.sh
 check "page sent" grep -qx one "$work/server/www/_preprod/index.html"
 check "password required" grep -q 'Require valid-user' "$work/server/www/_preprod/.htaccess"
@@ -63,6 +67,7 @@ refused "folder of another target" TARGET=production
 # Optional: leave a deployed copy of the real site for tests/server/run.sh.
 if [[ -n "${PREPROD_DIR:-}" ]]; then
   rm -rf "$work/server/www/_preprod"
+  settle
   SITE_DIR=public bash tools/deploy.sh
   cp -R "$work/server/www/_preprod" "$PREPROD_DIR"
   chmod -R a+rX "$PREPROD_DIR"
