@@ -62,13 +62,20 @@ if (auth) {
   expect('no password: status', anonymous.status, 401);
   expect('no password: X-Robots-Tag', anonymous.headers['x-robots-tag'], /noindex/);
   const renewal = await get('/.well-known/acme-challenge/test', { credentials: null, secure: false });
-  expect('certificate renewal without password', renewal.status, 404);
+  // The hosting may answer these requests itself.
+  expect('certificate renewal without password', String(renewal.status), /^(200|404)$/);
   expect('password file hidden', String((await get('/.htpasswd')).status), /^40[34]$/);
 }
 
 // Pages
 const home = await get('/', { headers: { 'Accept-Encoding': 'gzip' } });
-expect('home status', home.status, 200);
+if (home.status !== 200) {
+  // Everything else would fail for the same reason: show what came back.
+  const names = ['server', 'content-type', 'location', 'www-authenticate', 'retry-after', 'x-robots-tag'];
+  const shown = names.filter((name) => home.headers[name]).map((name) => `${name}: ${home.headers[name]}`);
+  console.error([...errors, `home page of ${host}: got ${home.status}, expected 200`, ...shown].join('\n'));
+  process.exit(1);
+}
 expect('home compression', home.headers['content-encoding'], 'gzip');
 expect('home cache', home.headers['cache-control'], 'no-cache');
 expect('home type', home.headers['content-type'], /^text\/html; ?charset=utf-8$/i);
@@ -76,8 +83,12 @@ expect('home X-Robots-Tag', home.headers['x-robots-tag'], auth ? /noindex/ : und
 for (const path of ['/articles/', '/cv/', '/contact/', '/mentions-legales/', '/sitemap.xml', '/index.xml']) {
   expect(path, (await get(path)).status, 200);
 }
-const fresh = await get('/', { headers: { 'If-Modified-Since': home.headers['last-modified'] } });
-expect('home revalidation', fresh.status, 304);
+const modified = home.headers['last-modified'];
+expect('home last modification date', modified, /GMT$/);
+if (modified) {
+  const fresh = await get('/', { headers: { 'If-Modified-Since': modified } });
+  expect('home revalidation', fresh.status, 304);
+}
 
 // Headers, on a normal page and on an error page
 const missing = await get('/this-page-does-not-exist/');
