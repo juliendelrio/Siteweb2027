@@ -22,7 +22,8 @@ Niveaux de preuve : **[client]** relevé dans l'espace client ou le DNS public l
 - Viser moins de 300 Mo pour le site publié, afin que les deux tiennent ensemble pendant la bascule ; images redimensionnées et compressées à la génération. [choix]
 - Une seule base de données (MySQL 8.0, 256 Mo), déjà prise par WordPress. [client] Le nouveau site n'en utilise pas. [choix]
 - Un seul site configuré aujourd'hui, avec `www` pour dossier racine. Tous les domaines associés, dont `site2023.juliendelrio.fr`, affichent ce même dossier. [client]
-- Une préproduction semble possible : un sous-domaine avec son propre dossier, protégé par mot de passe et non indexé. À tester. [client] [choix]
+- Un second site est refusé (limite de l'offre) et le dossier racine n'est pas modifiable. On peut en revanche rattacher d'autres sous-domaines au site existant. [client]
+- Le nouveau site va donc dans un sous-dossier de `www`, et `www/.htaccess` choisit le site selon l'adresse demandée. Voir `deploiement.md`. [choix]
 
 ## Déploiement
 
@@ -44,20 +45,14 @@ Niveaux de preuve : **[client]** relevé dans l'espace client ou le DNS public l
 L'ancien WordPress reste en place quelques semaines à cette adresse, sans modification de contenu. Une fois le nouveau site jugé satisfaisant, il est sauvegardé ailleurs puis supprimé, base comprise. [choix]
 
 - WordPress et sa base restent donc en place : le nouveau site dispose d'environ 500 Mo. [client]
-- Il faut deux dossiers distincts, alors que tous les domaines partagent `www` aujourd'hui. [client] Le formulaire d'ajout d'un site permet de choisir un sous-domaine et son dossier racine. [client] Comme `site2023` est déjà rattaché à `www`, il faudrait d'abord l'en détacher, ce qui peut être bloqué sur cette offre. [doc] Dans ce cas, utiliser un nouveau sous-domaine.
-- Autre solution de repli : une règle `.htaccess` dans `www` qui envoie les requêtes de `site2023` vers un sous-dossier contenant WordPress. [choix]
+- WordPress reste dans `www`, sans être déplacé : l'aiguillage de `www/.htaccess` lui laisse `site2023`. [choix]
 - Changer l'adresse du site dans WordPress, sinon ses liens renverront vers `juliendelrio.fr`. [choix]
-- Ajouter `site2023` au certificat, qui ne le couvre pas. [client]
 - Empêcher son indexation, pour ne pas concurrencer le nouveau site. [choix]
 - Le maintenir à jour et protéger l'accès par mot de passe tant qu'il est en ligne. [choix]
 
 ## HTTPS
 
 - HTTPS obligatoire, avec redirection depuis HTTP. [choix]
-- Le certificat ne couvre que `juliendelrio.fr`. [client]
+- Le certificat couvre `juliendelrio.fr` et `site2023.juliendelrio.fr`, pas encore `www`. [client]
 - `www.juliendelrio.fr` pointe vers le seul hébergement depuis le 27 décembre 2026. [client]
 - Reste à ajouter `www` au certificat, puis à rediriger `www` vers `juliendelrio.fr`. La redirection seule ne suffit pas, car l'erreur de certificat survient avant elle. [choix]
-
-## À confirmer dans l'espace client
-
-- Possibilité de détacher `site2023` du site actuel, pour le rajouter avec son propre dossier.

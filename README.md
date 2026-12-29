@@ -27,9 +27,14 @@ Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens 
 | `layouts/` | Gabarits HTML |
 | `assets/css/` | Styles, repris du design system |
 | `static/` | Fichiers copiés tels quels, dont la police |
-| `tools/` | Contrôles du site généré |
+| `tools/` | Contrôles du site généré et envoi SFTP |
+| `tests/` | Tests de l’envoi et de la configuration Apache |
 | `design/` | Maquettes et design system de référence, à ne pas modifier |
 | `docs/` | Exigences, contraintes, décisions, redirections et plan |
+
+## Mettre en ligne
+
+Voir `docs/deploiement.md`.
 
 ## Changer de version de Hugo
 

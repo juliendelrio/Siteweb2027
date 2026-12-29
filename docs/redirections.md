@@ -11,6 +11,7 @@ Inventaire relevé le 27 décembre 2026 dans le plan du site, l'API et les pages
 | `/` | Accueil |
 | `/articles/` | Liste des billets |
 | `/contact/` | Contact (renvoie vers LinkedIn) |
+| `/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/` | Dev agentique : 2 ans dans le rétro, du chat à Claude Code (titre à reprendre dans WordPress) |
 | `/2025/11/20/transcrire-de-longs-fichiers-audio-avec-n8n/` | Transcrire de longs fichiers audio avec n8n |
 | `/2025/10/26/developper-avec-lia-mon-premier-plugin-wordpress/` | Développer avec l'IA : mon premier plugin WordPress |
 | `/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/` | Vibe Coding : retour d'expérience avec Roo Code et WordPress |
@@ -21,7 +22,7 @@ Inventaire relevé le 27 décembre 2026 dans le plan du site, l'API et les pages
 | `/2023/12/04/jai-joue-avec-chatgpt-1/` | J'ai joué avec ChatGPT #1 |
 | `/2023/03/10/quel-contenu-trouver/` | Quel contenu trouver ? |
 
-Soit **9 billets**, à reprendre tous.
+Soit **10 billets**, à reprendre tous, dont un publié le 27 décembre 2026. Refaire l'inventaire juste avant la bascule.
 
 ## Redirections 301
 
@@ -33,11 +34,12 @@ Soit **9 billets**, à reprendre tous.
 | `/feed/` | Flux RSS du nouveau site |
 | `<adresse d'un billet>/feed/` | Le billet |
 | `/sitemap_index.xml`, `/wp-sitemap.xml` | `/sitemap.xml` |
-| `/?p=312`, `/?p=292`, `/?p=272`, `/?p=223` (ChatGPT #2) et autres liens courts | Le billet correspondant (numéros des 5 autres à relever dans WordPress) |
+| `/?p=…` : liens courts des 10 billets, de `/contact/` (97) et de `/articles/` (11) | La page correspondante |
+| `/AAAA/`, `/AAAA/MM/`, `/AAAA/MM/JJ/` (archives par date) | `/articles/` |
 | `/element_category/…`, `/fusion_tb_category/…` (pages techniques du thème WordPress) | `/` |
 | `http://` et `www.` | `https://juliendelrio.fr`, en une seule redirection |
 
-Google peut traiter comme des erreurs les redirections vers une page trop différente. C'est acceptable pour les étiquettes : 32 pour 9 billets, donc sans contenu propre. La Search Console le confirme : aucun clic sur une étiquette en 16 mois.
+Google peut traiter comme des erreurs les redirections vers une page trop différente. C'est acceptable pour les étiquettes : 32 pour 10 billets, donc sans contenu propre. La Search Console le confirme : aucun clic sur une étiquette en 16 mois.
 
 ## Images
 
@@ -55,18 +57,14 @@ Consultée le 27 décembre 2026 (performances sur 16 mois, indexation, liens, ex
 
 - **Inventaire confirmé** : aucun billet ni aucune page de contenu ne manquait. Seules les pages techniques du thème ont été ajoutées aux redirections.
 - **Pages à protéger en priorité**, par nombre de clics : l'accueil, puis les billets n8n, Vibe Coding et plugin WordPress.
-- **Indexation** : 4 billets sur 9 sont indexés (n8n, plugin WordPress, Vibe Coding, ChatGPT #4). Les 5 autres gardent quand même leur adresse.
+- **Indexation** : 4 billets sur les 9 d'alors sont indexés (n8n, plugin WordPress, Vibe Coding, ChatGPT #4). Les 5 autres gardent quand même leur adresse.
 - **Liens externes** : tous pointent vers l'accueil.
 - **Plan du site** : déclaré à l'adresse `/sitemap.xml`. Garder cette adresse et le soumettre à nouveau après la bascule.
 - **Ancien site** : Google connaît déjà `site2023.juliendelrio.fr`. Quand ce sous-domaine servira l'ancien WordPress, le bloquer par un en-tête `X-Robots-Tag: noindex` ou un mot de passe, pour éviter le contenu en double.
 
-## À compléter
-
-- Numéros `?p=` des 5 billets restants.
-
 ## Contrôle
 
-Un test automatique vérifie, avant et après la bascule, que chaque adresse de ce fichier répond 200, ou 301 vers une page qui répond 200.
+`tests/server/` vérifie chaque adresse sur un vrai Apache à chaque pull request, puis sur le serveur après chaque envoi. Les règles sont dans `static/.htaccess`. Les pages des billets seront contrôlées à partir du lot 4 (`postsImported` dans `old-urls.json`).
 
 ## Étiquettes
 

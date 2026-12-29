@@ -1,0 +1,13 @@
+{{ define "title" }}Page introuvable · {{ site.Title }}{{ end }}
+{{ define "main" }}
+<section class="hero is-page wrap">
+  <div class="hero__text">
+    <h1>Cette page n’existe pas</h1>
+    <p>Erreur 404. La page a peut-être changé d’adresse, ou le lien contient une faute de frappe.</p>
+    <div class="btn-row">
+      <a href="{{ site.Home.RelPermalink }}" class="btn">Aller à l’accueil</a>
+      <a href="{{ (site.GetPage "/articles").RelPermalink }}" class="btn secondary">Voir mes billets</a>
+    </div>
+  </div>
+</section>
+{{ end }}
