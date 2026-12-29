@@ -46,7 +46,7 @@ Google peut traiter comme des erreurs les redirections vers une page trop diffé
 
 ## Images
 
-38 fichiers dans `/wp-content/uploads/`, plus leurs variantes redimensionnées. Celles des billets sont reprises. La redirection de l'ancienne adresse des images principales est à faire au lot 5, avec les images de partage, dont l'adresse sera fixe. Laisser les autres (logos d'entreprises, essais) répondre 404.
+38 fichiers dans `/wp-content/uploads/`, plus leurs variantes redimensionnées. Celles des billets sont reprises. L'ancienne adresse de chaque image principale, et de ses variantes, redirige vers l'image de partage du billet (`<adresse du billet>partage.jpg`). Les autres (logos d'entreprises, essais) répondent 404.
 
 ## Points traités pendant la reprise
 

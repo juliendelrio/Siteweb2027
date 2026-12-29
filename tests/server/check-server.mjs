@@ -13,7 +13,7 @@ const { CONNECT_TO, HTTP_PORT = 80, HTTPS_PORT = 443, BASIC_USER, BASIC_PASSWORD
 const origin = `https://${host}`;
 const isMainHost = host === 'juliendelrio.fr';
 const auth = BASIC_USER ? `${BASIC_USER}:${BASIC_PASSWORD}` : undefined;
-const { posts, tags } = JSON.parse(readFileSync(new URL('./old-urls.json', import.meta.url), 'utf8'));
+const { posts, tags, images } = JSON.parse(readFileSync(new URL('./old-urls.json', import.meta.url), 'utf8'));
 
 let count = 0;
 const errors = [];
@@ -134,6 +134,14 @@ expect('image cache', image.headers['cache-control'], /max-age=31536000, immutab
 const feed = await get('/index.xml');
 expect('feed holds the posts', feed.body.includes(`<link>https://juliendelrio.fr${post}</link>`), true);
 
+// Files read by search engines and security researchers
+const robots = await get('/robots.txt');
+expect('robots.txt', robots.body, /Sitemap: https:\/\/juliendelrio\.fr\/sitemap\.xml/);
+expect('robots.txt type', robots.headers['content-type'], /^text\/plain/);
+const security = await get('/.well-known/security.txt');
+expect('security.txt', security.body, /^Contact: https:/);
+expect('security.txt still valid', Date.parse(security.body.match(/^Expires: (.+)$/m)?.[1]) > Date.now(), true);
+
 // Hidden files, folder listing, former WordPress entry points
 for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php']) {
   const { status } = await get(path);
@@ -171,6 +179,13 @@ for (const [id, path] of Object.entries(posts)) {
   await redirects(`/?p=${id}`, path);
   await redirects(`${path}feed/`, path);
   expect(path, (await get(path)).status, 200);
+}
+for (const [path, target] of Object.entries(images)) {
+  await redirects(path, target);
+  await redirects(path.replace(/(?:-scaled)?(\.[a-z]+)$/, '-300x200$1'), target);
+  const shared = await get(target);
+  expect(`${target} status`, shared.status, 200);
+  expect(`${target} type`, shared.headers['content-type'], 'image/jpeg');
 }
 expect('unknown short link', (await get('/?p=99999')).status, 200);
 

@@ -1,0 +1,12 @@
+{{ define "main" }}
+<section class="hero is-page wrap">
+  {{ partial "portrait.html" . }}
+  <div class="hero__text">
+    <h1>{{ .Title }}</h1>
+    {{ partial "french-spaces.html" .Content }}
+    <div class="btn-row">
+      <a href="{{ site.Params.linkedin }}" class="btn">M’écrire sur LinkedIn</a>
+    </div>
+  </div>
+</section>
+{{ end }}

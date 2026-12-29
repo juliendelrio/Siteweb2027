@@ -1,0 +1,16 @@
+{{- /* items: entries of data/cv.yaml; class: optional column class */ -}}
+<ol class="timeline{{ with .class }} {{ . }}{{ end }}">
+  {{- range .items }}
+  <li>
+    <div class="timeline__year">{{ .year }}</div>
+    <div class="timeline__mark" aria-hidden="true"></div>
+    <div class="timeline__body">
+      <h3>{{ .title }}</h3>
+      <p>{{ .place }}</p>
+      {{- with .period }}
+      <p class="timeline__period">{{ . }}</p>
+      {{- end }}
+    </div>
+  </li>
+  {{- end }}
+</ol>

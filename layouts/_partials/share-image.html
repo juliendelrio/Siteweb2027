@@ -1,0 +1,32 @@
+{{- /*
+  Image shown when a page is shared: 1200 x 630 JPEG, which every network reads.
+  Fixed address: it is written in shared posts and receives old redirects.
+  Near this ratio the cover is cropped, otherwise it is shown whole on the page
+  background, as many covers hold text.
+*/ -}}
+{{- $source := resources.Get "images/share.png" -}}
+{{- $alt := "Portrait de Julien Del Rio, à côté de son nom" -}}
+{{- $path := "partage.jpg" -}}
+{{- if eq .Section "articles" -}}
+  {{- if .IsPage -}}
+    {{- with partial "post-data.html" . -}}
+      {{- $source = . -}}
+      {{- $alt = $.Params.coverAlt -}}
+      {{- $path = printf "%spartage.jpg" (strings.TrimPrefix "/" $.RelPermalink) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $ratio := div (float $source.Width) $source.Height -}}
+{{- if and (gt $ratio 1.7) (lt $ratio 2.2) -}}
+  {{- /* Never enlarged */ -}}
+  {{- $width := math.Min 1200 $source.Width (math.Floor (mul $source.Height (div 1200.0 630))) | int -}}
+  {{- $height := math.Round (mul $width (div 630 1200.0)) | int -}}
+  {{- $source = $source.Fill (printf "%dx%d jpg q85" $width $height) -}}
+{{- else -}}
+  {{- $source = $source.Fit "1200x630 jpg q90 #edeff4" -}}
+  {{- $x := div (sub 1200 $source.Width) 2 -}}
+  {{- $y := div (sub 630 $source.Height) 2 -}}
+  {{- $source = $source.Filter (images.Padding $y (sub 1200 $source.Width $x) (sub 630 $source.Height $y) $x "#edeff4") -}}
+{{- end -}}
+{{- $image := resources.Copy $path $source | resources.Publish -}}
+{{- return dict "url" (absURL $path) "width" $source.Width "height" $source.Height "alt" $alt -}}

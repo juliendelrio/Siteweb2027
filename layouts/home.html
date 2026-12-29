@@ -1,0 +1,42 @@
+{{ define "main" }}
+{{- $articles := site.GetPage "/articles" }}
+{{- $cv := site.GetPage "/cv" }}
+<section class="hero wrap">
+  {{ partial "portrait.html" . }}
+  <div class="hero__text">
+    <h1>{{ .Title }}</h1>
+    {{ partial "french-spaces.html" .Content }}
+    <div class="btn-row">
+      <a href="{{ $articles.RelPermalink }}" class="btn">Mes billets</a>
+      <a href="{{ $cv.RelPermalink }}" class="btn secondary">Mon CV</a>
+    </div>
+  </div>
+</section>
+<div class="stack wrap">
+  <section class="panel has-action">
+    <div class="panel__head"><h2>Derniers billets</h2><a class="panel__action" href="{{ $articles.RelPermalink }}">Tous les billets</a></div>
+    <div class="posts">
+      {{- range $index, $page := first 3 $articles.RegularPages }}
+      {{ partial "post-card.html" (dict "page" $page "heading" "h3" "index" $index "lazy" true) }}
+      {{- end }}
+    </div>
+  </section>
+  <section class="panel has-action">
+    <div class="panel__head with-button"><h2>Expériences</h2><a href="{{ $cv.RelPermalink }}" class="btn panel__action">Voir mon CV</a></div>
+    {{ partial "timeline.html" (dict "items" (first 3 hugo.Data.cv.experiences)) }}
+  </section>
+  {{ partial "volunteering.html" . }}
+</div>
+<section class="social-band">
+  <div class="wrap">
+    <div class="social-band__text">
+      <h2>Mes réseaux sociaux</h2>
+      <p>Je suis principalement actif sur Twitter, mais vous pouvez me retrouver aussi sur LinkedIn.</p>
+    </div>
+    <div class="btn-row">
+      <a href="{{ site.Params.twitter }}" class="btn on-band">Twitter</a>
+      <a href="{{ site.Params.linkedin }}" class="btn on-band">LinkedIn</a>
+    </div>
+  </div>
+</section>
+{{ end }}

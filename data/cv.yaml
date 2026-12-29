@@ -1,0 +1,61 @@
+# Shared by the home page (three latest jobs, volunteering) and the CV page.
+# Most recent first.
+experiences:
+  - year: 2026
+    title: Consultant IA
+    place: Numih France, direction de l’intégration de l’IA
+    period: Août 2026 à aujourd’hui
+  - year: 2023
+    title: Chef de projet Innovation et IA, puis consultant IA
+    place: Mipih, devenu Numih France
+    period: Octobre 2023 à juillet 2026
+  - year: 2022
+    title: Responsable opérationnel
+    place: Mipih
+    period: Mars 2022 à septembre 2023
+  - year: 2017
+    title: Chargé de projets
+    place: Digital 113 (anciennement DigitalPlace)
+    period: Janvier 2017 à février 2022
+  - year: 2015
+    title: Expert Android et Business Developer
+    place: OneLight Studio (marque de Prometil)
+    period: Février 2015 à janvier 2017
+  - year: 2014
+    title: Cofondateur d’AllinSub, puis de Loudr App
+    place: Entrepreneuriat
+    period: À partir d’avril 2014
+  - year: 2011
+    title: Développeur Android, puis directeur technique
+    place: LevelUp Studio
+    period: Juin 2011 à février 2014
+  - year: 2010
+    title: Développeur Android
+    place: SII Paris
+    period: Août 2010 à mai 2011
+
+volunteering:
+  - year: 2016
+    title: DevFest Toulouse
+    place: Cofondateur et organisateur
+    period: De 2016 à aujourd’hui
+  - year: 2015
+    title: Startup Weekend Toulouse
+    place: Organisateur
+    period: De 2015 à 2018
+  - year: 2012
+    title: GDG Toulouse
+    place: Cofondateur et président
+    period: De 2012 à 2020
+  - year: 2010
+    title: Paris Android User Group (PAUG)
+    place: Cofondateur
+    period: À partir de 2010
+
+education:
+  - year: 2010
+    title: École d’Ingénieurs ISIS
+    place: Diplôme d’ingénieur Informatique et Systèmes d’Information pour la Santé
+  - year: 2007
+    title: IUT Informatique de Blagnac
+    place: DUT Informatique
