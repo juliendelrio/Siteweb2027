@@ -20,7 +20,7 @@ J’ai appris à bosser avec le Template [Avada](http://avada.io) pour la partie
 
 Le défaut : ces données ne sont pas gérées par l’API de WordPress. C’est assez pénible quand vous avez des données qui commencent à être nombreuses.
 
-J’avais cherché à faire un plugin par moi même… même aidé par ChatGPT depuis l’interface web. J’ai réussi à faire une version totalement bancale… Faire un plugin WordPress, ce n’est pas si simple.
+J’avais cherché à faire un plugin par moi-même… même aidé par ChatGPT depuis l’interface web. J’ai réussi à faire une version totalement bancale… Faire un plugin WordPress, ce n’est pas si simple.
 
 Quoi de mieux que de laisser l’IA faire entièrement le taf en lui donnant accès au code sur mon poste ? C’est ça le Vibe Coding.
 
@@ -36,7 +36,7 @@ Comme je commence à mesurer que la communication en langage naturel est une pro
 
 J’ai mis ça sur un projet GitHub… et c’est parti.
 
-## Qu’est ce que ça a donné ?
+## Qu’est-ce que ça a donné ?
 
 Et ben globalement, j’ai été hyper surpris. Le résultat est conforme à ce que je cherchais. J’ai eu deux itérations sur lesquelles j’ai dû revenir en arrière. Donc assez peu de déchet au final.
 
@@ -89,15 +89,15 @@ J’en ai eu pour plus de 40$. C’est à la fois beaucoup et pas beaucoup. Beau
 
 ## Ce que j’ai appris
 
-Vraiment plein de choses… Voyons ça en détails.
+Vraiment plein de choses… Voyons ça en détail.
 
 ### Roo Code est très puissant
 
-L’outil est vraiment impressionnant. Il intègre le principe des [« Boomerang Task » ou l’orchestration de tâches](https://docs.roocode.com/features/boomerang-tasks). A partir de votre prompt initial, il va découper en tâches plus petites. D’un prompt initial, il va créer lui-même plusieurs prompts spécifiques avec des agents spécifiques. Vous pouvez d’ailleurs voir chaque requête qu’il fait pour comprendre comment elles sont construites. Vous verrez, c’est beaucoup plus verbeux que ce que vous feriez. Au final, si vous vous adressez à Roo Code en langage naturel, lui ne s’adressera pas au LLM en langage « naturel », mais dans un formalisme bien plus technique et peu humain.
+L’outil est vraiment impressionnant. Il intègre le principe des [« Boomerang Task » ou l’orchestration de tâches](https://docs.roocode.com/features/boomerang-tasks). À partir de votre prompt initial, il va découper en tâches plus petites. D’un prompt initial, il va créer lui-même plusieurs prompts spécifiques avec des agents spécifiques. Vous pouvez d’ailleurs voir chaque requête qu’il fait pour comprendre comment elles sont construites. Vous verrez, c’est beaucoup plus verbeux que ce que vous feriez. Au final, si vous vous adressez à Roo Code en langage naturel, lui ne s’adressera pas au LLM en langage « naturel », mais dans un formalisme bien plus technique et peu humain.
 
-Il est compatible avec une très grande quantité de modèles du marché, qu’ils soient cloud ou auto-hébergeable. J’ai l’impression qu’on peut en faire une alternative souveraine intéressante à Cursor.
+Il est compatible avec une très grande quantité de modèles du marché, qu’ils soient cloud ou auto-hébergeables. J’ai l’impression qu’on peut en faire une alternative souveraine intéressante à Cursor.
 
-Et je crois qu’il y a des fonctionnalités avancées que je n’ai pas exploré.
+Et je crois qu’il y a des fonctionnalités avancées que je n’ai pas explorées.
 
 ### Attention, ça peut monter vite en dépenses
 
