@@ -105,7 +105,7 @@ for (const [name, pattern, type] of [
 }
 
 // Hidden files, folder listing, former WordPress entry points
-for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php']) {
+for (const path of ['/.htaccess', '/.deploy-target', '/.git/config', '/wp-login.php', '/wp-admin/', '/xmlrpc.php', '/_site/', '/_preprod/', '/_preprod/cv/', '/%5Fpreprod/']) {
   const { status } = await get(path);
   expect(`${path} unreachable`, status === 403 || status === 404, true);
 }

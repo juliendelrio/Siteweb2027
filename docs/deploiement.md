@@ -4,7 +4,19 @@ GitHub Actions génère le site, le contrôle, puis l'envoie par SFTP. Seule la 
 
 ## Mise en place de la préproduction
 
-1. **Hébergeur** : ajouter le sous-domaine `preprod.juliendelrio.fr`, avec `preprod` comme dossier racine et un certificat SSL. Ce dossier doit être vide.
+L'offre n'autorise qu'un site et un dossier racine, `www`, où se trouve WordPress. Le nouveau site va donc dans un sous-dossier, et quelques lignes en haut de `www/.htaccess` choisissent le site selon l'adresse demandée :
+
+| Adresse | Avant la bascule | Après la bascule |
+|---|---|---|
+| `preprod.juliendelrio.fr` | `www/_preprod` | `www/_preprod` |
+| `juliendelrio.fr` et `www` | WordPress | `www/_site` |
+| `site2023.juliendelrio.fr` | WordPress | WordPress |
+
+1. **Hébergeur** :
+   - rattacher le domaine `preprod.juliendelrio.fr` au site existant, avec un certificat SSL, sans créer de nouveau site ;
+   - télécharger `www/.htaccess` par SFTP et en garder une copie intacte ;
+   - coller le contenu de `hosting/routing-before.htaccess` tout en haut, sans rien changer d'autre, puis renvoyer le fichier ;
+   - vérifier aussitôt que `juliendelrio.fr` et un billet s'affichent. Sinon, remettre la copie.
 2. **GitHub** : dans *Settings > Environments*, créer l'environnement `preproduction`, limité à la branche `main`, avec ces secrets :
 
 | Secret | Valeur |
@@ -24,6 +36,7 @@ Le dépôt est public : ne jamais écrire ces valeurs dans un fichier, une issue
 ## Protections
 
 - Un dossier distant non vide est refusé s'il ne contient pas le fichier `.deploy-target` posé par notre premier envoi. L'ancien WordPress ne peut donc pas être effacé par erreur.
+- L'envoi n'accepte qu'un sous-dossier comme `www/_preprod`, jamais `www`.
 - La clé du serveur est vérifiée à chaque connexion.
 - Ordre d'envoi : configuration, styles et images, pages, puis suppression des fichiers inutiles.
 - Rien n'est envoyé si un contrôle échoue.
@@ -31,3 +44,5 @@ Le dépôt est public : ne jamais écrire ces valeurs dans un fichier, une issue
 ## Revenir à une version précédente
 
 Annuler la fusion fautive avec le bouton *Revert* de sa pull request, puis fusionner : le site précédent est régénéré et renvoyé. À essayer et à chronométrer sur la préproduction.
+
+Pour la bascule, remplacer dans `www/.htaccess` le bloc `routing-before` par `routing-after`. Pour revenir à WordPress, faire l'inverse : aucun fichier n'est déplacé.

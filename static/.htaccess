@@ -39,6 +39,12 @@ RewriteEngine On
 # Certificate renewal must stay reachable over HTTP.
 RewriteRule ^\.well-known/acme-challenge/ - [L]
 
+# The site lives in a subfolder reached through hosting/routing-*.htaccess.
+# That folder name must not work as a public address.
+RewriteCond %{ENV:REDIRECT_STATUS} ^$
+RewriteCond %{REQUEST_URI} ^/_(?:site|preprod)(?:/|$)
+RewriteRule ^ - [R=404,L]
+
 # Every redirect goes straight to the final host over HTTPS, in one hop.
 RewriteRule ^ - [E=ORIGIN:https://%{HTTP_HOST}]
 RewriteCond %{HTTP_HOST} ^www\.juliendelrio\.fr$ [NC]

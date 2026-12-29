@@ -20,11 +20,10 @@ Chaque lot donne une pull request, relue avant fusion. Le WordPress actuel reste
 
 Fait tôt, car c'est l'inconnue principale.
 
-- Préproduction sur un sous-domaine, avec son propre dossier, un mot de passe et `noindex`.
+- Préproduction sur `preprod.juliendelrio.fr`, dans un sous-dossier de `www`, avec aiguillage par `.htaccess`, un mot de passe et `noindex`.
 - Envoi par SFTP depuis GitHub Actions, avec vérification de la clé du serveur.
 - Essai du `.htaccess` : redirections, en-têtes de sécurité, cache, compression, page 404.
 - Vérifier que le pare-feu laisse passer les contrôles lancés depuis GitHub. Sinon, contrôler le site généré avant l'envoi.
-- Choisir le mode de bascule (voir lot 7).
 
 **Terminé quand** le socle est visible en préproduction, envoyé sans intervention manuelle.
 
@@ -69,9 +68,7 @@ Fait tôt, car c'est l'inconnue principale.
 1. Sauvegarder WordPress (fichiers et base) et tester la restauration.
 2. Ajouter `www` au certificat.
 3. Rendre l'ancien site accessible à son adresse provisoire, avec mot de passe et `noindex`.
-4. Mettre le nouveau site en ligne :
-   - **de préférence**, en changeant le dossier racine de `juliendelrio.fr`, ce qui permet de revenir en arrière sans déplacer de fichiers ;
-   - **sinon**, en remplaçant le contenu de `www`.
+4. Envoyer le nouveau site dans `www/_site`, puis remplacer l'aiguillage de `www/.htaccess` par `hosting/routing-after.htaccess`. Le retour en arrière se fait en remettant `routing-before`, sans déplacer de fichiers.
 5. Vérifier qu'aucun billet n'a été publié sur WordPress depuis la reprise, puis tester toutes les adresses de `redirections.md`.
 6. Soumettre à nouveau `/sitemap.xml` dans la Search Console.
 
@@ -97,7 +94,8 @@ Fait tôt, car c'est l'inconnue principale.
 
 | Risque | Parade |
 |---|---|
-| L'offre bloque un second dossier racine | Essai au lot 2, repli par `.htaccess` |
+| L'offre bloque un second dossier racine (confirmé) | Aiguillage par `.htaccess`, testé avant et après bascule |
+| Une erreur dans `www/.htaccess` coupe le site actuel | Lignes testées sur un vrai Apache, copie du fichier d'origine gardée |
 | Le pare-feu refuse les tests automatiques | Essai au lot 2, contrôle avant envoi |
 | Le MCP GitHub n'envoie que du texte, pas les images | Image ajoutée à la main dans la pull request, ou depuis le poste local. À trancher au lot 6 |
 | Perte de référencement | Adresses inchangées, redirections testées, retour arrière possible |
@@ -106,7 +104,7 @@ Fait tôt, car c'est l'inconnue principale.
 
 | Pour le lot | Élément |
 |---|---|
-| 2 | Sous-domaine de préproduction et son dossier, accès SFTP saisis directement dans les secrets GitHub |
+| 2 | Sous-domaine de préproduction rattaché au site existant, aiguillage collé dans `www/.htaccess`, accès SFTP saisis directement dans les secrets GitHub |
 | 4 | Originaux des images s'ils ne sont pas en ligne, adresses des posts LinkedIn |
 | 5 | Conditions de réutilisation des contenus, informations sur l'hébergeur pour les mentions légales |
 | 6 | Adresse du serveur Umami |

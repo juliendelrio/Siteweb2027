@@ -79,7 +79,7 @@ jobs:
         run: bash tools/deploy.sh
         env:
           TARGET: preproduction
-          REMOTE_DIR: preprod
+          REMOTE_DIR: www/_preprod
           SFTP_HOST: ${{ secrets.SFTP_HOST }}
           SFTP_USER: ${{ secrets.SFTP_USER }}
           SFTP_PASSWORD: ${{ secrets.SFTP_PASSWORD }}

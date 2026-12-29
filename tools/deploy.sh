@@ -17,7 +17,8 @@ site="${SITE_DIR:-public}"
 
 fail() { echo "deploy: $*" >&2; exit 1; }
 
-[[ "$REMOTE_DIR" =~ ^[A-Za-z0-9_-]+$ ]] || fail "REMOTE_DIR must be a single folder name"
+# Never www itself: it holds the former WordPress.
+[[ "$REMOTE_DIR" =~ ^www/_[a-z]+$ ]] || fail "REMOTE_DIR must look like www/_name"
 [[ "$TARGET" =~ ^(preproduction|production)$ ]] || fail "unknown TARGET"
 [[ -f "$site/index.html" && -f "$site/.htaccess" ]] || fail "no generated site in $site"
 
@@ -36,9 +37,6 @@ AuthType Basic
 AuthName "Preproduction"
 AuthUserFile "/home/$SFTP_USER/$REMOTE_DIR/.htpasswd"
 Require valid-user
-<If "%{REQUEST_URI} =~ m#^/\.well-known/acme-challenge/#">
-  Require all granted
-</If>
 Header always set X-Robots-Tag "noindex, nofollow"
 
 CONF

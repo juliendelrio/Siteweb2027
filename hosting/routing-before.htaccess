@@ -1,0 +1,12 @@
+# BEGIN juliendelrio.fr routing (before the switch-over)
+# Goes at the very top of www/.htaccess, above the WordPress rules.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Preproduction: new site. Every other host keeps reaching WordPress.
+RewriteCond %{HTTP_HOST} ^preprod\.juliendelrio\.fr$ [NC]
+RewriteRule ^\.well-known/acme-challenge/ - [L]
+RewriteCond %{HTTP_HOST} ^preprod\.juliendelrio\.fr$ [NC]
+RewriteCond %{REQUEST_URI} !^/_preprod/
+RewriteRule ^(.*)$ _preprod/$1 [L]
+</IfModule>
+# END juliendelrio.fr routing
