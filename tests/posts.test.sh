@@ -47,13 +47,14 @@ refused one-column 'needs 2 or 3 parts' "$valid" '{{< columns >}}\nOne\n{{< /col
 
 # A valid post using every element, in a list of two posts per page.
 post valid "$valid\nlinkedin: https://www.linkedin.com/posts/test" \
-  'Quoi ? « Oui »\n\n`a ? b`\n\n![Text](small.jpg)\n\n![](small.jpg)\n{decorative=true}\n\n| A | B |\n|---|--:|\n| 1 | 2 |\n\n```\n<b>\n```\n\n{{< columns >}}\nOne\n\n![Text](small.jpg)\n\n---\n\nTwo\n\n---\n\nThree\n{{< /columns >}}'
+  'Quoi ? « Oui »\n\n`a ? b`\n\n![Text](small.jpg)\n\n![](small.jpg)\n{decorative=true}\n\n| A | B |\n|---|--:|\n| 1 | 2 |\n\n| | C |\n|---|---|\n| 3 | 4 |\n\n```\n<b>\n```\n\n{{< columns >}}\nOne\n\n![Text](small.jpg)\n\n---\n\nTwo\n\n---\n\nThree\n{{< /columns >}}'
 HUGO_PAGINATION_PAGERSIZE=2 build valid || { cat "$work/valid.log" >&2; failed 'valid post refused'; }
 page="$work/valid-public/2025/01/01/test-post/index.html"
 has() { grep -qF -- "$2" "$1" || failed "missing in ${1#"$work"/}: $2"; }
 has "$page" 'href="https://www.linkedin.com/posts/test"'
 has "$page" 'width="543" height="362" alt=""'
 has "$page" '<td class="is-right">2</td>'
+has "$page" '<td></td><th scope="col">C</th>'
 has "$page" '<code>&lt;b&gt;'
 has "$page" $'Quoi\xc2\xa0? «\xc2\xa0Oui\xc2\xa0»'
 has "$page" '<code>a ? b</code>'

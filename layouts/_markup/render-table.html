@@ -6,7 +6,16 @@
   {{- with $caption }}<caption>{{ . }}</caption>{{ end }}
   <thead>
     {{- range .THead }}
-    <tr>{{ range . }}<th scope="col"{{ with index $classes .Alignment }} class="{{ . }}"{{ end }}>{{ .Text }}</th>{{ end }}</tr>
+    <tr>
+      {{- range . -}}
+        {{- /* An empty corner is no header: screen readers would announce a nameless one. */ -}}
+        {{- if .Text -}}
+          <th scope="col"{{ with index $classes .Alignment }} class="{{ . }}"{{ end }}>{{ .Text }}</th>
+        {{- else -}}
+          <td></td>
+        {{- end -}}
+      {{- end -}}
+    </tr>
     {{- end }}
   </thead>
   <tbody>

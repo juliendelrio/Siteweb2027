@@ -14,6 +14,7 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     env:
+      FUTURE_DIR: future
       # Update together with .hugo-version
       HUGO_SHA256: 39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02
     steps:
@@ -34,15 +35,22 @@ jobs:
           echo "$RUNNER_TEMP/hugo" >> "$GITHUB_PATH"
       - name: Build the site
         run: hugo --panicOnWarning
+      # Posts dated in the future are left out of the site sent online: without
+      # this second build, their mistakes would only show on the day they appear.
+      - name: Build the site with future posts
+        run: hugo --panicOnWarning --buildFuture --destination "$FUTURE_DIR"
       - name: Install the checkers
         run: npm ci --ignore-scripts
       - name: Check the site
-        run: npm run check
+        run: |
+          npm run check
+          npx html-validate "$FUTURE_DIR/**/*.html"
+          node tools/check-site.mjs "$FUTURE_DIR"
       - name: Check the pages in Chrome
-        run: npm run check:browser
+        run: npm run check:browser -- "$FUTURE_DIR"
         timeout-minutes: 3
       - name: Measure with Lighthouse
-        run: npm run check:lighthouse
+        run: npm run check:lighthouse -- "$FUTURE_DIR"
         timeout-minutes: 4
       - name: Test the posts
         run: bash tests/posts.test.sh
