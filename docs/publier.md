@@ -42,7 +42,7 @@ Tant que l'image principale manque, le contrôle échoue : c'est normal.
 
 ## 4. Fusionner
 
-*Merge pull request*. Le billet arrive quelques minutes plus tard sur `preprod.juliendelrio.fr`. Un billet daté dans le futur n'apparaît qu'au premier déploiement après cette date.
+*Merge pull request*. Le billet arrive quelques minutes plus tard sur `preprod.juliendelrio.fr`. Un billet daté dans le futur n'apparaît qu'au premier déploiement après cette date : le jour venu, onglet *Actions*, *Check and deploy*, *Run workflow* sur `main`.
 
 ## 5. Relier le post LinkedIn
 
