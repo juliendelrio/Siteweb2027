@@ -7,9 +7,14 @@
     "node": ">=24.8"
   },
   "scripts": {
-    "check": "html-validate \"public/**/*.html\" && node tools/check-site.mjs public"
+    "check": "html-validate \"public/**/*.html\" && node tools/check-site.mjs public",
+    "check:browser": "node tools/check-browser.mjs",
+    "check:lighthouse": "node tools/check-lighthouse.mjs"
   },
   "devDependencies": {
-    "html-validate": "11.30.0"
+    "@axe-core/puppeteer": "4.14.1",
+    "html-validate": "11.30.0",
+    "lighthouse": "13.9.1",
+    "puppeteer-core": "26.3.0"
   }
 }

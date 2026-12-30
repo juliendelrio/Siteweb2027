@@ -10,7 +10,7 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 
 - Sur mobile : LCP sous 2,5 s, CLS sous 0,1, INP sous 200 ms. [suivi]
 - Score Lighthouse mobile d'au moins 95 en performance sur l'accueil, un billet et le CV. [auto]
-- Accueil : 300 Ko au plus au premier affichage, images différées exclues. [auto]
+- Chaque page : 300 Ko au plus au premier affichage, images différées exclues. [auto]
 - Aucun JavaScript par défaut. Seule exception prévue : le script de mesure d'audience, chargé sans bloquer l'affichage. [auto]
 - Images en AVIF ou WebP, en plusieurs tailles, dimensions déclarées. Chargement différé, sauf pour l'image principale. [auto]
 - Le portrait (331 Ko en PNG) et les images de billets sont recompressés à la génération. [auto]
@@ -25,7 +25,7 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 - Billets et frise en 3 colonnes dès que le panneau offre 720px utiles. Le CSS du design system ne le fait qu'à 828px pour les billets : **à corriger dans les styles du site**. Rendu à contrôler entre 890 et 1020px de large. [auto]
 - Une seule page HTML par adresse, adaptée par le CSS : pas de version mobile séparée. [manuel]
 - Zones tactiles de 44px de haut au moins pour le menu, les boutons et les liens isolés. [manuel]
-- Zoom jamais bloqué, texte lisible à 200 %. [manuel]
+- Zoom jamais bloqué, texte lisible à 200 %. [auto] et [manuel]
 - Essais sur un vrai Android et un vrai iPhone avant la bascule. [manuel]
 
 ## 3. Référencement (SEO)
@@ -68,7 +68,7 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 ## 6. Accessibilité
 
 - Objectif : WCAG 2.2 niveau AA. [auto] et [manuel], car les outils automatiques ne détectent qu'une partie des problèmes.
-- Navigation complète au clavier, focus toujours visible, lien d'évitement vers le contenu. [manuel]
+- Navigation complète au clavier, focus toujours visible, lien d'évitement vers le contenu. [auto] et [manuel]
 - Contraste de 4,5:1 au moins pour le texte. Couples de la maquette mesurés entre 4,96 et 14,95 : conformes. [auto]
 - Focus blanc dans le bandeau réseaux, comme dans le design system. [manuel]
 - Code et tableaux larges : ils défilent dans leur cadre, accessible au clavier, jamais la page entière. [auto]

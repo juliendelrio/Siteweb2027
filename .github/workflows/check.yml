@@ -12,7 +12,7 @@ permissions:
 jobs:
   check:
     runs-on: ubuntu-24.04
-    timeout-minutes: 10
+    timeout-minutes: 15
     env:
       # Update together with .hugo-version
       HUGO_SHA256: 39c0e752107a8c38249cc44d5202c702b449a691619f977c4d011bec052c8d02
@@ -38,6 +38,12 @@ jobs:
         run: npm ci --ignore-scripts
       - name: Check the site
         run: npm run check
+      - name: Check the pages in Chrome
+        run: npm run check:browser
+        timeout-minutes: 3
+      - name: Measure with Lighthouse
+        run: npm run check:lighthouse
+        timeout-minutes: 4
       - name: Test the posts
         run: bash tests/posts.test.sh
       - uses: ./.github/actions/setup-rclone

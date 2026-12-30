@@ -99,7 +99,7 @@ Fait tôt, car c'est l'inconnue principale.
 | L'offre bloque un second dossier racine (confirmé) | Aiguillage par `.htaccess`, testé avant et après bascule |
 | Une erreur dans `www/.htaccess` coupe le site actuel | Lignes testées sur un vrai Apache, copie du fichier d'origine gardée |
 | Le pare-feu refuse les tests automatiques | Essai au lot 2, contrôle avant envoi |
-| Le MCP GitHub n'envoie que du texte, pas les images | Image ajoutée à la main dans la pull request, ou depuis le poste local. À trancher au lot 6 |
+| Le MCP GitHub n'envoie que du texte, pas les images | Image ajoutée à la main dans la pull request, sur le site de GitHub (voir `publier.md`) |
 | Perte de référencement | Adresses inchangées, redirections testées, retour arrière possible |
 
 ## Ce que Julien doit fournir

@@ -1,5 +1,7 @@
 # Écrire un billet
 
+Pour les étapes, de l’écriture à la mise en ligne : `publier.md`.
+
 Un billet est un dossier dans `content/articles/`, avec un fichier `index.md` et ses images. Le nom du dossier termine l'adresse : `content/articles/mon-billet/` daté du 5 janvier 2027 donne `/2027/01/05/mon-billet/`. Une fois le billet en ligne, ne changer ni le dossier ni la date.
 
 ## En-tête
