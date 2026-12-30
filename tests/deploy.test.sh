@@ -69,11 +69,25 @@ check "hosting file kept" grep -qx hosting "$work/server/www/_preprod/.ovhconfig
 check "WordPress untouched" grep -qx wordpress "$work/server/www/index.php"
 refused "folder of another target" TARGET=production
 
-# Optional: leave a deployed copy of the real site for tests/server/run.sh.
+TARGET=production REMOTE_DIR=www/_site BASIC_USER='' BASIC_PASSWORD='' bash tools/deploy.sh
+check "production sent" grep -qx two "$work/server/www/_site/index.html"
+check "production without password" cmp -s "$work/site/.htaccess" "$work/server/www/_site/.htaccess"
+check "  no password file" test ! -e "$work/server/www/_site/.htpasswd"
+check "preproduction untouched" grep -q 'Require valid-user' "$work/server/www/_preprod/.htaccess"
+refused "production folder used for preproduction" REMOTE_DIR=www/_site
+
+# Optional: leave deployed copies of the real site for tests/server/run.sh.
 if [[ -n "${PREPROD_DIR:-}" ]]; then
   rm -rf "$work/server/www/_preprod"
   start_server
   SITE_DIR=public bash tools/deploy.sh
   cp -R "$work/server/www/_preprod" "$PREPROD_DIR"
   chmod -R a+rX "$PREPROD_DIR"
+fi
+if [[ -n "${PROD_DIR:-}" ]]; then
+  rm -rf "$work/server/www/_site"
+  start_server
+  SITE_DIR=public TARGET=production REMOTE_DIR=www/_site bash tools/deploy.sh
+  cp -R "$work/server/www/_site" "$PROD_DIR"
+  chmod -R a+rX "$PROD_DIR"
 fi

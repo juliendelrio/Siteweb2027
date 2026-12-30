@@ -14,13 +14,25 @@ chmod 644 "$work/key.pem"
 
 root="$work/www"
 mkdir "$root"
-cp -R public "$root/_site"
-# As tools/deploy.sh leaves it on the server.
+# As tools/deploy.sh leaves them on the server.
+cp -R "${PROD_DIR:?folder produced by tests/deploy.test.sh}" "$root/_site"
 cp -R "${PREPROD_DIR:?folder produced by tests/deploy.test.sh}" "$root/_preprod"
 echo 'former WordPress' > "$root/index.php"
+mkdir -p "$root/.well-known/acme-challenge" "$root/wp-content"
+echo renewal > "$root/.well-known/acme-challenge/token"
+echo upload > "$root/wp-content/upload.txt"
 
 serve() {
-  cat "$1" - > "$root/.htaccess" <<'CONF'
+  # Same rules as the real file below the routing, with example addresses.
+  sed 's#/home/SFTP_USER/#/home/test/#' "$1" | cat - /dev/fd/3 > "$root/.htaccess" 3<<'CONF'
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteRule ^(.*)$ https://%{HTTP_HOST}/$1 [R=301,L]
+<Limit GET POST>
+    Order Allow,Deny
+    Allow from all
+    Deny from 192.0.2.0/24
+</Limit>
 # BEGIN WordPress
 <IfModule mod_rewrite.c>
 RewriteEngine On
@@ -48,6 +60,29 @@ wordpress() {
   done
   echo "ok: $1 reaches WordPress"
 }
+former_site() {
+  local host=site2023.juliendelrio.fr path status
+  for path in / /articles/ /wp-login.php /index.php /wp-content/upload.txt /_site/ /_preprod/; do
+    status="$(curl -ks -o "$work/body" -D "$work/headers" -w '%{http_code}' -H "Host: $host" "https://127.0.0.1:8443$path")"
+    [[ "$status" == 401 || "$path" == /_* && "$status" == 404 ]] || failed "$host$path readable without password ($status)"
+    if grep -q 'former WordPress\|upload' "$work/body"; then failed "$host$path: content sent without password"; fi
+  done
+  curl -ks -D "$work/headers" -u visitor:example -H "Host: $host" https://127.0.0.1:8443/articles/ | grep -qx 'former WordPress' || failed "$host must reach WordPress with the password"
+  grep -qi '^x-robots-tag: noindex' "$work/headers" || failed "$host must be hidden from search engines"
+  curl -ks -H "Host: $host" https://127.0.0.1:8443/.well-known/acme-challenge/token | grep -qx renewal || failed "$host: certificate renewal needs a password"
+  # The hosting may give the site other names: they must not open WordPress either.
+  status="$(curl -ks -o /dev/null -w '%{http_code}' -H 'Host: other.example.net' https://127.0.0.1:8443/)"
+  [[ "$status" == 401 ]] || failed "WordPress readable from an unknown address ($status)"
+  echo "ok: $host needs a password"
+}
+new_site_hidden() {
+  local path status
+  for path in /_site/ /_site/index.html /_site/cv/ /_site/robots.txt; do
+    status="$(curl -ks -o /dev/null -w '%{http_code}' -H 'Host: juliendelrio.fr' "https://127.0.0.1:8443$path")"
+    [[ "$status" == 404 ]] || failed "juliendelrio.fr$path reachable before the switch-over ($status)"
+  done
+  echo 'ok: the new site is hidden before the switch-over'
+}
 preproduction() {
   BASIC_USER=visitor BASIC_PASSWORD=example node tests/server/check-server.mjs preprod.juliendelrio.fr || failed preproduction
   local status
@@ -61,11 +96,17 @@ echo "== before the switch-over"
 serve hosting/routing-before.htaccess
 wordpress juliendelrio.fr
 wordpress www.juliendelrio.fr
-wordpress site2023.juliendelrio.fr
+if curl -ksI -H 'Host: juliendelrio.fr' https://127.0.0.1:8443/ | grep -qi '^x-robots-tag'; then failed 'juliendelrio.fr hidden from search engines'; fi
+former_site
+new_site_hidden
 preproduction
 
 echo "== after the switch-over"
 serve hosting/routing-after.htaccess
-wordpress site2023.juliendelrio.fr
+former_site
 preproduction
 node tests/server/check-server.mjs juliendelrio.fr || failed production
+
+echo "== back to WordPress"
+serve hosting/routing-before.htaccess
+wordpress juliendelrio.fr
