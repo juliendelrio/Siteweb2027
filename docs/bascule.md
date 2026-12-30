@@ -62,11 +62,22 @@ Limite connue : après la bascule, des images manqueront dans l'ancien site, car
 3. Créer la variable de dépôt `PRODUCTION` avec la valeur `send`.
 4. Onglet *Actions*, *Check and deploy*, *Run workflow*, puis approuver l'envoi. Le site arrive dans `www/_site`, inaccessible aux visiteurs.
 
+### Relecture de fond par Julien
+
+**Bloquante : pas de jour J sans l'accord de Julien après cette relecture.** Elle se fait sur `preprod.juliendelrio.fr`, une fois le nouveau site au niveau de l'ancien.
+
+- [ ] Julien est prévenu que le site est prêt à relire.
+- [ ] Accueil, CV, contact, mentions légales et vie privée.
+- [ ] Les 13 billets : texte, images, légendes, descriptions, passages datés.
+- [ ] Corrections faites, puis revues en préproduction.
+- [ ] Accord de Julien pour la mise en ligne. Tout changement de contenu ensuite lui est signalé.
+
 ## 2. Jour J
 
 Compter 30 minutes, à un moment calme.
 
 - [ ] Aucun billet ajouté ou modifié sur WordPress depuis le 29 décembre 2026. Sinon, le reprendre d'abord.
+- [ ] Relecture de fond terminée, et accord de Julien donné.
 - [ ] Préparation terminée, dernier envoi réussi, version « avant » du fichier sous la main.
 
 1. Par SFTP, remplacer `www/.htaccess` par la version « après ».
