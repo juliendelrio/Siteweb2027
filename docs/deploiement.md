@@ -41,6 +41,15 @@ Le dépôt est public : ne jamais écrire ces valeurs dans un fichier, une issue
 - Ordre d'envoi : configuration, styles et images, pages, puis suppression des fichiers inutiles.
 - Rien n'est envoyé si un contrôle échoue.
 
+### Protection de `main`
+
+Dans *Settings > Rules > Rulesets*, une règle sur la branche par défaut :
+
+- pull request obligatoire, sans approbation exigée : GitHub ne permet pas d'approuver sa propre pull request ;
+- contrôle `check` réussi obligatoire ;
+- suppression et réécriture de l'historique interdites ;
+- aucune exception.
+
 ## Revenir à une version précédente
 
 Annuler la fusion fautive avec le bouton *Revert* de sa pull request, puis fusionner : le site précédent est régénéré et renvoyé. Essayé sur la préproduction le 29 décembre 2026 : 3 min 14, contrôles compris.

@@ -15,10 +15,19 @@ Node.js 24 ne sert qu'aux contrôles, pas à la génération.
 npm ci --ignore-scripts
 hugo --panicOnWarning --cleanDestinationDir
 npm run check
+npm run check:browser
+npm run check:lighthouse
 bash tests/posts.test.sh
 ```
 
 Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens internes, aucune ressource tierce, aucun style ni script en ligne, images sans métadonnées, champs obligatoires des billets.
+
+Deux contrôles ouvrent les pages dans le Chrome installé sur la machine (`CHROME_PATH` s'il n'est pas trouvé) :
+
+- `check:browser`, sur toutes les pages : accessibilité (axe, WCAG 2.2 AA), parcours au clavier, débordement de 320 à 1280px et avec un zoom de 200 %, requêtes vers des tiers, cookies, 300 Ko au plus au premier affichage.
+- `check:lighthouse`, sur l'accueil, le dernier billet et le CV : au moins 95 en performance sur mobile, 100 ailleurs.
+
+Ce que les outils ne voient pas est dans `docs/essais-manuels.md`.
 
 ## Dossiers
 
@@ -41,7 +50,7 @@ Voir `docs/deploiement.md`.
 
 ## Écrire un billet
 
-Voir `docs/billets.md`.
+Voir `docs/publier.md` pour les étapes, avec ou sans IA, et `docs/billets.md` pour le format.
 
 ## Changer de version de Hugo
 
