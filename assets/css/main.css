@@ -157,6 +157,21 @@ a:focus-visible, button:focus-visible { outline: var(--focus-width) solid var(--
 }
 .panel__intro { margin: 0 0 var(--space-32); max-width: 48em; text-wrap: pretty; }
 
+.timeline__links { display: flex; flex-wrap: wrap; gap: 0 var(--space-20); }
+.timeline__links a { display: inline-flex; align-items: center; min-height: var(--touch-min); }
+
+/* ---------- Talks ---------- */
+/* Not in the design system yet. */
+.talk { display: grid; gap: var(--space-24); margin-bottom: var(--space-40); }
+.talk__text p { margin-top: var(--space-14); max-width: 48em; text-wrap: pretty; }
+.talk__text .talk__subtitle { margin-top: var(--space-8); font-size: 21px; color: var(--ink-2); }
+.talk__image { display: block; width: 100%; border-radius: var(--r-image); }
+@container (min-width: 720px) {
+  .talk { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: var(--space-40); }
+  .talk__image { align-self: center; }
+  .talk .btn-row { grid-column: 1 / -1; }
+}
+
 /* ---------- Article ---------- */
 .reading { width: 100%; }
 /* Long addresses in the text must not widen the page. */
@@ -241,7 +256,8 @@ pre.scroll code { font-size: 1em; }
 
   .site-header { display: block; padding-top: 18px; padding-bottom: 0; }
   .site-header__name { display: inline-flex; align-items: center; min-height: var(--touch-min); font-size: 19px; }
-  .site-header nav { gap: 0 var(--space-24); }
+  /* Four links on one line from 360px. */
+  .site-header nav { gap: 0 var(--space-12); font-size: 16px; }
   .site-header nav a { display: flex; align-items: center; min-height: var(--touch-min); }
 
   .hero { gap: 22px; padding-top: 16px; padding-bottom: var(--space-32); }

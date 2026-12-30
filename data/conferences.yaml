@@ -1,0 +1,30 @@
+# Talks shown on /conferences/, most recent first.
+# image: file in assets/images/talks/, about 1800px wide.
+# video, slides and source are optional, like the links of each event.
+# events: each time the talk was given, most recent first.
+- title: Une plateforme IA à la demande, 100 % souveraine, avec des outils open source
+  subtitle: Du GPU local au cloud français
+  summary:
+    - Le tout-cloud propriétaire est puissant, mais vos données partent chez un tiers et vous dépendez de ses prix. Le tout-local est maîtrisé, mais limité par votre budget GPU. Et si on refusait de choisir ?
+    - "Je présente une plateforme que nous utilisons vraiment : des modèles ouverts sur nos propres cartes, d’autres plus gros chez des hébergeurs français, et les clouds américains seulement quand il le faut. Une passerelle open source gère au même endroit les droits, les budgets et le suivi."
+    - "Au programme : les modèles, le matériel, les moteurs, la plateforme, les usages, et ce que j’en retiens."
+  image: ia-souveraine-2026.png
+  imageAlt: "Schéma de la plateforme : les usages passent par la passerelle LiteLLM, qui les dirige vers trois paliers, en interne, en France, puis vers les clouds américains"
+  video: https://www.youtube.com/watch?v=6li9EixDRbY
+  slides: https://juliendelrio.github.io/Conf-2026-11-IASouveraineOpenSource/
+  source: https://github.com/juliendelrio/Conf-2026-11-IASouveraineOpenSource
+  events:
+    - date: 2026-12-18
+      name: Communauté AI-Driven Dev
+      format: En ligne, 30 minutes
+      slides: https://juliendelrio.github.io/Conf-2026-11-IASouveraineOpenSource/?edition=aidd
+    - date: 2026-11-19
+      name: DevFest Toulouse
+      format: 45 minutes
+      page: https://devfesttoulouse.fr/fr/conferences/une-plateforme-ia-a-la-demande-100-open-source-du-gpu-local-au-cloud-souverain
+      slides: https://juliendelrio.github.io/Conf-2026-11-IASouveraineOpenSource/?edition=devfest
+    - date: 2026-11-14
+      name: Capitole du Libre
+      format: 55 minutes
+      page: https://capitoledulibre.org/programme/talk/LSBRQY/
+      slides: https://juliendelrio.github.io/Conf-2026-11-IASouveraineOpenSource/

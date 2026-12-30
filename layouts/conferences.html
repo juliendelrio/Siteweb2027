@@ -1,0 +1,63 @@
+{{ define "main" }}
+<div class="page-head wrap">
+  <h1>{{ .Title }}</h1>
+  {{ partial "french-spaces.html" .Content }}
+</div>
+<div class="stack wrap">
+  {{- range $index, $talk := hugo.Data.conferences }}
+  {{- range slice "title" "summary" "image" "imageAlt" "events" }}
+    {{- if not (index $talk .) }}{{ errorf "data/conferences.yaml: talk %d: missing field %q" (add $index 1) . }}{{ end }}
+  {{- end }}
+  {{- $image := resources.Get (printf "images/talks/%s" .image) }}
+  {{- if not $image }}{{ errorf "data/conferences.yaml: image %q not found in assets/images/talks/" .image }}{{ end }}
+  <section class="panel">
+    <div class="talk">
+      <div class="talk__text">
+        <h2>{{ partial "french-spaces.html" .title }}</h2>
+        {{- with .subtitle }}
+        <p class="talk__subtitle">{{ partial "french-spaces.html" . }}</p>
+        {{- end }}
+        {{- range .summary }}
+        <p>{{ partial "french-spaces.html" . }}</p>
+        {{- end }}
+      </div>
+      {{ with $image -}}
+      {{ partial "image.html" (dict
+        "image" .
+        "alt" $talk.imageAlt
+        "class" "talk__image"
+        "widths" (slice 360 540 720 1080 1440)
+        "sizes" "(min-width: 1150px) 520px, (min-width: 890px) 43vw, 88vw"
+        "eager" (eq $index 0)) }}
+      {{- end }}
+      {{- if or .video .slides .source }}
+      <div class="btn-row">
+        {{- with .video }}
+        <a href="{{ . }}" class="btn">Voir la vidéo</a>
+        {{- end }}
+        {{- with .slides }}
+        <a href="{{ . }}" class="btn secondary">Voir les slides</a>
+        {{- end }}
+        {{- with .source }}
+        <a href="{{ . }}" class="btn secondary">Code source</a>
+        {{- end }}
+      </div>
+      {{- end }}
+    </div>
+    {{- $items := slice }}
+    {{- range .events }}
+      {{- $date := time.AsTime .date }}
+      {{- $links := slice }}
+      {{- with .page }}{{ $links = $links | append (dict "text" "Programme" "url" .) }}{{ end }}
+      {{- with .slides }}{{ $links = $links | append (dict "text" "Slides" "url" .) }}{{ end }}
+      {{- $items = $items | append (dict
+        "year" ($date | time.Format "2 Jan 2006")
+        "title" .name
+        "place" .format
+        "links" $links) }}
+    {{- end }}
+    {{ partial "timeline.html" (dict "items" $items) }}
+  </section>
+  {{- end }}
+</div>
+{{ end }}

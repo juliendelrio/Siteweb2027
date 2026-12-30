@@ -46,6 +46,11 @@ pageRef = '/articles'
 weight = 10
 
 [[menus.main]]
+name = 'Conférences'
+pageRef = '/conferences'
+weight = 15
+
+[[menus.main]]
 name = 'Mon CV'
 pageRef = '/cv'
 weight = 20

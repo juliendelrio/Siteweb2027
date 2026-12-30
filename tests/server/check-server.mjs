@@ -80,11 +80,11 @@ expect('home compression', home.headers['content-encoding'], 'gzip');
 expect('home cache', home.headers['cache-control'], 'no-cache');
 expect('home type', home.headers['content-type'], /^text\/html; ?charset=utf-8$/i);
 expect('home X-Robots-Tag', home.headers['x-robots-tag'], auth ? /noindex/ : undefined);
-for (const path of ['/articles/', '/cv/', '/contact/', '/mentions-legales/', '/sitemap.xml', '/index.xml']) {
+for (const path of ['/articles/', '/conferences/', '/cv/', '/contact/', '/mentions-legales/', '/sitemap.xml', '/index.xml']) {
   expect(path, (await get(path)).status, 200);
 }
 // The pages online are the ones just generated, not those of a previous version.
-for (const path of ['/', '/articles/', '/cv/', '/contact/', '/mentions-legales/']) {
+for (const path of ['/', '/articles/', '/conferences/', '/cv/', '/contact/', '/mentions-legales/']) {
   const built = readFileSync(new URL(`../../public${path}index.html`, import.meta.url), 'latin1');
   expect(`${path} is the generated version`, (await get(path)).body === built, true);
 }
