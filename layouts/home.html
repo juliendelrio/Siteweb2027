@@ -23,7 +23,7 @@
   </section>
   <section class="panel has-action">
     <div class="panel__head with-button"><h2>Expériences</h2><a href="{{ $cv.RelPermalink }}" class="btn panel__action">Voir mon CV</a></div>
-    {{ partial "timeline.html" (dict "items" (first 3 hugo.Data.cv.experiences)) }}
+    {{ partial "timeline.html" (dict "items" (first 3 hugo.Data.cv.experiences) "class" "is-continued") }}
   </section>
   {{ partial "volunteering.html" . }}
 </div>

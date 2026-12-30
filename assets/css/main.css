@@ -148,6 +148,13 @@ a:focus-visible, button:focus-visible { outline: var(--focus-width) solid var(--
 .pagination [aria-current] { background: var(--accent); color: var(--on-accent); font-weight: 600; text-decoration: none; }
 .pagination [aria-current]:hover { color: var(--on-accent); }
 
+/* ---------- Timeline that goes on ---------- */
+/* Home page: the line ends in dashes, up to the edge of the panel. */
+.timeline.is-continued li:last-child .timeline__mark::after { margin-right: calc(-1 * var(--panel-pad)); background: linear-gradient(var(--accent) 0 0) 0 0 / calc(100% - 100px) 100% no-repeat, repeating-linear-gradient(to left, var(--accent) 0 12px, transparent 12px 20px) 100% 0 / 100px 100% no-repeat; }
+@container (max-width: 719px) {
+  .timeline.is-continued li:last-child .timeline__mark::after { top: 0; bottom: 0; height: auto; margin-right: 0; background: linear-gradient(var(--accent) 0 0) 0 0 / 100% 30px no-repeat, repeating-linear-gradient(to bottom, transparent 0 6px, var(--accent) 6px 14px) 0 30px / 100% 100% no-repeat; }
+}
+
 /* ---------- Timelines with 2 and 4 columns ---------- */
 .timeline { row-gap: var(--space-40); }
 .timeline.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
