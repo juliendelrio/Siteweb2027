@@ -1,4 +1,5 @@
-// Checks the generated site: internal links, third-party requests, inline code, images.
+// Checks the generated site: internal links, third-party requests, inline code,
+// images, titles, descriptions, share tags and structured data.
 // Usage: node tools/check-site.mjs [folder]
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
@@ -77,6 +78,35 @@ for (const [path, content] of html) {
   }
 }
 
+// Search and sharing. The 404 page has no address of its own, and the next pages
+// of the list share its description.
+const seen = new Map();
+for (const [path, content] of html) {
+  const source = relative(root, path).split(sep).join('/');
+  if (source === '404.html') continue;
+  const meta = (name) => content.match(new RegExp(`<meta (?:name|property)="${name}" content="([^"]*)"`))?.[1];
+  const values = { title: content.match(/<title>([^<]*)<\/title>/)?.[1] };
+  if (!source.includes('/page/')) values.description = meta('description');
+  for (const [name, value] of Object.entries(values)) {
+    if (!value) errors.push(`${source}: missing ${name}`);
+    const key = `${name} ${value}`;
+    if (seen.has(key)) errors.push(`${source}: same ${name} as ${seen.get(key)}`);
+    seen.set(key, source);
+  }
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    if (!content.includes(`<link rel="${rel}"`)) errors.push(`${source}: missing ${rel}`);
+  }
+  const titles = content.match(/<h1[\s>]/g)?.length ?? 0;
+  if (titles !== 1) errors.push(`${source}: ${titles} h1 titles`);
+  for (const name of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
+    if (!meta(name)) errors.push(`${source}: missing ${name}`);
+  }
+  checkTarget(source, unescape(meta('og:image') ?? ''), urlOf(path), true);
+  const data = [...content.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, text]) => JSON.parse(text)['@type']);
+  const expected = source === 'index.html' ? 'Person' : /^\d{4}\//.test(source) ? 'BlogPosting' : undefined;
+  if (data[0] !== expected || data.length > 1) errors.push(`${source}: structured data: got ${data}, expected ${expected}`);
+}
+
 for (const path of files.filter((name) => name.endsWith('.css'))) {
   const source = relative(root, path);
   const css = readFileSync(path, 'utf8');
@@ -84,7 +114,7 @@ for (const path of files.filter((name) => name.endsWith('.css'))) {
   if (/@import/.test(css)) errors.push(`${source}: @import left in CSS`);
 }
 
-// Images: WebP or AVIF only, without the metadata of the original file.
+// Images: WebP or AVIF only, except share images and site icons, without the metadata of the original file.
 for (const path of files.filter((name) => /\.(jpe?g|png|gif|tiff?|bmp|webp|avif)$/i.test(name))) {
   const source = relative(root, path);
   const data = readFileSync(path);
@@ -97,6 +127,10 @@ for (const path of files.filter((name) => /\.(jpe?g|png|gif|tiff?|bmp|webp|avif)
     }
   } else if (/\.avif$/i.test(path)) {
     if (/Exif|application\/rdf\+xml/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
+  } else if (/^partage\.jpg$/.test(path.split(sep).at(-1))) {
+    if (/Exif\0|http:\/\/ns\.adobe\.com/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
+  } else if (/^icon_hu_[0-9a-f]+\.png$/.test(path.split(sep).at(-1))) {
+    if (/eXIf|tEXt|iTXt|zTXt/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
   } else {
     errors.push(`${source}: original image published`);
   }

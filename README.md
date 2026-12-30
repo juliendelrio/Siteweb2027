@@ -25,8 +25,10 @@ Les mêmes contrôles sont lancés sur chaque pull request : HTML valide, liens 
 | Dossier | Contenu |
 |---|---|
 | `content/` | Pages et billets, en Markdown |
+| `data/cv.yaml` | Expériences, bénévolat et diplômes, communs à l'accueil et au CV |
 | `layouts/` | Gabarits HTML |
 | `assets/css/` | Styles, repris du design system |
+| `assets/images/` | Portrait, image de partage par défaut et logo (icône du site) |
 | `static/` | Fichiers copiés tels quels, dont la police |
 | `tools/` | Contrôles du site généré et envoi SFTP |
 | `tests/` | Tests de l’envoi et de la configuration Apache |

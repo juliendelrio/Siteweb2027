@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="page-head wrap">
+  <h1>{{ .Title }}</h1>
+</div>
+<div class="stack wrap">
+  <section class="panel has-action">
+    <div class="panel__head with-button"><h2>Expériences</h2><a href="{{ site.Params.linkedin }}details/experience/" class="btn panel__action">Voir le détail sur LinkedIn</a></div>
+    {{ partial "timeline.html" (dict "items" hugo.Data.cv.experiences "class" "cols-4") }}
+  </section>
+  {{ partial "volunteering.html" . }}
+  <section class="panel">
+    <div class="panel__head"><h2>Diplômes</h2></div>
+    {{ partial "timeline.html" (dict "items" hugo.Data.cv.education "class" "cols-2") }}
+  </section>
+</div>
+{{ end }}

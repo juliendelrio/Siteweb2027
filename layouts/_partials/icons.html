@@ -1,0 +1,10 @@
+{{- /* Site icons. iOS fills transparency with black: its icon gets a white background. */ -}}
+{{- $logo := resources.Get "images/icon.png" -}}
+{{- range slice 32 192 }}
+  {{- with $logo.Resize (printf "%dx%d png" . .) }}
+  <link rel="icon" type="image/png" sizes="{{ .Width }}x{{ .Height }}" href="{{ .RelPermalink }}">
+  {{- end }}
+{{- end }}
+{{- with ($logo.Resize "140x140 png").Filter (images.Padding 20 "#ffffff") }}
+  <link rel="apple-touch-icon" sizes="{{ .Width }}x{{ .Height }}" href="{{ .RelPermalink }}">
+{{- end }}

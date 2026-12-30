@@ -37,6 +37,8 @@ min = '0.173.2'
 [params]
 description = "Site personnel de Julien Del Rio : billets d’humeur pro et CV."
 linkedin = 'https://www.linkedin.com/in/juliendelrio/'
+twitter = 'https://twitter.com/juliendelrio'
+github = 'https://github.com/JulienDelRio'
 
 [[menus.main]]
 name = 'Mes billets'

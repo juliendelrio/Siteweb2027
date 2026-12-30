@@ -58,7 +58,7 @@ Fait tôt, car c'est l'inconnue principale.
 
 - Contrôles bloquants : accessibilité, Lighthouse, poids des pages, aucune requête vers un tiers, en-têtes de sécurité.
 - Protection de `main`, secrets réservés au déploiement.
-- Umami, une fois le serveur prêt et les conditions de la CNIL vérifiées. Non bloquant pour la mise en ligne.
+- Umami, une fois le serveur prêt et les conditions de la CNIL vérifiées. Mettre à jour les mentions légales en même temps. Non bloquant pour la mise en ligne.
 - Guide de publication d'un billet avec l'IA et le MCP GitHub, essayé sur un vrai brouillon.
 - Essais manuels : clavier, lecteur d'écran, un vrai Android et un vrai iPhone.
 
@@ -67,7 +67,7 @@ Fait tôt, car c'est l'inconnue principale.
 ### 7. Bascule
 
 1. Sauvegarder WordPress (fichiers et base) et tester la restauration.
-2. Ajouter `www` au certificat.
+2. Ajouter `www` au certificat, et compléter les mentions légales : téléphone de l'hébergeur.
 3. Rendre l'ancien site accessible à son adresse provisoire, avec mot de passe et `noindex`.
 4. Envoyer le nouveau site dans `www/_site`, puis remplacer l'aiguillage de `www/.htaccess` par `hosting/routing-after.htaccess`. Le retour en arrière se fait en remettant `routing-before`, sans déplacer de fichiers.
 5. Vérifier qu'aucun billet n'a été publié sur WordPress depuis la reprise, puis tester toutes les adresses de `redirections.md`.

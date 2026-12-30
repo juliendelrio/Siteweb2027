@@ -1,0 +1,11 @@
+{{- /* Text pages, such as the legal notice */ -}}
+{{ define "main" }}
+<div class="stack wrap">
+  <div class="reading">
+    <article class="panel prose">
+      <h1>{{ .Title }}</h1>
+      {{ partial "french-spaces.html" .Content }}
+    </article>
+  </div>
+</div>
+{{ end }}

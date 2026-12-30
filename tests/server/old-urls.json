@@ -47,5 +47,20 @@
     "transfonum",
     "transformationnumerique",
     "vibe-coding"
-  ]
+  ],
+  "images": {
+    "/wp-content/uploads/2026/12/site-1200x630-3.png": "/2026/12/28/lia-cest-addictif-et-la-charge-mentale/partage.jpg",
+    "/wp-content/uploads/2026/12/site-1200x630-2.png": "/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/partage.jpg",
+    "/wp-content/uploads/2026/12/site-1200x630-v2.png": "/2026/12/28/lia-dans-ma-vie-perso-ce-que-jy-gagne-ce-que-je-risque/partage.jpg",
+    "/wp-content/uploads/2026/12/site-1200x630-1.png": "/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/partage.jpg",
+    "/wp-content/uploads/2025/11/ChatGPT-Image-20-nov.-2025-09_34_40.png": "/2025/11/20/transcrire-de-longs-fichiers-audio-avec-n8n/partage.jpg",
+    "/wp-content/uploads/2025/10/ChatGPT-Image-26-oct.-2025-18_20_50.png": "/2025/10/26/developper-avec-lia-mon-premier-plugin-wordpress/partage.jpg",
+    "/wp-content/uploads/2025/08/ChatGPT-Image-19-aout-2025-17_33_01.png": "/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/partage.jpg",
+    "/wp-content/uploads/2025/02/projetsopensourcen8ngptsheet.webp": "/2025/02/20/jai-joue-avec-chatgpt-4-construire-une-liste-projets-open-source-avec-n8n-chatgpt-et-google-sheets/partage.jpg",
+    "/wp-content/uploads/2024/12/illustration-article-chatgpt3.webp": "/2024/12/26/jai-joue-avec-chatgpt-3-je-me-suis-enfin-lance-jai-cree-mes-propres-gpts/partage.jpg",
+    "/wp-content/uploads/2024/09/budibase.png": "/2024/09/20/budibase-un-bon-outil-pour-la-transformation-numerique-des-entreprises/partage.jpg",
+    "/wp-content/uploads/2024/01/Chat-4.jpg": "/2024/01/03/jai-joue-avec-chatgpt-2-chatgpt-et-vulgariser-un-concept/partage.jpg",
+    "/wp-content/uploads/2023/12/ChatGPT-Header-1024x486-1.jpg": "/2023/12/04/jai-joue-avec-chatgpt-1/partage.jpg",
+    "/wp-content/uploads/2023/03/pexels-pixabay-261579-scaled.jpg": "/2023/03/10/quel-contenu-trouver/partage.jpg"
+  }
 }
