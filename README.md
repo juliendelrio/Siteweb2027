@@ -35,6 +35,7 @@ Ce que les outils ne voient pas est dans `docs/essais-manuels.md`.
 |---|---|
 | `content/` | Pages et billets, en Markdown |
 | `data/cv.yaml` | Expériences, bénévolat et diplômes, communs à l'accueil et au CV |
+| `data/conferences.yaml` | Conférences : résumé, liens et chaque passage. Images dans `assets/images/talks/` |
 | `layouts/` | Gabarits HTML |
 | `assets/css/` | Styles, repris du design system |
 | `assets/images/` | Portrait, image de partage par défaut et logo (icône du site) |

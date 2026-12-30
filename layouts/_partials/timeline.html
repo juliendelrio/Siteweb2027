@@ -1,4 +1,4 @@
-{{- /* items: entries of data/cv.yaml; class: optional column class */ -}}
+{{- /* items: entries of data/cv.yaml, with optional links; class: optional column class */ -}}
 <ol class="timeline{{ with .class }} {{ . }}{{ end }}">
   {{- range .items }}
   <li>
@@ -9,6 +9,14 @@
       <p>{{ .place }}</p>
       {{- with .period }}
       <p class="timeline__period">{{ . }}</p>
+      {{- end }}
+      {{- $title := .title }}
+      {{- with .links }}
+      <p class="timeline__links">
+        {{- range . }}
+        <a href="{{ .url }}" aria-label="{{ .text }}, {{ $title }}">{{ .text }}</a>
+        {{- end }}
+      </p>
       {{- end }}
     </div>
   </li>
