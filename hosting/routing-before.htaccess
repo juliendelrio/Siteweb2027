@@ -9,4 +9,14 @@ RewriteCond %{HTTP_HOST} ^preprod\.juliendelrio\.fr$ [NC]
 RewriteCond %{REQUEST_URI} !^/_preprod/
 RewriteRule ^(.*)$ _preprod/$1 [L]
 </IfModule>
+# Former WordPress: password, and never in search engines. Every address other
+# than those of the new site, except certificate renewal.
+# Same password as the preproduction. Replace SFTP_USER by the SFTP login.
+<If "%{HTTP_HOST} !~ /^(?:preprod\.|www\.)?juliendelrio\.fr$/i && %{REQUEST_URI} !~ m#^/\.well-known/acme-challenge/#">
+AuthType Basic
+AuthName "Ancien site"
+AuthUserFile "/home/SFTP_USER/www/_preprod/.htpasswd"
+Require valid-user
+Header always set X-Robots-Tag "noindex, nofollow"
+</If>
 # END juliendelrio.fr routing

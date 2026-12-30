@@ -46,7 +46,7 @@ Ce que les outils ne voient pas est dans `docs/essais-manuels.md`.
 
 ## Mettre en ligne
 
-Voir `docs/deploiement.md`.
+Voir `docs/deploiement.md`, et `docs/bascule.md` pour remplacer WordPress.
 
 ## Écrire un billet
 

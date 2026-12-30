@@ -66,12 +66,7 @@ Fait tôt, car c'est l'inconnue principale.
 
 ### 7. Bascule
 
-1. Sauvegarder WordPress (fichiers et base) et tester la restauration.
-2. Ajouter `www` au certificat, et compléter les mentions légales : téléphone de l'hébergeur.
-3. Rendre l'ancien site accessible à son adresse provisoire, avec mot de passe et `noindex`.
-4. Envoyer le nouveau site dans `www/_site`, puis remplacer l'aiguillage de `www/.htaccess` par `hosting/routing-after.htaccess`. Le retour en arrière se fait en remettant `routing-before`, sans déplacer de fichiers.
-5. Vérifier qu'aucun billet n'a été publié sur WordPress depuis la reprise, puis tester toutes les adresses de `redirections.md`.
-6. Soumettre à nouveau `/sitemap.xml` dans la Search Console.
+Étapes détaillées dans `bascule.md` : préparation sans effet pour les visiteurs, jour J, retour à WordPress.
 
 **Retour arrière** : procédure écrite et essayée au lot 2, en moins de 15 minutes.
 

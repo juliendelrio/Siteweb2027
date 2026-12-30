@@ -1,6 +1,6 @@
 # Déploiement
 
-GitHub Actions génère le site, le contrôle, puis l'envoie par SFTP. Seule la préproduction existe pour l'instant.
+GitHub Actions génère le site, le contrôle, puis l'envoie par SFTP. Chaque fusion part en préproduction. L'envoi vers le futur site public est prêt mais désactivé : voir `bascule.md`.
 
 ## Mise en place de la préproduction
 
@@ -54,4 +54,4 @@ Dans *Settings > Rules > Rulesets*, une règle sur la branche par défaut :
 
 Annuler la fusion fautive avec le bouton *Revert* de sa pull request, puis fusionner : le site précédent est régénéré et renvoyé. Essayé sur la préproduction le 29 décembre 2026 : 3 min 14, contrôles compris.
 
-Pour la bascule, remplacer dans `www/.htaccess` le bloc `routing-before` par `routing-after`. Pour revenir à WordPress, faire l'inverse : aucun fichier n'est déplacé.
+Pour passer de WordPress au nouveau site, ou l'inverse : `bascule.md`.
