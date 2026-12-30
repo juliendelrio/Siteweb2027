@@ -1,7 +1,8 @@
 ---
 title: "Vibe Coding : retour d’expérience avec Roo Code et WordPress"
+searchTitle: "Vibe coding sur WordPress : mon plugin créé avec Roo Code"
 date: 2025-08-19T17:35:28
-description: "J’ai testé le vibe coding avec Roo Code sur un vrai plugin WordPress : la méthode, le coût et ce que j’en retiens."
+description: "J’ai créé un plugin WordPress en vibe coding, avec Roo Code et Claude : 10 à 20 heures et un peu plus de 40 $. La méthode, le coût de chaque tâche et mon bilan."
 cover: cover.webp
 coverAlt: "Illustration : Vibe Coding, retour d’expérience avec Roo Code et WordPress"
 ---
@@ -20,7 +21,7 @@ J’ai appris à bosser avec le Template [Avada](http://avada.io) pour la partie
 
 Le défaut : ces données ne sont pas gérées par l’API de WordPress. C’est assez pénible quand vous avez des données qui commencent à être nombreuses.
 
-J’avais cherché à faire un plugin par moi-même… même aidé par ChatGPT depuis l’interface web. J’ai réussi à faire une version totalement bancale… Faire un plugin WordPress, ce n’est pas si simple.
+J’avais cherché à faire un plugin par moi-même… même [aidé par ChatGPT depuis l’interface web](/2023/12/04/jai-joue-avec-chatgpt-1/). J’ai réussi à faire une version totalement bancale… Faire un plugin WordPress, ce n’est pas si simple.
 
 Quoi de mieux que de laisser l’IA faire entièrement le taf en lui donnant accès au code sur mon poste ? C’est ça le Vibe Coding.
 
@@ -126,4 +127,4 @@ Ce que je retiens, c’est que ces outils vont clairement transformer la product
 
 Je vois aussi un impact énorme pour l’open source : la baisse drastique du coût par ligne de code va rendre de nombreux projets beaucoup plus compétitifs face aux solutions propriétaires. La valeur se déplacera vers la maîtrise des usages avancés plutôt que vers la simple écriture de code.
 
-Pour moi, la preuve de concept est faite. Et ce n’est qu’un début : je vais finaliser ce plugin, publier une première version, puis continuer à explorer Roo Code avec d’autres modèles et d’autres approches. Une chose est sûre : le Vibe Coding va profondément changer ma manière de développer.
+Pour moi, la preuve de concept est faite. Et ce n’est qu’un début : je vais finaliser ce plugin, [publier une première version](/2025/10/26/developper-avec-lia-mon-premier-plugin-wordpress/), puis continuer à explorer Roo Code avec d’autres modèles et d’autres approches. Une chose est sûre : le Vibe Coding va profondément changer ma manière de développer.

@@ -1,5 +1,6 @@
 ---
 title: "J’ai joué avec ChatGPT #3 : Je me suis enfin lancé : j’ai créé mes propres GPTs !"
+searchTitle: "GPTs personnalisés : mes deux exemples, code et histoires"
 date: 2024-12-26T10:47:16
 description: "J’ai créé mes deux premiers GPTs personnalisés : un assistant pour coder et un conteur d’histoires pour mes filles."
 cover: cover.webp

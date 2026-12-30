@@ -42,7 +42,7 @@ Il a détecté plein de choses : l’installation de la pompe à chaleur, la cou
 
 J’ai repris avec lui toute la configuration de mon NAS, de mon Raspberry Pi avec Home Assistant et de mon VPS. Il a corrigé plein de choses, dont des failles de sécurité dont je n’avais pas conscience.
 
-Je construis aussi, petit à petit, mon assistant perso avec un agent Hermes. Je vous en parle demain, avec mes automatisations.
+Je construis aussi, petit à petit, mon assistant perso avec un agent Hermes. Je vous en parle demain, avec [mes automatisations](/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/).
 
 ## Le risque, je le prends
 
@@ -52,4 +52,4 @@ Selon les sujets, mes infos passent par Claude sur le web, par Claude Code sur m
 
 Par contre, ce risque que je suis prêt à prendre en perso, je n’ai pas envie de le prendre en pro. Ça confirme mon envie de travailler à des solutions d’IA souveraines au boulot.
 
-C’était le deuxième article de ma série de fin d’année sur ce que l’IA a changé pour moi. Après le code et ma vie perso, on parle demain de mes automatisations. Et jeudi, du côté addictif et de la charge mentale.
+C’était le deuxième article de ma série de fin d’année sur ce que l’IA a changé pour moi. Après le code et ma vie perso, on parle demain de mes automatisations. Et jeudi, du [côté addictif et de la charge mentale](/2026/12/28/lia-cest-addictif-et-la-charge-mentale/).

@@ -1,3 +1,5 @@
+{{- /* The site name is left out: Google shows it above the title. */}}
+{{ define "title" }}{{ .Params.searchTitle | default .Title }}{{ end }}
 {{ define "main" }}
 <div class="stack wrap">
   <div class="reading">

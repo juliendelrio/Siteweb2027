@@ -12,6 +12,7 @@
   <link rel="alternate" type="application/rss+xml" title="{{ site.Title }}" href="{{ .Permalink }}">
   {{- end }}
   {{- if ne .Kind "404" }}
+  <meta name="robots" content="max-image-preview:large">
   {{ partial "metadata.html" . }}
   {{- end }}
   {{- partialCached "icons.html" . }}

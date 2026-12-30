@@ -1,7 +1,8 @@
 ---
 title: "Développer avec l’IA : mon premier plugin WordPress"
+searchTitle: "WP CPT REST API : mon plugin WordPress développé avec l’IA"
 date: 2025-10-26T18:49:15
-description: "Comment j’ai développé un plugin Wordpress pour étendre l’API avec Claude Code."
+description: "Mon plugin open source expose les types de contenus personnalisés de WordPress dans une API REST sécurisée. Je l’ai développé avec Roo Code, puis Claude Code."
 cover: cover.webp
 coverAlt: "Une personne développe un plugin WordPress sur un grand écran"
 ---
@@ -36,7 +37,7 @@ C’est exactement le type de scénario pour lequel j’ai créé ce plugin : si
 
 Ce projet avait deux objectifs pour moi : développer un outil dont j’avais besoin depuis longtemps, mais aussi expérimenter concrètement les solutions de développement assisté par IA.
 
-J’ai commencé cet été avec Roo Code et l’API d’Anthropic. J’avais d’ailleurs partagé mes premières impressions dans [cet article sur le vibe coding](/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/). Puis, depuis septembre, j’ai basculé sur Claude Code avec un compte Claude Plus. Bien que limité en nombre de requêtes, ce compte s’est révélé largement suffisant pour ce projet, et je suis très satisfait du résultat obtenu.
+J’ai commencé cet été avec Roo Code et l’API d’Anthropic. J’avais d’ailleurs partagé mes premières impressions dans [cet article sur le vibe coding](/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/). Puis, depuis septembre, j’ai basculé sur [Claude Code](/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/) avec un compte Claude Plus. Bien que limité en nombre de requêtes, ce compte s’est révélé largement suffisant pour ce projet, et je suis très satisfait du résultat obtenu.
 
 Cette expérience mérite un article dédié que je publierai prochainement, car elle a vraiment transformé ma façon d’aborder le développement.
 

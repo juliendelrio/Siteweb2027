@@ -15,7 +15,7 @@ Dépose ce billet dans le dépôt GitHub juliendelrio/Siteweb2027.
 2. Crée une branche post/<nom-du-billet> depuis main.
 3. Ajoute un seul fichier : content/articles/<nom-du-billet>/index.md. Ne modifie rien d'autre.
 4. Reprends mon texte sans le réécrire. Signale-moi les fautes et les liens douteux, sans les corriger d'office.
-5. Propose une description et le texte alternatif de chaque image. Donne-moi la liste des images à ajouter, avec leur nom de fichier.
+5. Propose un `searchTitle`, une description, des liens vers les anciens billets du même sujet et le texte alternatif de chaque image. Donne-moi la liste des images à ajouter, avec leur nom de fichier.
 6. Ouvre une pull request vers main. Ne la fusionne pas.
 
 Nom du billet, qui termine son adresse : …

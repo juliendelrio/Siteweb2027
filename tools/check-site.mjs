@@ -98,13 +98,14 @@ for (const [path, content] of html) {
   }
   const titles = content.match(/<h1[\s>]/g)?.length ?? 0;
   if (titles !== 1) errors.push(`${source}: ${titles} h1 titles`);
+  if (meta('robots') !== 'max-image-preview:large') errors.push(`${source}: wrong robots tag: ${meta('robots')}`);
   for (const name of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
     if (!meta(name)) errors.push(`${source}: missing ${name}`);
   }
   checkTarget(source, unescape(meta('og:image') ?? ''), urlOf(path), true);
   const data = [...content.matchAll(/<script type="application\/ld\+json">(.*?)<\/script>/gs)].map(([, text]) => JSON.parse(text)['@type']);
-  const expected = source === 'index.html' ? 'Person' : /^\d{4}\//.test(source) ? 'BlogPosting' : undefined;
-  if (data[0] !== expected || data.length > 1) errors.push(`${source}: structured data: got ${data}, expected ${expected}`);
+  const expected = source === 'index.html' ? 'Person' : /^\d{4}\//.test(source) ? 'BlogPosting,BreadcrumbList' : '';
+  if (data.join() !== expected) errors.push(`${source}: structured data: got ${data}, expected ${expected}`);
 }
 
 for (const path of files.filter((name) => name.endsWith('.css'))) {

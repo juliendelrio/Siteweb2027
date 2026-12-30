@@ -60,4 +60,4 @@ J’ai encore besoin de garder la main sur le développement fonctionnel de mes 
 
 Petit à petit, je me fais à l’idée de perdre un peu le contrôle, au bénéfice des agents que je mets en place. En échange, je gagne énormément de temps, et parfois de la qualité. Je vois donc ce schéma grandir dans les semaines et les mois à venir.
 
-C’était le troisième article de ma série de fin d’année sur ce que l’IA a changé pour moi. Après le code, ma vie perso et mes automatisations, on termine demain avec le revers : le côté addictif et la charge mentale.
+C’était le troisième article de ma série de fin d’année sur ce que l’IA a changé pour moi. Après le code, ma vie perso et mes automatisations, on termine demain avec le revers : [le côté addictif et la charge mentale](/2026/12/28/lia-cest-addictif-et-la-charge-mentale/).
