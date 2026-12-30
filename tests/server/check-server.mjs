@@ -121,6 +121,11 @@ for (const [name, pattern, type] of [
   expect(`${name} cache`, asset.headers['cache-control'], /max-age=31536000, immutable/);
 }
 
+const icon = await get(page.match(/<link rel="icon"[^>]* href="([^"]+)"/)?.[1] ?? '/missing');
+expect('icon status', icon.status, 200);
+expect('icon type', icon.headers['content-type'], 'image/png');
+expect('icon cache', icon.headers['cache-control'], /max-age=31536000, immutable/);
+
 // Posts, from the list to the page and its image
 const list = (await get('/articles/')).body;
 const post = list.match(/href="(\/\d{4}\/\d{2}\/\d{2}\/[^"]+\/)"/)?.[1] ?? '/missing/';

@@ -93,6 +93,9 @@ for (const [path, content] of html) {
     if (seen.has(key)) errors.push(`${source}: same ${name} as ${seen.get(key)}`);
     seen.set(key, source);
   }
+  for (const rel of ['icon', 'apple-touch-icon']) {
+    if (!content.includes(`<link rel="${rel}"`)) errors.push(`${source}: missing ${rel}`);
+  }
   const titles = content.match(/<h1[\s>]/g)?.length ?? 0;
   if (titles !== 1) errors.push(`${source}: ${titles} h1 titles`);
   for (const name of ['og:title', 'og:description', 'og:image', 'og:image:alt']) {
@@ -111,7 +114,7 @@ for (const path of files.filter((name) => name.endsWith('.css'))) {
   if (/@import/.test(css)) errors.push(`${source}: @import left in CSS`);
 }
 
-// Images: WebP or AVIF only, except share images, without the metadata of the original file.
+// Images: WebP or AVIF only, except share images and site icons, without the metadata of the original file.
 for (const path of files.filter((name) => /\.(jpe?g|png|gif|tiff?|bmp|webp|avif)$/i.test(name))) {
   const source = relative(root, path);
   const data = readFileSync(path);
@@ -126,6 +129,8 @@ for (const path of files.filter((name) => /\.(jpe?g|png|gif|tiff?|bmp|webp|avif)
     if (/Exif|application\/rdf\+xml/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
   } else if (/^partage\.jpg$/.test(path.split(sep).at(-1))) {
     if (/Exif\0|http:\/\/ns\.adobe\.com/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
+  } else if (/^icon_hu_[0-9a-f]+\.png$/.test(path.split(sep).at(-1))) {
+    if (/eXIf|tEXt|iTXt|zTXt/.test(data.toString('latin1'))) errors.push(`${source}: metadata left in the image`);
   } else {
     errors.push(`${source}: original image published`);
   }

@@ -14,6 +14,7 @@
   {{- if ne .Kind "404" }}
   {{ partial "metadata.html" . }}
   {{- end }}
+  {{- partialCached "icons.html" . }}
   {{ partial "styles.html" . }}
   {{- if .IsHome }}
   {{- /* The expiry date is required, and renewed at each deployment. */}}
