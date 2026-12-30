@@ -1,13 +1,14 @@
 ---
 title: "Transcrire de longs fichiers audio avec n8n"
+searchTitle: "Transcription audio avec n8n et Whisper, au-delà de 25 Mo"
 date: 2025-11-20T09:38:31
-description: "Un workflow n8n pour transcrire de longs fichiers audio, au-delà de la limite de 25 Mo, avec FileFlows et OpenAI Whisper."
+description: "Mon workflow n8n pour transcrire des fichiers audio de plus de 25 Mo : découpage avec FileFlows, transcription par Whisper et texte complet reçu par e-mail."
 cover: cover.webp
 coverAlt: "Schéma : un fichier audio passe par n8n puis arrive dans un e-mail"
 ---
 
 Je suis très heureux d’annoncer la publication d’un nouveau **template de workflow n8n**, désormais disponible dans la bibliothèque officielle :\
-👉 [https://n8n.io/workflows/10870-transcribe-long-audio-files-beyond-25mb-limit-with-fileflows-and-openai-whisper/](https://n8n.io/workflows/10870-transcribe-long-audio-files-beyond-25mb-limit-with-fileflows-and-openai-whisper/)
+👉 [Transcrire de longs fichiers audio avec FileFlows et OpenAI Whisper](https://n8n.io/workflows/10870-transcribe-long-audio-files-beyond-25mb-limit-with-fileflows-and-openai-whisper/)
 
 Ce workflow résout un problème que beaucoup rencontrent sans réellement trouver de solution simple : **transcrire un long fichier audio**, au-delà des limites habituelles des outils grand public.
 
@@ -39,7 +40,7 @@ n8n ne peut pas manipuler nativement des fichiers audio comme ffmpeg le ferait. 
 
 La solution est venue de **[FileFlows](https://fileflows.com/)**, un outil open source permettant de créer des workflows dédiés aux fichiers multimédias.\
 J’ai donc créé un workflow FileFlows dédié au découpage :\
-➡ [https://github.com/JulienDelRio/My-Interesting-n8n-Workflows/blob/main/Full%20audio%20transcription%20with%20FileFlows%20and%20OpenAI/FileFlows%20-%20Split%20audio%20for%20n8n.json](https://github.com/JulienDelRio/My-Interesting-n8n-Workflows/blob/main/Full%20audio%20transcription%20with%20FileFlows%20and%20OpenAI/FileFlows%20-%20Split%20audio%20for%20n8n.json)
+➡ [Workflow FileFlows de découpage audio pour n8n](https://github.com/JulienDelRio/My-Interesting-n8n-Workflows/blob/main/Full%20audio%20transcription%20with%20FileFlows%20and%20OpenAI/FileFlows%20-%20Split%20audio%20for%20n8n.json)
 
 ### Établir la communication entre n8n et FileFlows
 
@@ -68,7 +69,7 @@ Soyons transparents :
 Il a fallu des dizaines d’itérations, de micro-ajustements, d’essais/erreurs.\
 Mention spéciale au **MCP Context7**, qui améliore sensiblement la qualité des workflows générés (même si aucun n’est exécutable tel quel).
 
-Cette expérience illustre bien ce qu’est **le développement assisté par IA aujourd’hui** : un partenariat, pas une délégation.
+Cette expérience illustre bien ce qu’est **[le développement assisté par IA aujourd’hui](/2026/12/27/dev-agentique-2-ans-dans-le-retro-du-chat-a-claude-code/)** : un partenariat, pas une délégation.
 
 ## 4. Mon 3ᵉ template publié 🎉
 

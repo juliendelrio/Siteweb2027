@@ -1,7 +1,8 @@
 ---
 title: "J’ai joué avec ChatGPT #4 : construire une liste projets Open Source avec n8n, ChatGPT et Google Sheets"
+searchTitle: "Veille open source avec n8n, ChatGPT et Google Sheets"
 date: 2025-02-20T12:01:27
-description: "Comment j’ai construit une liste de 4000 dépôts open sources pour ma veille de solutions et développement."
+description: "Comment j’ai classé plus de 4 000 dépôts open source avec n8n, l’API d’OpenAI et Google Sheets : les workflows, le coût, et la liste en accès libre."
 cover: cover.webp
 coverAlt: "Illustration : un bras robotisé entouré d’icônes de GitHub, n8n et ChatGPT"
 ---
@@ -104,7 +105,7 @@ Je vois déjà plusieurs axes d’amélioration :
 - **Mettre en place une mise à jour automatique** des données évolutives (nombre d’étoiles, dernière version…).
 - **Ajouter d’autres plateformes** comme SourceForge.
 
-J’ai aussi d’autres idées à tester avec **GPT + n8n** :
+J’ai aussi [d’autres idées](/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/) à tester avec **GPT + n8n** :
 
 - **Relecture de code automatique** sur un repo ou une merge request.
 - **Standardisation des messages de commit**.
@@ -114,9 +115,9 @@ J’ai aussi d’autres idées à tester avec **GPT + n8n** :
 
 Les listes sont accessibles publiquement :
 
-- **Projets :** [Lien Google Sheet](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=1356240093)
-- **Curations :** [Lien Google Sheet](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=705504118)
-- **Developments :** [Lien Google Sheet](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=357322268)
-- **Catégories :** [Lien Google Sheet](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=1133269222#gid=1133269222&fvid=1619460555)
+- **Projets :** [liste des solutions open source](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=1356240093)
+- **Curations :** [listes de ressources](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=705504118)
+- **Developments :** [frameworks et bibliothèques](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=0#gid=0&fvid=357322268)
+- **Catégories :** [liste des catégories](https://docs.google.com/spreadsheets/d/1jVDm_p1tlvdTXbmpcYVu5hJ3RpHXhm62gG9JOIowQOM/edit?gid=1133269222#gid=1133269222&fvid=1619460555)
 
 N’hésitez pas à commenter et poser vos questions si un aspect du projet vous intéresse particulièrement ! 😊

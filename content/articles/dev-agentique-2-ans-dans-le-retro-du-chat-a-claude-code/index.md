@@ -14,9 +14,9 @@ Entre les deux, j’ai changé d’outils plusieurs fois. Mais ce qui a le plus 
 
 ## Du chat à Claude Code
 
-Au départ, fin 2023, je testais dans le chat de ChatGPT : une page HTML, du code pour l’API de WordPress.
+Au départ, fin 2023, je testais dans [le chat de ChatGPT](/2023/12/04/jai-joue-avec-chatgpt-1/) : une page HTML, du code pour l’API de WordPress.
 
-À l’été 2025, j’ai essayé Roo Code pour développer un plugin WordPress. L’IA travaillait directement dans mon éditeur, et je payais à l’usage. J’ai rechargé mon compte cinq fois en dix jours, ce qui pouvait coûter cher à la longue. Cette période me paraît tellement lointaine… Et c’est amusant de voir que, parmi les outils qui faisaient le buzz à ce moment-là, peu ont perduré en tant que tels. Mais ils ont alimenté l’écosystème.
+À l’été 2025, j’ai [essayé Roo Code pour développer un plugin WordPress](/2025/08/19/vibe-coding-retour-dexperience-avec-roo-code-et-wordpress/). L’IA travaillait directement dans mon éditeur, et je payais à l’usage. J’ai rechargé mon compte cinq fois en dix jours, ce qui pouvait coûter cher à la longue. Cette période me paraît tellement lointaine… Et c’est amusant de voir que, parmi les outils qui faisaient le buzz à ce moment-là, peu ont perduré en tant que tels. Mais ils ont alimenté l’écosystème.
 
 En septembre 2025, j’ai pris mon premier abonnement Claude, pour utiliser Claude Code. Début 2026, je suis passé au forfait supérieur parce que l’abonnement de base était trop vite limité.
 
@@ -72,4 +72,4 @@ J’ai donné trois fois cette année [une conférence sur l’IA souveraine](ht
 
 C’est mon autre chantier de 2027 : accélérer les tests de développement avec ces modèles. J’ai une méthode. Il me reste à voir si elle tient sans Claude.
 
-C’était le premier article de ma série de fin d’année sur ce que l’IA a changé pour moi. Mardi, je sors du code : l’IA dans ma vie perso, ce que j’y gagne et ce que je risque avec mes données. Mercredi, mes automatisations. Et jeudi, le côté addictif et la charge mentale.
+C’était le premier article de ma série de fin d’année sur ce que l’IA a changé pour moi. Mardi, je sors du code : [l’IA dans ma vie perso](/2026/12/28/lia-dans-ma-vie-perso-ce-que-jy-gagne-ce-que-je-risque/), ce que j’y gagne et ce que je risque avec mes données. Mercredi, [mes automatisations](/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/). Et jeudi, [le côté addictif et la charge mentale](/2026/12/28/lia-cest-addictif-et-la-charge-mentale/).

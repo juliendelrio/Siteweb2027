@@ -1,5 +1,6 @@
 ---
 title: "Budibase, un bon outil pour la transformation numérique des entreprises"
+searchTitle: "Budibase : mon avis sur l’outil low code et ses limites"
 date: 2024-09-20T10:46:38
 description: "Mon avis sur Budibase, un outil low code efficace pour dématérialiser des processus, malgré une offre gratuite trop limitée."
 cover: cover.webp
@@ -23,7 +24,7 @@ L’outil présente un réel potentiel pour la mise en place de processus démat
 
 Vous commencez par créer votre modèle de données directement dans l’application, puis vous concevez vos interfaces, toujours au sein de la même plateforme. Tous les composants nécessaires pour un back-office et un front-office complets sont disponibles. L’ergonomie et l’efficacité sont au rendez-vous.
 
-De plus, l’outil est nativement « interopérable ». Grâce à ses mécanismes d’automatisation et à ses API auto-générées, il peut être facilement intégré avec d’autres solutions du système d’information. Avec un outil complémentaire comme n8n, il est possible de réaliser des processus complexes sans trop d’effort.
+De plus, l’outil est nativement « interopérable ». Grâce à ses mécanismes d’automatisation et à ses API auto-générées, il peut être facilement intégré avec d’autres solutions du système d’information. Avec un outil complémentaire comme [n8n](/2026/12/28/mes-automatisations-de-n8n-a-mon-agent-hermes/), il est possible de réaliser des processus complexes sans trop d’effort.
 
 J’espère que l’équipe de Budibase saura faire évoluer son modèle économique, car cette solution pourrait réellement aider de nombreuses organisations à accélérer leur transformation numérique.
 

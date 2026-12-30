@@ -1,12 +1,13 @@
 ---
 title: "J’ai joué avec ChatGPT #1"
+searchTitle: "ChatGPT : 3 essais concrets, du code au plan de com"
 date: 2023-12-04T22:55:11
 description: "Une page HTML, une API WordPress et un plan de communication : mes trois premiers essais avec ChatGPT."
 cover: cover.webp
 coverAlt: "Logo de ChatGPT"
 ---
 
-Bien que je sois un peu en retard, je me suis récemment plongé dans l’univers de ChatGPT. Les inscriptions sont désormais closes, mais je me demande sérieusement s’il est judicieux de tester ChatGPT+. En effet, son utilisation permet de réaliser des gains de temps considérables.
+Bien que je sois un peu en retard, je me suis récemment plongé dans l’univers de ChatGPT. Les inscriptions sont désormais closes, mais je me demande sérieusement s’il est judicieux de [tester ChatGPT+](/2024/01/03/jai-joue-avec-chatgpt-2-chatgpt-et-vulgariser-un-concept/). En effet, son utilisation permet de réaliser des gains de temps considérables.
 
 Concrètement, qu’ai-je expérimenté ?
 

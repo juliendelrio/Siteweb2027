@@ -1,7 +1,8 @@
 ---
 title: "J’ai joué avec ChatGPT #2 – ChatGPT+ et vulgariser un concept"
+searchTitle: "Expliquer le MFA simplement, avec ChatGPT et des chats"
 date: 2024-01-03T14:37:58
-description: "Voilà pourquoi j’ai opté pour l’offre payante de ChatGPT et comment il m’a aidé à vulgariser le MFA."
+description: "L’authentification multifacteur (MFA) expliquée étape par étape avec des chats dessinés par Dall-E, et ce que m’apporte l’abonnement ChatGPT+."
 cover: cover.webp
 coverAlt: "Un chat regarde des bouteilles de lait derrière un cordon"
 ---
@@ -17,7 +18,7 @@ Pour 20$ par mois, j’accède en plus aux fonctionnalités suivantes :
 - La possibilité d’importer des fichiers au niveau du prompt
 - La capacité d’interagir avec Dall-E (l’IA générative d’images d’Open AI) et donc d’interpréter et créer des images
 - Des chatbots avec [des modèles à usages plus ciblés](https://openai.com/blog/introducing-gpts)
-- La possibilité de créer ses propres chatbots ciblés
+- La possibilité de [créer ses propres chatbots ciblés](/2024/12/26/jai-joue-avec-chatgpt-3-je-me-suis-enfin-lance-jai-cree-mes-propres-gpts/)
 - Un store de plugins
 
 ![Screenshot du store de plugins.](boutique-plugins.webp "Le store de plugins")

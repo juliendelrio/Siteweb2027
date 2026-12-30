@@ -9,6 +9,7 @@ Un billet est un dossier dans `content/articles/`, avec un fichier `index.md` et
 ```yaml
 ---
 title: "Titre du billet"
+searchTitle: "Titre pour Google, si celui du billet est long ou peu explicite"
 date: 2027-01-05
 description: "Une ou deux phrases, pour Google et le flux RSS."
 cover: cover.jpg
@@ -17,9 +18,16 @@ linkedin: https://www.linkedin.com/posts/…
 ---
 ```
 
-Tout est obligatoire, sauf `linkedin` : sans lui, « Réagir sur LinkedIn » mène au profil. S'il manque un champ, une image ou un texte alternatif, le site n'est pas généré et le message indique le fichier.
+Tout est obligatoire, sauf `searchTitle` et `linkedin`. Sans `linkedin`, « Réagir sur LinkedIn » mène au profil. S'il manque un champ, une image ou un texte alternatif, le site n'est pas généré et le message indique le fichier.
 
 Un billet daté dans le futur n'apparaît qu'au premier déploiement après cette date.
+
+## Référencement
+
+- `searchTitle` remplace le titre du billet dans les résultats de Google et l'onglet du navigateur. Le titre affiché sur la page et dans les partages ne change pas. Viser 60 caractères au plus, avec le sujet au début, dans les mots qu'un lecteur taperait.
+- `description` : 160 caractères au plus. Dire ce que le lecteur va trouver, avec un chiffre ou un résultat s'il y en a un.
+- Relier le billet à un ou deux anciens billets du même sujet, et ajouter dans l'un d'eux un lien vers le nouveau.
+- Le texte d'un lien annonce sa destination : ni adresse brute, ni « cliquez ici ».
 
 ## Contenu
 
