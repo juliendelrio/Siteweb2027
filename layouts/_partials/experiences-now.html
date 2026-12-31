@@ -1,0 +1,23 @@
+{{- /* Home page: the current job first, then the two before it. */ -}}
+{{- $jobs := hugo.Data.cv.experiences -}}
+<div class="jobs">
+  {{- with index $jobs 0 }}
+  <div class="jobs__current">
+    <p class="jobs__period">{{ .period }}</p>
+    <h3>{{ .title }}</h3>
+    <p class="jobs__place">{{ .place }}</p>
+  </div>
+  {{- end }}
+  <div>
+    <p class="jobs__label" id="juste-avant">Juste avant</p>
+    <ul class="jobs__previous" aria-labelledby="juste-avant">
+      {{- range first 2 (after 1 $jobs) }}
+      <li>
+        <h3>{{ .title }}</h3>
+        <p>{{ .place }}</p>
+        <p class="jobs__period">{{ .period }}</p>
+      </li>
+      {{- end }}
+    </ul>
+  </div>
+</div>

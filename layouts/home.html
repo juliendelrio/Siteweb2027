@@ -1,6 +1,7 @@
 {{ define "main" }}
 {{- $articles := site.GetPage "/articles" }}
 {{- $cv := site.GetPage "/cv" }}
+{{- $talks := site.GetPage "/conferences" }}
 <section class="hero wrap">
   {{ partial "portrait.html" . }}
   <div class="hero__text">
@@ -23,9 +24,13 @@
   </section>
   <section class="panel has-action">
     <div class="panel__head with-button"><h2>Expériences</h2><a href="{{ $cv.RelPermalink }}" class="btn panel__action">Voir mon CV</a></div>
-    {{ partial "timeline.html" (dict "items" (first 3 hugo.Data.cv.experiences) "class" "is-continued") }}
+    {{ partial "experiences-now.html" . }}
   </section>
-  {{ partial "volunteering.html" . }}
+  <section class="panel has-action">
+    <div class="panel__head"><h2>Conférences</h2><a class="panel__action" href="{{ $talks.RelPermalink }}">Toutes mes conférences</a></div>
+    {{ partial "latest-talk.html" . }}
+  </section>
+  {{ partial "volunteering-bars.html" . }}
 </div>
 <section class="social-band">
   <div class="wrap">

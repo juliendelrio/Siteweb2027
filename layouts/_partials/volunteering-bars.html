@@ -1,0 +1,24 @@
+{{- /* Home page: how long each commitment lasted, from the first one to this year.
+  SVG attributes: the security policy forbids inline styles. */ -}}
+{{- $first := now.Year -}}
+{{- range hugo.Data.cv.volunteering -}}
+  {{- if not .from -}}{{- errorf "data/cv.yaml: volunteering %q: missing field \"from\"" .title -}}{{- end -}}
+  {{- $first = math.Min $first .from -}}
+{{- end -}}
+{{- $scale := div 100.0 (math.Max 1 (sub now.Year $first)) -}}
+<section class="panel">
+  <div class="panel__head"><h2>Bénévolat tech</h2></div>
+  <p class="panel__intro">{{ partial "volunteering-intro.html" . }}</p>
+  <ul class="durations">
+    {{- range hugo.Data.cv.volunteering }}
+    <li>
+      <div>
+        <h3>{{ .title }}</h3>
+        <p>{{ .place }}</p>
+      </div>
+      <svg class="durations__bar" aria-hidden="true" focusable="false"><rect x="{{ printf "%.2f" (mul $scale (sub .from $first)) }}%" width="{{ printf "%.2f" (mul $scale (sub (.to | default now.Year) .from)) }}%" height="100%" rx="8"/></svg>
+      <p class="durations__period">{{ .period }}</p>
+    </li>
+    {{- end }}
+  </ul>
+</section>
