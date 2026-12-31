@@ -1,9 +1,12 @@
-# Talks shown on /conferences/, most recent first.
+# Talks shown on /conferences/, most recent first. The first one is also on the home page.
+# teaser and givenAt: short texts for the home page, required for the first talk.
 # image: file in assets/images/talks/, about 1800px wide.
 # video, slides and source are optional, like the links of each event.
 # events: each time the talk was given, most recent first.
 - title: Une plateforme IA à la demande, 100 % souveraine, avec des outils open source
   subtitle: Du GPU local au cloud français
+  teaser: Tout-cloud propriétaire ou tout-local ? Et si on refusait de choisir ?
+  givenAt: Présentée au Capitole du Libre, au DevFest Toulouse et à la communauté AI-Driven Dev, fin 2026.
   summary:
     - Le tout-cloud propriétaire est puissant, mais vos données partent chez un tiers et vous dépendez de ses prix. Le tout-local est maîtrisé, mais limité par votre budget GPU. Et si on refusait de choisir ?
     - "Je présente une plateforme que nous utilisons vraiment : des modèles ouverts sur nos propres cartes, d’autres plus gros chez des hébergeurs français, et les clouds américains seulement quand il le faut. Une passerelle open source gère au même endroit les droits, les budgets et le suivi."

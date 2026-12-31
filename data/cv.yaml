@@ -1,5 +1,6 @@
 # Shared by the home page (three latest jobs, volunteering) and the CV page.
 # Most recent first.
+# from and to: years of the bars on the home page; no "to" when it still goes on.
 experiences:
   - year: 2026
     title: Consultant IA
@@ -39,18 +40,25 @@ volunteering:
     title: DevFest Toulouse
     place: Cofondateur et organisateur
     period: De 2016 à aujourd’hui
+    from: 2016
   - year: 2015
     title: Startup Weekend Toulouse
     place: Organisateur
     period: De 2015 à 2018
+    from: 2015
+    to: 2018
   - year: 2012
     title: GDG Toulouse
     place: Cofondateur et président
     period: De 2012 à 2020
+    from: 2012
+    to: 2020
   - year: 2010
     title: Paris Android User Group (PAUG)
     place: Cofondateur
-    period: À partir de 2010
+    period: De 2010 à 2011
+    from: 2010
+    to: 2011
 
 education:
   - year: 2010

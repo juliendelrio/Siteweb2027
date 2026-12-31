@@ -1,0 +1,35 @@
+{{- /* Home page: the first talk of data/conferences.yaml. */ -}}
+{{- $talk := index hugo.Data.conferences 0 -}}
+{{- range slice "teaser" "givenAt" -}}
+  {{- if not (index $talk .) -}}{{- errorf "data/conferences.yaml: talk 1: missing field %q, shown on the home page" . -}}{{- end -}}
+{{- end -}}
+{{- with $talk -}}
+<div class="latest-talk">
+  {{ with resources.Get (printf "images/talks/%s" .image) -}}
+  {{ partial "image.html" (dict
+    "image" .
+    "alt" $talk.imageAlt
+    "class" "talk__image"
+    "widths" (slice 360 540 720 1080 1440)
+    "sizes" "(min-width: 1150px) 500px, (min-width: 890px) 43vw, 88vw") }}
+  {{- end }}
+  <div>
+    <h3>{{ partial "french-spaces.html" .title }}</h3>
+    {{- with .subtitle }}
+    <p class="latest-talk__subtitle">{{ partial "french-spaces.html" . }}</p>
+    {{- end }}
+    <p>{{ partial "french-spaces.html" .teaser }}</p>
+    <p class="latest-talk__events">{{ partial "french-spaces.html" .givenAt }}</p>
+    {{- if or .video .slides }}
+    <div class="btn-row">
+      {{- with .video }}
+      <a href="{{ . }}" class="btn">Voir la vidéo</a>
+      {{- end }}
+      {{- with .slides }}
+      <a href="{{ . }}" class="btn secondary">Voir les slides</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+</div>
+{{- end -}}
