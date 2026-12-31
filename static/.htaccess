@@ -10,15 +10,15 @@ ErrorDocument 403 /404.html
 ErrorDocument 404 /404.html
 
 AddDefaultCharset utf-8
-AddCharset utf-8 .css .txt .xml
+AddCharset utf-8 .css .js .txt .xml
 AddType font/woff2 .woff2
 AddType image/avif .avif
 AddType image/webp .webp
 
-AddOutputFilterByType DEFLATE text/html text/css text/plain text/xml application/xml application/rss+xml image/svg+xml
+AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript text/plain text/xml application/xml application/rss+xml image/svg+xml
 
 # ---------- Security headers ----------
-Header always set Content-Security-Policy "default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
+Header always set Content-Security-Policy "default-src 'none'; script-src 'self' https://stats.juliendelrio.fr/script.js; connect-src https://stats.juliendelrio.fr/api/send; style-src 'self'; font-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'"
 Header always set X-Content-Type-Options "nosniff"
 Header always set X-Frame-Options "DENY"
 Header always set Referrer-Policy "strict-origin-when-cross-origin"
@@ -27,9 +27,9 @@ Header always set Cross-Origin-Opener-Policy "same-origin"
 
 # ---------- Cache ----------
 # Pages are revalidated on each visit. Files whose name changes with their
-# content (fingerprinted CSS, versioned font, processed images) never expire.
+# content (fingerprinted CSS and JavaScript, versioned font, processed images) never expire.
 Header set Cache-Control "no-cache"
-<FilesMatch "(\.[0-9a-f]{64}\.css|-[0-9]+\.[0-9]+\.[0-9]+\.woff2|_hu_[0-9a-f]+\.(avif|webp|jpg|png))$">
+<FilesMatch "(\.[0-9a-f]{64}\.(css|js)|-[0-9]+\.[0-9]+\.[0-9]+\.woff2|_hu_[0-9a-f]+\.(avif|webp|jpg|png))$">
   Header set Cache-Control "public, max-age=31536000, immutable"
 </FilesMatch>
 

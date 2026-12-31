@@ -1,0 +1,9 @@
+{{- /* Button to refuse the audience measurement, working with assets/js/audience.js */ -}}
+<div class="audience-choice" id="audience-choice" hidden>
+  <p role="status">Vos visites peuvent être mesurées.</p>
+  <button class="btn" type="button">Refuser la mesure</button>
+</div>
+<noscript><p>JavaScript est désactivé dans votre navigateur : vos visites ne sont pas mesurées.</p></noscript>
+{{- with resources.Get "js/audience.js" | minify | fingerprint }}
+<script defer src="{{ .RelPermalink }}" integrity="{{ .Data.Integrity }}"></script>
+{{- end }}

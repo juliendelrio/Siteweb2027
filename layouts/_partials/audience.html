@@ -1,0 +1,7 @@
+{{- /*
+  Audience measurement, on our own Umami server. Nothing is counted outside the
+  domains listed. Its address must also be allowed in static/.htaccess.
+*/ -}}
+{{- with site.Params.umami -}}
+<script defer src="{{ .server }}/script.js" data-website-id="{{ .website }}" data-domains="{{ .domains }}" data-exclude-search="true" data-do-not-track="true"></script>
+{{- end -}}

@@ -5,6 +5,8 @@ import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { join, relative, resolve, sep } from 'node:path';
 
 const SITE = 'https://juliendelrio.fr';
+// The only third-party resource allowed: our own audience measurement, with its privacy settings.
+const AUDIENCE = /<script defer src="https:\/\/stats\.juliendelrio\.fr\/script\.js" data-website-id="[0-9a-f-]{36}" data-domains="juliendelrio\.fr,www\.juliendelrio\.fr" data-exclude-search="true" data-do-not-track="true"><\/script>/g;
 const root = resolve(process.argv[2] ?? 'public');
 const errors = [];
 
@@ -51,9 +53,12 @@ function checkTarget(source, value, base, isResource) {
 
 const unescape = (text) => text.replaceAll('&amp;', '&').replaceAll('&#43;', '+');
 
-for (const [path, content] of html) {
+for (const [path, page] of html) {
   const source = relative(root, path);
   const base = urlOf(path);
+  const measured = page.match(AUDIENCE)?.length ?? 0;
+  if (measured !== 1) errors.push(`${source}: ${measured} audience script(s) with the expected settings`);
+  const content = page.replace(AUDIENCE, '');
   for (const [, tag, attributes] of content.matchAll(/<([a-z][a-z0-9-]*)((?:\s+[^\s=>]+(?:="[^"]*")?)*)\s*\/?>/g)) {
     const attribute = (name) => attributes.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1];
     if (tag === 'img') {

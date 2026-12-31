@@ -58,7 +58,7 @@ Fait tôt, car c'est l'inconnue principale.
 
 - Contrôles bloquants : accessibilité, Lighthouse, poids des pages, aucune requête vers un tiers, en-têtes de sécurité.
 - Protection de `main`, secrets réservés au déploiement.
-- Umami, une fois le serveur prêt et les conditions de la CNIL vérifiées. Mettre à jour les mentions légales en même temps. Non bloquant pour la mise en ligne.
+- Umami, avec les mentions légales mises à jour et un bouton de refus. Le comptage commence à la bascule.
 - Guide de publication d'un billet avec l'IA et le MCP GitHub, essayé sur un vrai brouillon.
 - Essais manuels : clavier, lecteur d'écran, un vrai Android et un vrai iPhone.
 

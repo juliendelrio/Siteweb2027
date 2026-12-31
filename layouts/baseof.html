@@ -17,6 +17,7 @@
   {{- end }}
   {{- partialCached "icons.html" . }}
   {{ partial "styles.html" . }}
+  {{ partial "audience.html" . }}
   {{- if .IsHome }}
   {{- /* The expiry date is required, and renewed at each deployment. */}}
   {{- $security := printf "Contact: https://github.com/juliendelrio/Siteweb2027/security/advisories/new\nExpires: %s\nPreferred-Languages: fr, en\nCanonical: %s\n" ((now.UTC.AddDate 0 11 0).Format "2006-01-02T00:00:00Z") (absURL ".well-known/security.txt") }}

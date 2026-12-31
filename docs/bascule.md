@@ -25,6 +25,7 @@ Rien ne change pour les visiteurs. À faire dans cet ordre, quelques jours avant
 
 - [ ] Ajouter `www.juliendelrio.fr` au certificat SSL, puis vérifier que `https://www.juliendelrio.fr` s'ouvre sans alerte.
 - [ ] Ajouter le téléphone de l'hébergeur dans `content/mentions-legales.md`.
+- [ ] Mesure d'audience : vérifier sur le serveur Umami que la suppression après 24 mois est active et que le proxy ne garde pas les adresses IP. La page des mentions légales l'annonce.
 
 ### Donner son adresse à l'ancien site
 
@@ -83,9 +84,10 @@ Compter 30 minutes, à un moment calme.
 1. Par SFTP, remplacer `www/.htaccess` par la version « après ».
 2. Dans une fenêtre privée, ouvrir l'accueil, un billet, le CV et `site2023.juliendelrio.fr`. **Au moindre doute, revenir en arrière d'abord, chercher ensuite.**
 3. Passer la variable `PRODUCTION` à `online`, puis relancer *Run workflow* et approuver. Toutes les anciennes adresses sont alors contrôlées sur `juliendelrio.fr`.
-4. Dans la Search Console, soumettre à nouveau `/sitemap.xml`.
-5. Vérifier l'aperçu d'un billet dans le [Post Inspector](https://www.linkedin.com/post-inspector/) de LinkedIn.
-6. Publier la version `1.0.0`.
+4. Ouvrir une page du site, puis vérifier dans Umami, *Temps réel*, que la visite apparaît avec le bon pays.
+5. Dans la Search Console, soumettre à nouveau `/sitemap.xml`.
+6. Vérifier l'aperçu d'un billet dans le [Post Inspector](https://www.linkedin.com/post-inspector/) de LinkedIn.
+7. Publier la version `1.0.0`.
 
 ## Revenir à WordPress
 

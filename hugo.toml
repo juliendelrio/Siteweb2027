@@ -40,6 +40,12 @@ linkedin = 'https://www.linkedin.com/in/juliendelrio/'
 twitter = 'https://twitter.com/juliendelrio'
 github = 'https://github.com/JulienDelRio'
 
+# Audience measurement: public values, see layouts/_partials/audience.html
+[params.umami]
+server = 'https://stats.juliendelrio.fr'
+website = '3bd893ab-4704-48a8-b151-66c8d84b10d8'
+domains = 'juliendelrio.fr,www.juliendelrio.fr'
+
 [[menus.main]]
 name = 'Mes billets'
 pageRef = '/articles'
