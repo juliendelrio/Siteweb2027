@@ -1,14 +1,14 @@
 // Lighthouse on a mobile: home page, latest post and CV.
 // Usage: node tools/check-lighthouse.mjs [folder]
 import lighthouse from 'lighthouse';
-import { finish, latestPost, launch, serve } from './browser.mjs';
+import { AUDIENCE, finish, latestPost, launch, serve } from './browser.mjs';
 
 const MINIMUM = { performance: 95, accessibility: 100, 'best-practices': 100, seo: 100 };
 const RUNS = 3; // The machine may be slow for a moment: a failed run is tried again.
 
 // Our security policy stops Lighthouse from reading robots.txt, which
 // tests/server/check-server.mjs checks.
-const flags = { onlyCategories: Object.keys(MINIMUM), skipAudits: ['robots-txt'], logLevel: 'error' };
+const flags = { onlyCategories: Object.keys(MINIMUM), skipAudits: ['robots-txt'], logLevel: 'error', blockedUrlPatterns: [`${AUDIENCE}/*`] };
 
 const errors = [];
 const { origin, close } = await serve();

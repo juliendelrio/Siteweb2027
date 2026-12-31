@@ -23,7 +23,19 @@ Les avis publiés ici n’engagent que moi, pas mon employeur.
 
 ### Ce que le site collecte
 
-Le site n’a ni formulaire, ni compte, ni commentaires. Il n’utilise aucun cookie et ne mesure pas son audience. Ses pages ne chargent rien depuis d’autres sites.
+Le site n’a ni formulaire, ni compte, ni commentaires. Il n’utilise aucun cookie. Ses pages ne chargent rien depuis d’autres sites, à part l’outil de mesure d’audience décrit ci-dessous, que j’héberge moi-même.
+
+### Mesure d’audience
+
+Pour savoir quelles pages sont lues et améliorer le site, j’utilise Umami, un outil libre que j’héberge moi-même. Il enregistre les pages vues, le site d’où vous venez, le type d’appareil, la taille de l’écran, le système, le navigateur, la langue et une localisation approximative (pays, région, ville).
+
+Aucun cookie n’est déposé. Votre adresse IP sert à calculer cette localisation et un identifiant technique. Elle n’est pas enregistrée dans l’outil.
+
+Ces données servent uniquement à produire des statistiques pour ce site, ce qui relève de mon intérêt légitime à connaître sa fréquentation. Elles ne sont ni vendues ni recoupées avec d’autres. Elles sont hébergées en Allemagne, chez Oracle Cloud, et supprimées après 24 mois. Les sauvegardes peuvent les garder un peu plus longtemps.
+
+Vous pouvez refuser cette mesure. Votre choix est gardé dans ce navigateur, sans être envoyé nulle part. Le réglage « Ne pas me pister » du navigateur est aussi respecté.
+
+{{< audience-choice >}}
 
 ### Journaux techniques
 
@@ -37,4 +49,4 @@ Les liens vers LinkedIn, Twitter ou GitHub mènent à des services qui appliquen
 
 Vous pouvez demander l’accès à vos données, leur correction ou leur suppression, depuis la page [Contact](/contact/). Vous pouvez aussi vous adresser à la [CNIL](https://www.cnil.fr/).
 
-Dernière mise à jour : 29 décembre 2026
+Dernière mise à jour : 31 décembre 2026

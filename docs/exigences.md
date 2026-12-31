@@ -11,7 +11,7 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 - Sur mobile : LCP sous 2,5 s, CLS sous 0,1, INP sous 200 ms. [suivi]
 - Score Lighthouse mobile d'au moins 95 en performance sur l'accueil, un billet et le CV. [auto]
 - Chaque page : 300 Ko au plus au premier affichage, images différées exclues. [auto]
-- Aucun JavaScript par défaut. Seule exception prévue : le script de mesure d'audience, chargé sans bloquer l'affichage. [auto]
+- Aucun JavaScript par défaut. Deux exceptions : le script de mesure d'audience, chargé sans bloquer l'affichage, et le bouton pour la refuser, sur la page des mentions légales. [auto]
 - Images en AVIF ou WebP, en plusieurs tailles, dimensions déclarées. Chargement différé, sauf pour l'image principale. [auto]
 - Le portrait (331 Ko en PNG) et les images de billets sont recompressés à la génération. [auto]
 - Police Archivo servie par le site, en WOFF2, limitée aux caractères et graisses utiles. [auto]
@@ -81,11 +81,11 @@ En cas de conflit, priorité dans cet ordre : sécurité et vie privée, accessi
 
 ## 7. Vie privée, dès la conception et par défaut
 
-- Aucun cookie, aucun stockage local, aucun traceur : **pas de bandeau de consentement**. [auto]
+- Aucun cookie, aucun stockage local (sauf le refus de la mesure d'audience, à la demande du visiteur), aucun traceur publicitaire : **pas de bandeau de consentement**. [auto]
 - Aucune requête vers un tiers à l'affichage, hors notre propre serveur Umami. Le design system charge Archivo depuis Google Fonts : **la police sera servie par le site** (issue n° 1). [auto]
 - Pas de contenu intégré (vidéo, message de réseau social) : un lien ou une image à la place. [auto]
 - Réseaux sociaux en simples liens, sans bouton de partage actif. [auto]
-- Mesure d'audience avec Umami : hébergé par nos soins, sur un sous-domaine, sans cookie, limité aux pages vues et à la provenance. Réglage « Ne pas me pister » du navigateur respecté, durée de conservation limitée, conditions d'exemption de consentement de la CNIL à vérifier avant l'activation. [manuel]
+- Mesure d'audience avec Umami : hébergé par nos soins, sur un sous-domaine, sans cookie, sans paramètres d'adresse ni identification des visiteurs. Réglage « Ne pas me pister » du navigateur respecté, bouton de refus, conservation limitée à 24 mois (la CNIL recommande 25 mois au plus). Rien n'est compté en préproduction. [manuel]
 - Aucune autre donnée collectée : pas de formulaire, pas de compte. [auto]
 - Métadonnées des images (GPS, appareil, auteur) retirées à la génération. [auto]
 - Page « Mentions légales et vie privée » : hébergeur, journaux techniques conservés par celui-ci, droits et contact. [manuel]

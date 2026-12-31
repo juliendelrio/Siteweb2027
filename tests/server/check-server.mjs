@@ -101,7 +101,7 @@ const missing = await get('/this-page-does-not-exist/');
 expect('404 status', missing.status, 404);
 expect('404 page', missing.body, /Erreur 404/);
 for (const [name, response] of [['home', home], ['404', missing]]) {
-  expect(`${name} CSP`, response.headers['content-security-policy'], /default-src 'none'.*frame-ancestors 'none'/);
+  expect(`${name} CSP`, response.headers['content-security-policy'], /default-src 'none'; script-src 'self' https:\/\/stats\.juliendelrio\.fr\/script\.js; .*frame-ancestors 'none'/);
   expect(`${name} CSP strict`, /unsafe/.test(response.headers['content-security-policy']), false);
   expect(`${name} nosniff`, response.headers['x-content-type-options'], 'nosniff');
   expect(`${name} frames`, response.headers['x-frame-options'], 'DENY');
@@ -120,6 +120,11 @@ for (const [name, pattern, type] of [
   expect(`${name} type`, asset.headers['content-type'], type);
   expect(`${name} cache`, asset.headers['cache-control'], /max-age=31536000, immutable/);
 }
+
+const script = await get((await get('/mentions-legales/')).body.match(/src="(\/js\/[^"]+)"/)?.[1] ?? '/missing');
+expect('script status', script.status, 200);
+expect('script type', script.headers['content-type'], /javascript/);
+expect('script cache', script.headers['cache-control'], /max-age=31536000, immutable/);
 
 const icon = await get(page.match(/<link rel="icon"[^>]* href="([^"]+)"/)?.[1] ?? '/missing');
 expect('icon status', icon.status, 200);

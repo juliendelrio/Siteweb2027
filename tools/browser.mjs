@@ -10,6 +10,7 @@ export const root = resolve(process.argv[2] ?? 'public');
 const types = {
   '.html': 'text/html; charset=utf-8',
   '.css': 'text/css; charset=utf-8',
+  '.js': 'text/javascript; charset=utf-8',
   '.txt': 'text/plain; charset=utf-8',
   '.xml': 'application/xml; charset=utf-8',
   '.webp': 'image/webp',
@@ -24,6 +25,9 @@ export const pages = readdirSync(root, { recursive: true })
   .filter((name) => name.endsWith('.html'))
   .map((name) => `/${name.replace(/(^|\/)index\.html$/, '$1')}`)
   .sort();
+// Audience measurement: replaced or blocked in the checks, which must neither
+// depend on that server nor send it anything.
+export const AUDIENCE = 'https://stats.juliendelrio.fr';
 export const latestPost = pages.filter((path) => /^\/\d{4}\//.test(path)).at(-1);
 
 export async function serve() {

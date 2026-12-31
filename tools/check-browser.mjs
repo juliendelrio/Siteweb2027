@@ -2,7 +2,7 @@
 // third-party requests, cookies and page weight.
 // Usage: node tools/check-browser.mjs [folder]
 import { AxePuppeteer } from '@axe-core/puppeteer';
-import { finish, latestPost, launch, pages, serve } from './browser.mjs';
+import { AUDIENCE, finish, latestPost, launch, pages, serve } from './browser.mjs';
 
 const WIDTHS = [320, 390, 768, 1000, 1280];
 const AXE_WIDTHS = [390, 1280];
@@ -13,6 +13,15 @@ const TABS = 4;
 const errors = [];
 const { origin, close } = await serve();
 const browser = await launch();
+
+// Stands for the audience server. Its real script is not run here.
+async function replaceAudience(page) {
+  await page.setRequestInterception(true);
+  page.on('request', (request) => {
+    if (!request.url().startsWith(`${AUDIENCE}/`)) return request.continue();
+    return request.respond({ status: 200, contentType: 'text/javascript', headers: { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Headers': '*' }, body: '' });
+  });
+}
 
 // Runs in the page. Smooth scrolling and deferred images are not at stake here.
 const overflow = () => {
@@ -59,6 +68,7 @@ async function checkPage(page, path) {
   let phase = 'first display';
   const onRequest = (request) => {
     const url = request.url();
+    if (url === `${AUDIENCE}/script.js`) return;
     if (!url.startsWith(origin) && !url.startsWith('data:')) errors.push(`${path}: third-party request ${url}`);
   };
   const onResponse = (response) => {
@@ -85,8 +95,9 @@ async function checkPage(page, path) {
   const weight = [...requests].filter(([url]) => !lazy.has(url)).reduce((sum, [, size]) => sum + size, 0);
   if (weight > MAX_WEIGHT) errors.push(`${path}: ${Math.round(weight / 1024)} KB at first display`);
 
-  const scripts = await page.$$eval('script:not([type="application/ld+json"])', (elements) => elements.length);
-  if (scripts > 0) errors.push(`${path}: ${scripts} script(s)`);
+  const scripts = await page.$$eval('script:not([type="application/ld+json"])', (elements) => elements.map((element) => element.src));
+  const allowed = path === '/mentions-legales/' ? 2 : 1; // the button to refuse the measurement
+  if (scripts.length !== allowed || !scripts.includes(`${AUDIENCE}/script.js`)) errors.push(`${path}: unexpected scripts: ${scripts}`);
   const stored = await page.evaluate(() => document.cookie.length + localStorage.length + sessionStorage.length);
   if (stored > 0) errors.push(`${path}: cookie or local storage used`);
 
@@ -122,6 +133,7 @@ await Promise.all(
     const context = await browser.createBrowserContext();
     const page = await context.newPage();
     await page.setBypassCSP(true); // axe is injected in the page
+    await replaceAudience(page);
     for (let path = queue.shift(); path; path = queue.shift()) {
       try {
         weights.set(path, await checkPage(page, path));
@@ -135,6 +147,7 @@ await Promise.all(
 
 // Three columns as soon as the panel offers 720px.
 const page = await browser.newPage();
+await replaceAudience(page);
 for (const [width, columns] of [[768, 1], [890, 3], [1020, 3]]) {
   await page.setViewport({ width, height: 900 });
   await page.goto(`${origin}/articles/`);
@@ -147,7 +160,19 @@ for (const [width, columns] of [[768, 1], [890, 3], [1020, 3]]) {
 
 // With the security policy in force, nothing must be blocked.
 page.on('console', (message) => errors.push(`security policy: ${message.text()}`));
-for (const path of ['/', '/articles/', '/cv/', latestPost]) await page.goto(origin + path, { waitUntil: 'networkidle0' });
+for (const path of ['/', '/articles/', '/cv/', latestPost, '/mentions-legales/']) await page.goto(origin + path, { waitUntil: 'networkidle0' });
+const sent = await page.evaluate((url) => fetch(url, { method: 'POST', body: '{}', headers: { 'Content-Type': 'application/json' } }).then((response) => response.ok, () => false), `${AUDIENCE}/api/send`);
+if (!sent) errors.push('security policy: the audience server cannot be reached');
+
+// Refusing the audience measurement, then accepting it again.
+const choice = () => page.evaluate(() => [localStorage.getItem('umami.disabled'), document.querySelector('#audience-choice button').textContent].join());
+for (const expected of [',Refuser la mesure', '1,Accepter la mesure', ',Refuser la mesure']) {
+  const found = await choice();
+  if (found !== expected) errors.push(`/mentions-legales/: audience choice is "${found}", expected "${expected}"`);
+  await page.click('#audience-choice button');
+}
+await page.reload({ waitUntil: 'networkidle0' });
+if ((await choice()) !== '1,Accepter la mesure') errors.push('/mentions-legales/: audience choice lost when the page is loaded again');
 
 await browser.close();
 close();
