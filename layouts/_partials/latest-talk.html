@@ -1,7 +1,11 @@
-{{- /* Home page: the first talk of data/conferences.yaml. */ -}}
-{{- $talk := index hugo.Data.conferences 0 -}}
+{{- /* Home page: the first talk of data/conferences.yaml that is not archived. */ -}}
+{{- $talk := false -}}
+{{- range hugo.Data.conferences -}}
+  {{- if not .archived -}}{{- $talk = . -}}{{- break -}}{{- end -}}
+{{- end -}}
+{{- if not $talk -}}{{- errorf "data/conferences.yaml: the home page needs a talk that is not archived" -}}{{- end -}}
 {{- range slice "teaser" "givenAt" -}}
-  {{- if not (index $talk .) -}}{{- errorf "data/conferences.yaml: talk 1: missing field %q, shown on the home page" . -}}{{- end -}}
+  {{- if not (index $talk .) -}}{{- errorf "data/conferences.yaml: %q: missing field %q, shown on the home page" $talk.title . -}}{{- end -}}
 {{- end -}}
 {{- with $talk -}}
 <div class="latest-talk">

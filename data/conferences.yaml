@@ -1,4 +1,5 @@
-# Talks shown on /conferences/, most recent first. The first one is also on the home page.
+# Talks shown on /conferences/, most recent first. The first one not archived is also on the home page.
+# archived: true moves a talk to the "Conférences archivées" section; image is then not needed.
 # teaser and givenAt: short texts for the home page, required for the first talk.
 # image: file in assets/images/talks/, about 1800px wide.
 # video, slides and source are optional, like the links of each event.
@@ -31,3 +32,16 @@
       format: 55 minutes
       page: https://capitoledulibre.org/programme/talk/LSBRQY/
       slides: https://juliendelrio.github.io/Conf-2026-11-IASouveraineOpenSource/
+- title: n8n à l’heure de l’IA
+  subtitle: Vos workflows avec et par l’IA
+  archived: true
+  summary:
+    - "Deux façons de combiner n8n et l’IA : des workflows qui appellent un modèle, puis un workflow écrit par Claude."
+    - "Pour le second cas, j’ai comparé quatre approches, du prompt naïf au workflow existant donné en exemple. Ce que j’en retiens : c’est le contexte fourni qui fait la qualité du résultat."
+  slides: https://juliendelrio.github.io/Pr-sentation-n8n-et-IA/
+  source: https://github.com/juliendelrio/Pr-sentation-n8n-et-IA
+  events:
+    - date: 2026-02-18
+      name: Factory Tech de Digital 113
+      format: En ligne
+      page: https://www.digital113.fr/event/n8n-a-lheure-de-lia-les-workflows-intelligents-62/register

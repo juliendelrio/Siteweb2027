@@ -1,0 +1,44 @@
+{{- /* Talks of data/conferences.yaml marked "archived: true". */ -}}
+<section class="panel">
+  <h2>Conférences archivées</h2>
+  <p class="archived-talks__intro">Je ne les donne plus, mais les supports restent en ligne.</p>
+  <ul class="archived-talks">
+    {{- range $talk := . }}
+    {{- range slice "title" "summary" "events" }}
+      {{- if not (index $talk .) }}{{ errorf "data/conferences.yaml: archived talk %q: missing field %q" $talk.title . }}{{ end }}
+    {{- end }}
+    <li>
+      <div>
+        <h3>{{ partial "french-spaces.html" .title }}</h3>
+        {{- with .subtitle }}
+        <p class="archived-talks__subtitle">{{ partial "french-spaces.html" . }}</p>
+        {{- end }}
+        {{- range .events }}
+        {{- $date := time.AsTime .date }}
+        <p class="archived-talks__event">
+          {{- with .page }}<a href="{{ . }}">{{ end }}{{ .name }}{{ with .page }}</a>{{ end }}, <time datetime="{{ $date.Format "2006-01-02" }}">{{ $date | time.Format "2 January 2006" }}</time>{{ with .format }}, {{ strings.FirstLower . }}{{ end }}
+        </p>
+        {{- end }}
+      </div>
+      <div class="archived-talks__text">
+        {{- range .summary }}
+        <p>{{ partial "french-spaces.html" . }}</p>
+        {{- end }}
+        {{- if or .video .slides .source }}
+        <p class="archived-talks__links">
+          {{- with .video }}
+          <a href="{{ . }}" aria-label="Voir la vidéo, {{ $talk.title }}">Voir la vidéo</a>
+          {{- end }}
+          {{- with .slides }}
+          <a href="{{ . }}" aria-label="Voir les slides, {{ $talk.title }}">Voir les slides</a>
+          {{- end }}
+          {{- with .source }}
+          <a href="{{ . }}" aria-label="Code source, {{ $talk.title }}">Code source</a>
+          {{- end }}
+        </p>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ul>
+</section>
