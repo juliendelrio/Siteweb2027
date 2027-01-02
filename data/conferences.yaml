@@ -45,3 +45,14 @@
       name: Factory Tech de Digital 113
       format: En ligne
       page: https://www.digital113.fr/event/n8n-a-lheure-de-lia-les-workflows-intelligents-62/register
+- title: Coder avec l’IA
+  subtitle: De l’assistant au co-pilote
+  archived: true
+  summary:
+    - "Un tour des outils d’IA pour le code, du simple chat aux agents, puis des démos : d’un script de vérification d’e-mails à une application de messagerie complète."
+    - "J’y partage aussi les limites que j’ai rencontrées. Relire, tester et auditer reste essentiel."
+  slides: https://docs.google.com/presentation/d/1fC02bUsKOIoJnm9Wnc3p6vN61zQkAXlghy3I5JHV0sY/preview
+  source: https://github.com/juliendelrio/Conf-2025-10-CoderAvecIA-D113
+  events:
+    - date: 2025-10-17
+      name: Factory Tech de Digital 113
