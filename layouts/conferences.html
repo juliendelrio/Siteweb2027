@@ -4,7 +4,12 @@
   {{ partial "french-spaces.html" .Content }}
 </div>
 <div class="stack wrap">
-  {{- range $index, $talk := hugo.Data.conferences }}
+  {{- $current := slice }}
+  {{- $archived := slice }}
+  {{- range hugo.Data.conferences }}
+    {{- if .archived }}{{ $archived = $archived | append . }}{{ else }}{{ $current = $current | append . }}{{ end }}
+  {{- end }}
+  {{- range $index, $talk := $current }}
   {{- range slice "title" "summary" "image" "imageAlt" "events" }}
     {{- if not (index $talk .) }}{{ errorf "data/conferences.yaml: talk %d: missing field %q" (add $index 1) . }}{{ end }}
   {{- end }}
@@ -58,6 +63,9 @@
     {{- end }}
     {{ partial "timeline.html" (dict "items" $items) }}
   </section>
+  {{- end }}
+  {{- with $archived }}
+  {{ partial "archived-talks.html" . }}
   {{- end }}
 </div>
 {{ end }}
